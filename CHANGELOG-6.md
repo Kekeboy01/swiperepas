@@ -95,3 +95,43 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - « Appliquer d'un coup » : seulement les recommandations qui ne suppriment rien (à favoriser, à éviter/limiter avec fréquence).
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
+
+## 6.4.0-beta.8 (29/11/2026)
+- 50 recettes de poisson (lot 1, statut propose, nutrition calculée par l'app) ; poissons ajoutés à data/ingredients.json depuis DICT_1.1 / Ciqual 2020.
+- js/tuto.js : tutoriel Daily (11 écrans), carte d'accueil tant que non vu, bouton Profil.
+- js/serveur.js : lien Supabase (clé publique) — compteur anonyme (rpc compter), réglages (fête forcée), retours testeurs, remplacements par recette (rpc remplacements_recette), document moteur_beta (rpc document_moteur) ; premium/pubs prévus, éteints ; hors ligne : rien ne bloque.
+- Base Supabase : tables admins, profils, abonnements (gratuit), reglages, retours, stats_jour, moteur_resultats, moteur_recettes, moteur_documents ; RLS partout ; fonctions avec contrôle des droits.
+- Moteur 0.5 sur tout le catalogue : 4 904 recettes, 2 260 résultats uniques, 0 erreur de contrôle.
+- Comptes facultatifs : js/compte.js (chargé avant app.js) — lien magique par e-mail et Google (Supabase Auth), bloc « 👤 Mon compte » dans le profil ; serveur.js envoie le jeton quand on est connecté.
+- admin.html : administration (téléphone et PC), connexion Google / lien magique, contrôle est_admin côté serveur ; tableau de bord (visites, utilisation), comptes (suspendre, premium manuel +1 mois / +1 an / retirer), réglages (fête forcée, message d'accueil, modules, premium/pubs éteints), retours, recettes proposées. Message d'accueil et modules respectés par l'app.
+- Tests t21 (6/6), t22 (7/7), t23 (6/6), t24 (8/8) ; admin et app vérifiés dans Chrome (serveur simulé, 0 erreur JS), t19 (13/13), t13-t20 et app OK. Harnais : fetch simulé avec ok/status, journal réseau.
+
+## 6.4.0-beta.7 (29/11/2026) — PACKAGE DE TEST, NON PUBLIÉ
+- Moteur 0.5 = 0.4 + brique USAGE_AROMATIQUES (PROPOSED, C : usage sucré/salé observé dans data/recettes.json, seuil 5 recettes à 100 %) ; aromate SUCRÉ rejeté dans un plat/entrée, SALÉ rejeté dans un dessert ; sauces non vérifiées ; MIXTE/UNKNOWN sans conclusion. Pilote régénéré (0.2) : vanille dans un plat salé 36 → 0. Non-régression 9/9, crash-test pré-bêta v0_3 OK, contrôles pilote 0 erreur.
+
+## 6.4.0-beta.6 (29/11/2026) — PACKAGE DE TEST, NON PUBLIÉ
+- Pilote « moteur hors Low Kcal » : 50 recettes de l'app, 4 profils, précalcul par le moteur 0.4 non modifié + règle de rôle générique du pilote (PROPOSED). Contrôles : 0 erreur (allergènes, végétarien, inconnu ≠ 0). Bloc « 🔄 Remplacer un ingrédient » dans la fiche recette (ui6), onglet « 📖 Recettes test ». Données data/pilote_recettes.json.
+- Parcours de départ : plusieurs objectifs (profile.goals) ; profile.goal reste l'objectif principal (compatibilité) ; mode et proteine dérivés (léger/équilibré exclusifs, plaisir seul). Réglages du profil synchronisés.
+- Cache `swipe-repas-6406-beta`, ?v=6406. Tests t13-t17 OK, t19 12/12, t20 11/11, app t2-t12 OK.
+
+## 6.4.0-beta.5 (29/11/2026) — PACKAGE DE TEST, NON PUBLIÉ
+- Avertissement « fonction principale non prouvée » (REVIEW + FUNCTION_MATCH partiel + capacité inconnue) : 28 propositions de farine pour émulsionner (mayo, béarnaise). Affichage seulement ; diagnostic moteur dans DIAGNOSTIC_LIANT_EMULSIFIANT_v0_1.md (décision I).
+- Affichage après pesée prêt : frites pesées, objectif « Décidé par toi » (badge DECIDE_PAR_LA_PERSONNE). Données : completer_beta_v0_5.py (non appliqué : pas encore de pesée).
+- Cache `swipe-repas-6405-beta`, ?v=6405. Tests t13 15/15, t14 12/12, t15 8/8, t16 8/8, t17 4/4, t18 6/6 (données fictives).
+
+## 6.4.0-beta.4 (29/11/2026) — PACKAGE DE TEST, NON PUBLIÉ
+- Repas test ajusté (PROPOSED) : steak inchangé, sauce légère × 0,9 (72 g, 125,7 kcal), salade nature 150 g (Ciqual 25604, 13,54 kcal/100 g calculé UE 1169/2011, 20,3 kcal), potatoes maison 225 / 200 / 180 g crues → 718,3 / 691,9 / 670,8 kcal ; 180 g atteint l'objectif provisoire 674,5. Assaisonnement UNKNOWN, avertissement vinaigrette.
+- Cache `swipe-repas-6404-beta`, ?v=6404. Tests t13 15/15, t14 12/12, t15 8/8, t16 8/8.
+
+## 6.4.0-beta.3 (29/11/2026) — PACKAGE DE TEST, NON PUBLIÉ
+- Repas test : potatoes au four à la place des frites (PROPOSED, demande de la personne) : maison 264,2 kcal (DICT_1.1 + conversion 14 g, C), surgelées 261 kcal (Ciqual 4025, B) ; gain ≈ 142 / 145 kcal par rapport à l'estimation provisoire des frites (406,5 kcal, D) ; total steak + sauce légère + potatoes 738,4 / 735,2 kcal, salade non comptée.
+- Cache `swipe-repas-6403-beta`, ?v=6403. Tests t13 15/15, t14 12/12, t15 8/8.
+
+## 6.4.0-beta.2 (29/11/2026) — PACKAGE DE TEST, NON PUBLIÉ
+- Retours terrain : onglet « Repas test » steak/frites/sauce au poivre/salade (frites REVIEW, salade quantité inconnue, total inconnu) ; version légère de la portion de sauce 222,46 → 139,7 kcal (R1, PROVISOIRE).
+- Daily explique le gain de chaque remplacement (kcal_delta_100g, estimation) et, dans « Version plus légère », le gain par portion et le pourquoi de chaque changement.
+- Cache `swipe-repas-6402-beta`, fichiers en ?v=6402. Test t14_beta_retours.js 12/12 ; t13 15/15.
+
+## 6.4.0-beta.1 (29/11/2026) — PACKAGE DE TEST, NON PUBLIÉ
+- Module « 🧪 Bêta moteur » caché par défaut (?beta=1 ou interrupteur du profil) : remplacements d'ingrédients des 14 sauces validées et des protéines, calculés à l'avance par le moteur culinaire 0.4 (data/moteur_beta.json), avec statut visible (règle validée / proposition / estimation provisoire / à vérifier / inconnu / refusé), filtres allergie lait, allergie œufs, végétarien, et retours testeurs 👍 👎 🤔.
+- Low Kcal du repas complet désactivé pendant le test. Aucune modification des recettes. Cache séparé (swipe-repas-6401-beta).

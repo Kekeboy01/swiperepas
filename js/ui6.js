@@ -23,7 +23,7 @@ const tip=(html,pose='conseils')=>`<div class="daily-tip small">${window.dailyFi
 /* ---------- Profil : valeurs par défaut des nouveaux réglages (sans écraser l'existant) ---------- */
 function profil6(){const p=P();let ch=false;const d=(k,v)=>{if(p[k]===undefined){p[k]=v;ch=true}};
  /* la présentation de Daily (objectif, meal prep) reste la source : si elle change, le profil suit */
- if(p.goal!==p._goal){p.mode=p.goal==='leger'?'allege':p.goal==='equilibre'?'equilibre':'normal';p.proteine=p.goal==='muscle';p._goal=p.goal;ch=true}
+ if(p.goal!==p._goal){p.mode=p.goal==='leger'?'allege':p.goal==='equilibre'?'equilibre':'normal';p.proteine=p.goal==='muscle'||(Array.isArray(p.goals)&&p.goals.includes('muscle'));p._goal=p.goal;ch=true}
  if(p.mealprep!==p._mp){p.prepMeal=p.mealprep==='oui';p._mp=p.mealprep;ch=true}d('prepRepas',3);d('semaines',1);d('midis',5);d('soirs',5);d('desserts',0);d('smoothies',0);d('eaux',0);
  if(ch)save();}
 window.profil6=profil6;
@@ -184,7 +184,7 @@ window.modal=function(i){const r=state.recipes[i];if(!r)return '';const p=state.
  <h1>${esc(r[1])}</h1><p class="meta6"><span>⏱️ ${r[2]} min</span><span>🔪 ${difficulte(r)}</span><span>🎯 ${modeNom()}</span>${flocon(r)}</p>
  ${meta(r).attention?`<p class="muted">⚠️ ${meta(r).attention}</p>`:''}
  <div class="tabs6"><button class="${tab==='ing'?'on':''}" data-tab6="ing">Ingrédients</button><button class="${tab==='steps'?'on':''}" data-tab6="steps">Étapes</button><button class="${tab==='nut'?'on':''}" data-tab6="nut">Nutrition</button></div>
- ${tab==='ing'?`<p class="muted small">Pour ${p} personne(s)${P().proteine&&searchType(r)==='meal'?' · plus protéiné (+25 % de protéine)':''} · touche un ingrédient pour le changer.</p><div class="ings6">${lignes}</div>`:tab==='steps'?st:nut}
+ ${tab==='ing'?`<p class="muted small">Pour ${p} personne(s)${P().proteine&&searchType(r)==='meal'?' · plus protéiné (+25 % de protéine)':''} · touche un ingrédient pour le changer.</p><div class="ings6">${lignes}</div>${window.SRBeta&&window.SRBeta.boxRecette?window.SRBeta.boxRecette(r,i):''}`:tab==='steps'?st:nut}
  ${tipTxt?tip(tipTxt):''}
  <div class="bar6"><button data-cons6="${i}">❄️<small>Conservation</small></button><button data-share6="r${i}">📤<small>Partager</small></button><button data-add6r="${i}">＋<small>Ajouter</small></button></div>
  <button class="btn wide" data-cook="${i}">Commencer à cuisiner</button>
@@ -245,7 +245,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(!
  if(D.add6r!==undefined){stop();program(Number(D.add6r));return}
  if(D.share6){stop();if(D.share6==='semaine')return partager('Ma semaine',texteSemaine());const i=Number(D.share6.slice(1));return partager(state.recipes[i][1],recipeText(i),recipeLink(i))}
  if(D.pnum){stop();const[k,dv]=D.pnum.split('|'),lim={people:[1,12]}[k]||[0,7];P()[k]=Math.max(lim[0],Math.min(lim[1],(Number(P()[k])||0)+Number(dv)));if(k==='people')syncPeople&&syncPeople();save();render();return}
- if(D.popt){stop();const[k,v]=D.popt.split('|');P()[k]=v==='true'?true:v==='false'?false:isNaN(v)?v:Number(v);if(k==='prepMeal'){P().mealprep=P().prepMeal?'oui':'non';P()._mp=P().mealprep}if(k==='mode'){P().goal=v==='allege'?'leger':v==='equilibre'?'equilibre':P().proteine?'muscle':'plaisir';P()._goal=P().goal}if(k==='proteine'&&P().mode==='normal'){P().goal=P().proteine?'muscle':'plaisir';P()._goal=P().goal}if(k==='cookTime')state.week.time=Math.max(20,Number(v));save();render();return}
+ if(D.popt){stop();const[k,v]=D.popt.split('|');P()[k]=v==='true'?true:v==='false'?false:isNaN(v)?v:Number(v);if(k==='prepMeal'){P().mealprep=P().prepMeal?'oui':'non';P()._mp=P().mealprep}if(k==='mode'){P().goal=v==='allege'?'leger':v==='equilibre'?'equilibre':P().proteine?'muscle':'plaisir';P()._goal=P().goal}if(k==='proteine'&&P().mode==='normal'){P().goal=P().proteine?'muscle':'plaisir';P()._goal=P().goal}if(k==='mode'||k==='proteine'){const g=[P().mode==='allege'?'leger':P().mode==='equilibre'?'equilibre':null,P().proteine?'muscle':null].filter(Boolean);P().goals=g.length?g:['plaisir']}if(k==='cookTime')state.week.time=Math.max(20,Number(v));save();render();return}
 },true);
 
 /* ---------- Démarrage ---------- */
