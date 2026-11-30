@@ -19,7 +19,10 @@ function reglages(){return root.fetch(URL+'/rest/v1/reglages?select=cle,valeur',
 const fete0=root.currentFete;
 function appliquerFete(){if(typeof fete0!=='function')return;root.currentFete=function(){const f=REG.fete_forcee;
  try{if(new URLSearchParams(root.location.search).get('fete'))return fete0()}catch(e){}
- if(!f||f==='auto')return fete0();if(f==='aucune')return null;return (root.FETES||[]).find(x=>x.id===f)||fete0()}}
+ if(!f||f==='auto')return fete0();if(f==='aucune')return null;
+ const L=(typeof FETES!=='undefined'?FETES:root.FETES)||[],x=L.find(x=>x.id===f);if(!x)return fete0();
+ /* même forme que la fête du calendrier : prochaine date et nombre de jours */
+ try{const t=new Date();t.setHours(0,0,0,0);let d=x.d(t.getFullYear());if(+d<+t-864e5*(x.ap||0))d=x.d(t.getFullYear()+1);return Object.assign({},x,{date:d,jours:Math.max(0,Math.round((d-t)/864e5))})}catch(e){return Object.assign({},x)}}}
 /* Message d'accueil choisi dans l'admin : montré une fois par message */
 function accueil(){const m=typeof REG.message_accueil==='string'?REG.message_accueil.trim():'';if(!m)return;try{if(root.localStorage.getItem('swiperepas_msg_vu')===m)return;root.localStorage.setItem('swiperepas_msg_vu',m)}catch(e){}if(typeof root.toast==='function')root.toast('🧑‍🍳 '+m)}
 const module_actif=k=>(REG.modules_beta||{})[k]!==false;

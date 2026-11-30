@@ -13,7 +13,7 @@ const DPOSE={coucou:'poses/daily-saluer',base:'master/daily-master',montre:'pose
 window.DAILY6=DPOSE;
 const dsrc=p=>`./assets/daily/${DPOSE[p]||'master/daily-master'}.png`;
 window.dailyFig=function(pose){return `<img class="daily-fig" src="${dsrc(pose)}" alt="Daily">`};
-window.feteBox=function(){return ''};            /* thèmes et fêtes : bibliothèque seulement, non activés */
+window.feteBox0=window.feteBox;window.feteBox=function(){return ''};            /* fêtes : affichées seulement quand l'admin en force une (Réglages & fêtes) */
 const dailySay0=window.dailySay;window.dailySay0=dailySay0;
 /* Daily n'intervient que s'il apporte quelque chose : silence sur la recherche, le garde-manger, le swipe et les courses,
    sauf message utile (anti-gaspi, avance, conservation, alerte). */
@@ -78,9 +78,13 @@ window.rappels6=rappels;
 
 /* ---------- Accueil : 3 actions ---------- */
 const home0=window.home;window.home0=home0;
-window.home=function(){profil6();const R=rappels(),G=gainsMois();
+const FETE_IMG={'saint-nicolas':'saint-nicolas/daily-saint-nicolas','noel':'noel/daily-noel','paques':'paques/daily-paques','halloween':'halloween/daily-halloween','france':'france/daily-france','belgique':'belgique/daily-belgique'};
+window.home=function(){profil6();const R=rappels(),G=gainsMois();let F=null;try{const fo=window.SRServeur&&SRServeur.reglages().fete_forcee;if(fo&&fo!=='auto'&&fo!=='aucune')F=currentFete()}catch(e){}
+ const heroImg=F&&FETE_IMG[F.tenue]?`./assets/daily/${FETE_IMG[F.tenue]}.png`:dsrc('saluer');
+ let feteHtml='';try{feteHtml=F&&typeof window.feteBox0==='function'?window.feteBox0():''}catch(e){}
  return `<section class="home6"><div class="brand6"><img src="./assets/icons/icon-192.png" alt=""><b>SwipeRepas</b></div>
- <div class="hello6"><img class="daily-hero6" src="${dsrc('saluer')}" alt="Daily"><div><h1>Bonjour !</h1><p>Que faisons-nous aujourd’hui ?</p></div></div>
+ <div class="hello6"><img class="daily-hero6" src="${heroImg}" alt="Daily"><div><h1>${F?F.emoji+' '+F.nom+' !':'Bonjour !'}</h1><p>${F?(F.jours>1?`Dans ${F.jours} jours. `:F.jours===1?'C’est demain ! ':F.jours===0?'C’est aujourd’hui ! ':'')+'Que faisons-nous aujourd’hui ?':'Que faisons-nous aujourd’hui ?'}</p></div></div>
+ ${feteHtml}
  ${R.map(x=>tip(x.txt+(x.btn?`<br>${x.btn}`:''),x.pose)).join('')}
  <div class="actions6">
   <button class="act6" data-go6="preparer"><span>🗓️</span><b>Préparer ma semaine</b><small>${P().prepMeal?'Avec le prep meal':'Daily organise avec toi'}</small></button>
