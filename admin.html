@@ -23,7 +23,7 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:8px 6px
 <header><h1>🛠️ SwipeRepas — Administration</h1><small id="qui"></small></header>
 <nav id="onglets" hidden></nav>
 <main id="page"><div class="carte">Chargement…</div></main>
-<script src="./js/compte.js?v=6416"></script>
+<script src="./js/compte.js?v=6417"></script>
 <script>
 /* Page d'administration : tout passe par le serveur (Supabase), avec TON compte. Le serveur vérifie à chaque demande
    que tu es administrateur : sans ce droit, rien n'est lisible ni modifiable, même si quelqu'un trouve cette page.
@@ -31,7 +31,7 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:8px 6px
 const A=window.SRAuth,$=s=>document.querySelector(s),page=$('#page');
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const date=d=>d?new Date(d).toLocaleString('fr-BE',{dateStyle:'short',timeStyle:'short'}):'—';
-const FETES=[['auto','Automatique (selon la date)'],['aucune','Aucune fête'],['saint_nicolas','🎁 Saint-Nicolas'],['noel','🎄 Noël'],['nouvel_an','🥂 Nouvel An'],['epiphanie','👑 Épiphanie'],['paques','🐣 Pâques'],['halloween','🎃 Halloween'],['fete_nationale_fr','🇫🇷 Fête nationale française'],['fete_nationale_be','🇧🇪 Fête nationale belge']];
+const FETES=[['auto','Automatique (selon la date)'],['aucune','Aucune fête'],['saint_nicolas','🎁 Saint-Nicolas'],['noel','🎄 Noël'],['nouvel_an','🥂 Nouvel An'],['epiphanie','👑 Épiphanie'],['chandeleur','🥞 Chandeleur'],['carnaval','🎭 Carnaval'],['paques','🐣 Pâques'],['halloween','🎃 Halloween'],['fete_nationale_fr','🇫🇷 Fête nationale française'],['fete_nationale_be','🇧🇪 Fête nationale belge']];
 const EVT={visite:'Visites',recette_vue:'Recettes ouvertes',swipe:'Swipes',semaine_generee:'Semaines générées',courses_ouvertes:'Courses ouvertes',mode_cuisine:'Mode cuisine',remplacement_ouvert:'Remplacements ouverts',tuto_termine:'Tutos terminés',inscription:'Inscriptions'};
 let onglet='bord',msg='',E={};
 async function rest(chemin,o){o=o||{};const t=await A.jeton();const r=await A.api(chemin,Object.assign({},o,{headers:Object.assign({'Authorization':'Bearer '+t},o.headers||{})}));
