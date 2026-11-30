@@ -184,7 +184,7 @@ window.modal=function(i){const r=state.recipes[i];if(!r)return '';const p=state.
  <h1>${esc(r[1])}</h1><p class="meta6"><span>⏱️ ${r[2]} min</span><span>🔪 ${difficulte(r)}</span><span>🎯 ${modeNom()}</span>${flocon(r)}</p>
  ${meta(r).attention?`<p class="muted">⚠️ ${meta(r).attention}</p>`:''}
  <div class="tabs6"><button class="${tab==='ing'?'on':''}" data-tab6="ing">Ingrédients</button><button class="${tab==='steps'?'on':''}" data-tab6="steps">Étapes</button><button class="${tab==='nut'?'on':''}" data-tab6="nut">Nutrition</button></div>
- ${tab==='ing'?`<p class="muted small">Pour ${p} personne(s)${P().proteine&&searchType(r)==='meal'?' · plus protéiné (+25 % de protéine)':''} · touche un ingrédient pour le changer.</p><div class="ings6">${lignes}</div>${window.SRBeta&&window.SRBeta.boxRecette?window.SRBeta.boxRecette(r,i):''}`:tab==='steps'?st:nut}
+ ${tab==='ing'?`<p class="muted small">Pour ${p} personne(s)${P().proteine&&searchType(r)==='meal'?' · plus protéiné (+25 % de protéine)':''} · touche un ingrédient pour le changer.</p><div class="ings6">${lignes}</div>${window.SRAdapt?SRAdapt.boxFiche(r,i):''}${window.SRBeta&&window.SRBeta.boxRecette?window.SRBeta.boxRecette(r,i):''}`:tab==='steps'?st:nut}
  ${tipTxt?tip(tipTxt):''}
  <div class="bar6"><button data-cons6="${i}">❄️<small>Conservation</small></button><button data-share6="r${i}">📤<small>Partager</small></button><button data-add6r="${i}">＋<small>Ajouter</small></button></div>
  <button class="btn wide" data-cook="${i}">Commencer à cuisiner</button>

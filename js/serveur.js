@@ -28,9 +28,9 @@ function droits(){return{formule:'gratuit',premium_actif:!!REG.premium_actif,pub
 function emplacementPub(){return REG.pubs_actives?'<div class="pub6 muted"><small>Espace partenaire</small></div>':''}
 /* Remplacements d'une recette : résultats du moteur servis par le serveur (un par un) */
 const CACHE={};
-function remplacements(r){const k=r[1]+'|'+r[4];if(CACHE[k]!==undefined)return CACHE[k];CACHE[k]=null;
+function remplacements(r){const k=(r._sr&&r._sr.k)||r[1]+'|'+r[4];if(CACHE[k]!==undefined)return CACHE[k];CACHE[k]=null;
  rpc('remplacements_recette',{cle_recette:k}).then(d=>{CACHE[k]=d?versRecette(r,d):false;if(typeof root.render==='function')root.render()}).catch(()=>{CACHE[k]=false;if(typeof root.render==='function')root.render()});return null}
-function versRecette(r,d){const R=d.resultats||{};return{titre:r[1],cle:r[1]+'|'+r[4],version:d.version,ingredients:(d.ingredients||[]).map(g=>({nom:g.nom,quantite:g.quantite,raison:g.cles?null:'ingrédient non reconnu par le moteur',par_profil:g.cles?Object.fromEntries(Object.entries(g.cles).map(([p,c])=>[p,R[c]||{resultat:'UNKNOWN',raison:'résultat absent du serveur'}])):null}))}}
+function versRecette(r,d){const R=d.resultats||{};return{titre:r[1],cle:(r._sr&&r._sr.k)||r[1]+'|'+r[4],version:d.version,ingredients:(d.ingredients||[]).map(g=>({nom:g.nom,quantite:g.quantite,raison:g.cles?null:'ingrédient non reconnu par le moteur',par_profil:g.cles?Object.fromEntries(Object.entries(g.cles).map(([p,c])=>[p,R[c]||{resultat:'UNKNOWN',raison:'résultat absent du serveur'}])):null}))}}
 function documentMoteur(nom){return rpc('document_moteur',{nom_doc:nom})}
 function retour(o){try{entetes().then(h=>root.fetch(URL+'/rest/v1/retours',{method:'POST',headers:Object.assign({'Prefer':'return=minimal'},h),body:JSON.stringify({cas:String(o.cas||'').slice(0,300),cible:String(o.cible||'').slice(0,120),avis:o.avis,version:String(o.version||'').slice(0,60)})})).catch(()=>{})}catch(e){}}
 root.SRServeur={module_actif,rpc,compter,reglages:()=>REG,pret:()=>pret,droits,emplacementPub,remplacements,documentMoteur,retour,URL};

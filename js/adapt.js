@@ -1,0 +1,91 @@
+/* SwipeRepas — LE MOTEUR ADAPTE LES RECETTES 0.1 (6.4.0-beta.12).
+   Les recettes sont des guides : avant le swipe, chaque recette est adaptée au profil avec les résultats du moteur
+   (calculés sur le PC, servis par le serveur dans le document « adaptations », jamais le code du moteur).
+   - « Je n'aime pas » / régime / allergie : l'ingrédient est remplacé au lieu d'éliminer la recette, si le moteur a un remplaçant sûr.
+   - Allergie : remplacement + avertissement « vérifie les étiquettes ».
+   - Protéine aimée : environ 1 plat sur 3 prend une protéine que la personne aime (pour garder de la variété).
+   - Mode allégé : la version plus légère s'applique déjà d'office (ui6).
+   Seuls les rôles « sûrs » sont remplacés (protéine, légume, féculent, matière grasse) ; les bases de sauce ne le sont jamais.
+   Les filtres existants (allergies, régime, goûts) relisent la recette adaptée : rien d'autre à changer.
+   Sans le document (hors connexion), l'app marche comme avant. */
+(function(root){
+if(typeof state==='undefined')return;
+const S=state,P=()=>S.profile,LS='swiperepas_adapt',LS_OFF='swiperepas_adapt_off';
+const ROLES_OK=new Set(['PROTEINE_PRINCIPALE','LEGUME_ACCOMPAGNEMENT','FECULENT','GRAS_DE_CUISSON']);
+let DOC=null,sig='';
+try{const c=root.localStorage.getItem(LS);if(c)DOC=JSON.parse(c)}catch(e){}
+function h32(s,seed){let x=seed>>>0;for(const ch of s){x^=ch.codePointAt(0);x=Math.imul(x,16777619)>>>0}return x}
+const hex=n=>('00000000'+n.toString(16)).slice(-8);
+const empreinte=k=>hex(h32(k,2166136261))+hex(h32(k,(0x811c9dc5^0x5bd1e995)>>>0));
+const cle=r=>(r._sr&&r._sr.k)||r[1]+'|'+r[4];
+let OFF=new Set();try{OFF=new Set(JSON.parse(root.localStorage.getItem(LS_OFF)||'[]'))}catch(e){}
+const saveOff=()=>{try{root.localStorage.setItem(LS_OFF,JSON.stringify([...OFF]))}catch(e){}};
+/* un ingrédient seul passe-t-il les filtres de la personne ? (on réutilise les vrais filtres de l'app) */
+const faux=n=>['','',0,'',n+';1;g;E','',,0,0,0,0,{}];
+const allergie=n=>{try{return !!allergyHit(faux(n))}catch(e){return false}};
+const regime=n=>{try{return dietOk(faux(n))}catch(e){return true}};
+const pasAime=n=>(P().disliked||[]).some(d=>degoutTouche(n,d));
+const aime=n=>(P().loved||[]).some(d=>degoutTouche(n,d));
+const VIANDE_PLUS=/chipolata|saucisse|merguez|chorizo|jambon|lard|bacon|saucisson|boudin|andouille|knack|salami|pancetta|coppa|rillette|viande|steak|hache/,PORC_PLUS=/porc|chipolata|jambon|lard|bacon|chorizo|saucisson|boudin|andouille|knack|salami|pancetta|coppa|rillette/;
+const regimePlus=n=>{const d=P().diet,x=norm(n);if(d==='sans_porc')return !PORC_PLUS.test(x);if(d==='pescetarien'||d==='vegetarien'||d==='vegan')return !VIANDE_PLUS.test(x);return true};
+const okIng=n=>!allergie(n)&&regime(n)&&regimePlus(n)&&!pasAime(n);
+const LEGUMINEUSE=/lentille|pois chiche|haricots? (rouge|blanc|noir)|feve/;
+function profilCle(){const al=P().allergies||[],d=P().diet;if(al.includes('lait'))return 'lait';if(al.includes('œufs')||al.includes('oeufs'))return 'oeufs';if(d==='vegetarien'||d==='vegan')return 'vegetarien';return 'aucun'}
+function signature(){const p=P();return JSON.stringify([S.recipes.length,DOC&&DOC.version,DOC&&Object.keys(DOC.rec||{}).length,p.loved,p.disliked,p.allergies,p.diet,p.mode,[...OFF].length])}
+/* remplacement d'un nom dans un texte (majuscule conservée) */
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function remplacerTexte(t,de,vers){if(typeof t!=='string'||!t)return t;let re=new RegExp(esc(de),'gi');
+ if(!re.test(t)){const d1=de.split(/\s+/)[0],v1=vers.split(/\s+/)[0];if(d1.length<4)return t;re=new RegExp('(^|[^\\p{L}])('+esc(d1)+')(?=[^\\p{L}]|$)','giu');return t.replace(re,(m,a,b)=>a+(b[0]===b[0].toUpperCase()?v1[0].toUpperCase()+v1.slice(1):v1))}
+ re.lastIndex=0;return t.replace(re,m=>m[0]===m[0].toUpperCase()?vers[0].toUpperCase()+vers.slice(1):vers)}
+function remplacerProfond(o,de,vers){if(typeof o==='string')return remplacerTexte(o,de,vers);if(Array.isArray(o))return o.map(x=>remplacerProfond(x,de,vers));if(o&&typeof o==='object'){const c={};for(const k in o)c[k]=remplacerProfond(o[k],de,vers);return c}return o}
+function grammes(q,u){q=Number(q);if(!isFinite(q))return null;u=String(u||'').trim().toLowerCase();if(u==='g')return q;if(u==='kg')return q*1000;return null}
+/* remise à l'état d'origine */
+function restaurer(r){const o=r._sr;if(!o)return;r[1]=o.t;r[3]=o.tags;r[4]=o.ings;r[5]=o.st;r[7]=o.kcal;const m=r[11];if(m){if(o.steps!==undefined)m.steps=o.steps;if(m.allege&&o.al){m.allege.ings=o.al.ings;m.allege.kcal=o.al.kcal}}delete r._sr}
+function choisir(n,res,raison){const pk=profilCle(),ordre=[Math.max(0,DOC.profils.indexOf(pk))]; /* allergie ou végétarien : seulement la liste calculée pour cette contrainte */const vus=new Set(),L=[];
+ for(const j of ordre){const k=res[j+1];if(k==null||k<0)continue;const [role,cands]=DOC.res[k];if(!ROLES_OK.has(role))continue;
+  for(const [cible,dk] of cands){if(vus.has(cible)||norm(cible)===norm(n))continue;vus.add(cible);if(role==='LEGUME_ACCOMPAGNEMENT'&&LEGUMINEUSE.test(norm(cible)))continue;if(!okIng(cible))continue;L.push({cible,dk:dk==null?null:Number(dk),role})}}
+ if(!L.length)return null;
+ if(raison==='gout'){const a=L.filter(x=>aime(x.cible));return a.length?a[0]:null}
+ const a=L.filter(x=>aime(x.cible));if(a.length)return a[0];
+ if(P().mode==='allege'){L.sort((x,y)=>(x.dk??0)-(y.dk??0))}return L[0]}
+function adapter(r){if(!DOC||!r||!r[4])return;if(/dessert|boisson|gouter/.test(norm(r[3])))return;const k=cle(r);if(OFF.has(k))return;const L=DOC.rec[empreinte(k)];if(!L)return;
+ const changes=[],ings=String(r[4]).split('|'),al=new Set(P().allergies||[]),pk=profilCle();let nbGout=0;
+ const tour=(h32(k,7)%3)===0; /* 1 plat sur 3 environ peut prendre la protéine aimée */
+ for(const res of L){const n=res[0],pos=ings.findIndex(x=>x.split(';')[0].trim()===n);if(pos<0)continue;
+  let raison=null;if(allergie(n))raison='allergie';else if(!regime(n))raison='regime';else if(pasAime(n))raison='degout';
+  else if(tour&&!nbGout&&(P().loved||[]).length&&!aime(n)){const k0=res[1];if(k0>=0&&DOC.res[k0][0]==='PROTEINE_PRINCIPALE')raison='gout'}
+  if(!raison)continue;const c=choisir(n,res,raison);if(!c)continue;if(raison==='gout')nbGout++;
+  changes.push({de:n,vers:c.cible,raison,dk:c.dk,pos})}
+ if(!changes.length)return;
+ const m=r[11]||{};r._sr={k,t:r[1],tags:r[3],ings:r[4],st:r[5],kcal:r[7],steps:m.steps,al:m.allege?{ings:m.allege.ings,kcal:m.allege.kcal}:null,changes};
+ const repIngs=s=>String(s||'').split('|').map(x=>{const p=x.split(';'),c=changes.find(c=>c.de===p[0].trim());if(c)p[0]=c.vers;return p.join(';')}).join('|');
+ let dK=0,dKl=0;const kcalDe=(s,c)=>{const g=String(s||'').split('|').map(x=>x.split(';')).find(p=>p[0].trim()===c.de);const gr=g&&grammes(g[1],g[2]);return gr!=null&&c.dk!=null?c.dk*gr/100/4:0};
+ for(const c of changes){dK+=kcalDe(r[4],c);if(m.allege)dKl+=kcalDe(m.allege.ings,c)}
+ r[4]=repIngs(r[4]);if(m.allege){m.allege=Object.assign({},m.allege,{ings:repIngs(m.allege.ings),kcal:Math.round(Number(m.allege.kcal||0)+dKl)})}
+ for(const c of changes){r[1]=remplacerTexte(r[1],c.de,c.vers);r[5]=remplacerTexte(r[5],c.de,c.vers);if(m.steps)m.steps=remplacerProfond(m.steps,c.de,c.vers)}
+ r[3]=String(r[3]||'').split(',').filter(t=>!changes.some(c=>norm(c.de).includes(norm(t))&&norm(t).length>2)).join(',');
+ if(Number(r[7]))r[7]=Math.round(Number(r[7])+dK)}
+function toutAdapter(force){const s=signature();if(!force&&s===sig)return false;sig=s;if(!S.recipes||!S.recipes.length)return false;
+ for(const r of S.recipes)restaurer(r);if(DOC)for(const r of S.recipes){try{adapter(r)}catch(e){restaurer(r)}}
+ S._qg=null;try{for(const r of S.recipes)_kcalCache.delete(r)}catch(e){}return true}
+/* chargement du document depuis le serveur (une fois par lancement ; gardé pour le hors-connexion) */
+function charger(){const sv=root.SRServeur;if(!sv||!sv.documentMoteur)return;sv.documentMoteur('adaptations').then(d=>{if(!d||!d.rec)return;const neuf=!DOC||DOC.version!==d.version||Object.keys(DOC.rec).length!==Object.keys(d.rec).length;DOC=d;
+ try{root.localStorage.setItem(LS,JSON.stringify(d))}catch(e){}if(neuf&&typeof root.render==='function')root.render()}).catch(()=>{})}
+/* chaque affichage : si le profil ou les données ont changé, on ré-adapte avant de dessiner */
+const render0=root.render;root.render=function(){try{toutAdapter()}catch(e){}return render0.apply(this,arguments)};
+const RAISON={degout:'tu n’aimes pas',gout:'tu aimes',allergie:'allergie',regime:'ton régime'};
+function liste(r){return (r&&r._sr&&r._sr.changes)||[]}
+function ligne(r){const L=liste(r);if(!L.length)return '';const al=L.some(c=>c.raison==='allergie');
+ return `<p class="muted adapt-l">🔄 Adapté pour toi : ${L.map(c=>`${c.de} → <b>${c.vers}</b> (${RAISON[c.raison]})`).join(', ')}</p>${al?'<p class="muted adapt-l">⚠️ Adapté pour ton allergie : vérifie les étiquettes.</p>':''}`}
+function boxFiche(r,i){const k=r&&cle(r);if(!r)return '';const L=liste(r);
+ if(!L.length){return OFF.has(k)?`<div class="panel adapt-b"><p class="muted"><small>Recette d’origine affichée.</small></p><button class="chip" data-adapton="${i}">🔄 Revenir à la version adaptée pour moi</button></div>`:''}
+ const al=L.some(c=>c.raison==='allergie');
+ return `<div class="panel adapt-b"><h3>🔄 Adaptée pour toi par le moteur</h3><ul class="blist">${L.map(c=>`<li><s>${c.de}</s> → <b>${c.vers}</b> <small class="muted">(${RAISON[c.raison]})</small></li>`).join('')}</ul>
+ ${al?'<p class="adapt-al">⚠️ Recette adaptée pour ton allergie : vérifie bien les étiquettes des produits.</p>':''}<p class="muted"><small>Même quantité, même cuisson. Propositions du moteur, pas encore validées une par une. La liste de courses suit.</small></p>
+ <button class="chip" data-adaptoff="${i}">Voir la recette d’origine</button></div>`}
+(typeof app!=='undefined'?app:document.body).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+ if(D.adaptoff!==undefined||D.adapton!==undefined){e.stopPropagation();e.preventDefault();const r=S.recipes[Number(D.adaptoff??D.adapton)];if(!r)return;const k=cle(r);if(D.adaptoff!==undefined)OFF.add(k);else OFF.delete(k);saveOff();toutAdapter(true);root.render()}},true);
+const st=document.createElement('style');st.textContent='.adapt-l{margin:.2rem 0}.adapt-b h3{margin:.1rem 0 .4rem}.adapt-al{background:#fff4e0;border-radius:10px;padding:.5rem .7rem;font-size:.92rem}';document.head.appendChild(st);
+root.SRAdapt={ligne,boxFiche,toutAdapter,empreinte,cle,_doc:()=>DOC,_set:d=>{DOC=d;sig=''}};
+setTimeout(charger,0);
+})(window);
