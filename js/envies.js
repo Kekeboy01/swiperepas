@@ -54,24 +54,27 @@ function cibles(){const s=choisies();if(s.length)return {k:s,part:3,sur:4};
 const pool0=root.phasePool;
 /* rangement : la prochaine carte vient de l'envie la moins servie ; 1 carte sur 4 de variété ;
    une fois ~3 repas sur 4 de la phase pris dans les envies, on passe surtout à la variété (sans fermer les envies) */
-function ordonner(liste,c,pris,objectif,refus){refus=refus||{};const par={},autres=[];for(const k of c.k)par[k]=[];
+/* plats en sauce : environ 1 repas gardé sur 2 (idée de la personne, 30/11) — on fait comme si chaque carte posée était gardée */
+const estCompo=r=>!!(r&&r[11]&&r[11].compose);
+function ordonner(liste,c,pris,objectif,refus,sauce){refus=refus||{};sauce=sauce||{tot:0,sau:0};const SA={tot:sauce.tot,sau:sauce.sau};
+ const prendre=L=>{if(!L.length)return null;const veut=SA.sau*2<SA.tot+1;let i=L.findIndex(r=>estCompo(r)===veut);if(i<0)i=0;const r=L.splice(i,1)[0];SA.tot++;if(estCompo(r))SA.sau++;return r};const par={},autres=[];for(const k of c.k)par[k]=[];
  for(const r of liste){const f=familles(r).filter(k=>par[k]);if(f.length)par[f[0]].push(r);else autres.push(r)}
  const nb=Object.assign({},pris),fait=()=>c.k.reduce((n,k)=>n+(nb[k]||0),0),out=[];let suite=0;
- const prochaineEnvie=()=>{const poids=k=>(nb[k]||0)+0.6*(refus[k]||0),L=c.k.filter(k=>par[k].length).sort((a,b)=>poids(a)-poids(b)||c.k.indexOf(a)-c.k.indexOf(b));if(!L.length)return null;nb[L[0]]=(nb[L[0]]||0)+1;return par[L[0]].shift()};
+ const prochaineEnvie=()=>{const poids=k=>(nb[k]||0)+0.6*(refus[k]||0),L=c.k.filter(k=>par[k].length).sort((a,b)=>poids(a)-poids(b)||c.k.indexOf(a)-c.k.indexOf(b));if(!L.length)return null;nb[L[0]]=(nb[L[0]]||0)+1;return prendre(par[L[0]])};
  while(true){const envOk=c.k.some(k=>par[k].length);if(!envOk&&!autres.length)break;
   const veutEnvie=fait()<objectif?(suite<c.part):(suite===c.sur-1);let r=null;
-  if(veutEnvie)r=prochaineEnvie()||autres.shift();else r=autres.shift()||prochaineEnvie();
+  if(veutEnvie)r=prochaineEnvie()||prendre(autres);else r=prendre(autres)||prochaineEnvie();
   out.push(r);suite=(suite+1)%c.sur}
  return out}
 function cibleN(p){return Math.max(1,Math.round((p.count||5)*3/4))}
 root.phasePool=function(p){const a=pool0.apply(this,arguments);try{if(!p||p.type!=='meal'||!Array.isArray(a)||a.length<6)return a;if(p.slot==='mid'&&(S.week.midMode==='same'||S.week.midMode==='type'))return a;
- const c=cibles();if(!c)return a;S._envPhase={pi:S.phaseIndex,depart:(S.saved||[]).length,c,refus:{}};
- const out=ordonner(a,c,{},c.part===3?cibleN(p):Math.round((p.count||5)*2/5));S.envieDeck={k:c.k,n:out.filter(r=>familles(r).some(k=>c.k.includes(k))).length};return out}catch(e){return a}};
+ const c=cibles()||{k:[],part:0,sur:4};S._envPhase={pi:S.phaseIndex,depart:(S.saved||[]).length,c,refus:{}};
+ const out=ordonner(a,c,{},c.k.length?(c.part===3?cibleN(p):Math.round((p.count||5)*2/5)):0);S.envieDeck={k:c.k,n:out.filter(r=>familles(r).some(k=>c.k.includes(k))).length};return out}catch(e){return a}};
 /* après chaque oui ou non : on re-range les cartes restantes */
 function reranger(){const E=S._envPhase,p=S.phases&&S.phases[S.phaseIndex];if(!E||S.view!=='swipe'||!p||E.pi!==S.phaseIndex||p.type!=='meal'||!Array.isArray(S.deck))return;
- const pris={};for(const x of (S.saved||[]).slice(E.depart)){const r=S.recipes[x.id];if(!r)continue;const f=familles(r).filter(k=>E.c.k.includes(k));if(f.length)pris[f[0]]=(pris[f[0]]||0)+(x.rep||1)}
+ const pris={},sauce={tot:0,sau:0};for(const x of (S.saved||[]).slice(E.depart)){const r=S.recipes[x.id];if(!r)continue;const f=familles(r).filter(k=>E.c.k.includes(k));if(f.length)pris[f[0]]=(pris[f[0]]||0)+(x.rep||1);sauce.tot++;if(estCompo(r))sauce.sau++}
  const tete=S.deck.slice(0,S.deckIndex),reste=S.deck.slice(S.deckIndex);if(reste.length<2)return;
- S.deck=tete.concat(ordonner(reste,E.c,pris,E.c.part===3?cibleN(p):Math.round((p.count||5)*2/5),E.refus))}
+ S.deck=tete.concat(ordonner(reste,E.c,pris,E.c.k.length?(E.c.part===3?cibleN(p):Math.round((p.count||5)*2/5)):0,E.refus,sauce))}
 /* apprentissage : plat gardé +1 par famille, plat refusé −0,5 */
 let vus=S.saved?S.saved.length:0;
 const render0=root.render;root.render=function(){try{const L=S.saved||[];if(L.length<vus)vus=L.length;if(L.length>vus){for(const x of L.slice(vus)){const r=S.recipes[x.id];if(r&&x.type==='meal')for(const k of familles(r))bouger(k,1)}vus=L.length;sauver();S._envBouge=true}if(S._envBouge){S._envBouge=false;reranger()}}catch(e){}return render0.apply(this,arguments)};
