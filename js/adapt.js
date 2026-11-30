@@ -38,6 +38,11 @@ function remplacerTexte(t,de,vers){if(typeof t!=='string'||!t)return t;let re=ne
  if(!re.test(t)){const d1=de.split(/\s+/)[0],v1=vers.split(/\s+/)[0];if(d1.length<4)return t;re=new RegExp('(^|[^\\p{L}])('+esc(d1)+')(?=[^\\p{L}]|$)','giu');return t.replace(re,(m,a,b)=>a+(b[0]===b[0].toUpperCase()?v1[0].toUpperCase()+v1.slice(1):v1))}
  re.lastIndex=0;return t.replace(re,m=>m[0]===m[0].toUpperCase()?vers[0].toUpperCase()+vers.slice(1):vers)}
 function remplacerProfond(o,de,vers){if(typeof o==='string')return remplacerTexte(o,de,vers);if(Array.isArray(o))return o.map(x=>remplacerProfond(x,de,vers));if(o&&typeof o==='object'){const c={};for(const k in o)c[k]=remplacerProfond(o[k],de,vers);return c}return o}
+/* « à la bœuf haché » → « au bœuf haché », « au dinde » → « à la dinde » */
+const MASC='bœuf|boeuf|porc|veau|poulet|thon|saumon|cabillaud|colin|merlu|lieu|jambon|lard|poisson|tofu|steak|haché|seitan|tempeh|falafel|agneau|canard|lapin|chorizo|bar|maquereau';
+const FEM='dinde|volaille|crevette|saucisse|merguez|chipolata|truite|dorade|sardine|viande|escalope|cuisse|aubergine|courgette|lentille';
+function accord(t){if(typeof t!=='string')return t;const R=(a,b)=>new RegExp('(^|[\\s(\'’])'+a+' ('+b+')(?![\\p{L}])','gu');
+ return t.replace(R('([àÀ]) la',MASC),(m,p,a,n)=>p+(a==='À'?'Au ':'au ')+n).replace(R('([dD]e) la',MASC),(m,p,a,n)=>p+(a[0]==='D'?'Du ':'du ')+n).replace(R('([aA])u',FEM),(m,p,a,n)=>p+(a==='A'?'À la ':'à la ')+n).replace(R('([dD])u',FEM),(m,p,a,n)=>p+(a==='D'?'De la ':'de la ')+n)}
 function grammes(q,u){q=Number(q);if(!isFinite(q))return null;u=String(u||'').trim().toLowerCase();if(u==='g')return q;if(u==='kg')return q*1000;return null}
 /* remise à l'état d'origine */
 function restaurer(r){const o=r._sr;if(!o)return;r[1]=o.t;r[3]=o.tags;r[4]=o.ings;r[5]=o.st;r[7]=o.kcal;const m=r[11];if(m){if(o.steps!==undefined)m.steps=o.steps;if(m.allege&&o.al){m.allege.ings=o.al.ings;m.allege.kcal=o.al.kcal}}delete r._sr}
@@ -62,7 +67,7 @@ function adapter(r){if(!DOC||!r||!r[4])return;if(/dessert|boisson|gouter/.test(n
  let dK=0,dKl=0;const kcalDe=(s,c)=>{const g=String(s||'').split('|').map(x=>x.split(';')).find(p=>p[0].trim()===c.de);const gr=g&&grammes(g[1],g[2]);return gr!=null&&c.dk!=null?c.dk*gr/100/4:0};
  for(const c of changes){dK+=kcalDe(r[4],c);if(m.allege)dKl+=kcalDe(m.allege.ings,c)}
  r[4]=repIngs(r[4]);if(m.allege){m.allege=Object.assign({},m.allege,{ings:repIngs(m.allege.ings),kcal:Math.round(Number(m.allege.kcal||0)+dKl)})}
- for(const c of changes){r[1]=remplacerTexte(r[1],c.de,c.vers);r[5]=remplacerTexte(r[5],c.de,c.vers);if(m.steps)m.steps=remplacerProfond(m.steps,c.de,c.vers)}
+ for(const c of changes){r[1]=accord(remplacerTexte(r[1],c.de,c.vers));r[5]=accord(remplacerTexte(r[5],c.de,c.vers));if(m.steps)m.steps=remplacerProfond(m.steps,c.de,c.vers)}
  r[3]=String(r[3]||'').split(',').filter(t=>!changes.some(c=>norm(c.de).includes(norm(t))&&norm(t).length>2)).join(',');
  if(Number(r[7]))r[7]=Math.round(Number(r[7])+dK)}
 function toutAdapter(force){const s=signature();if(!force&&s===sig)return false;sig=s;if(!S.recipes||!S.recipes.length)return false;
