@@ -80,7 +80,7 @@ window.rappels6=rappels;
 const home0=window.home;window.home0=home0;
 const FETE_IMG={'saint-nicolas':'saint-nicolas/daily-saint-nicolas','noel':'noel/daily-noel','paques':'paques/daily-paques','halloween':'halloween/daily-halloween','france':'france/daily-france','belgique':'belgique/daily-belgique','chandeleur':'chandeleur/daily-chandeleur','carnaval':'carnaval/daily-carnaval','nouvel-an':'nouvel-an/daily-nouvel-an'};
 window.home=function(){profil6();const R=rappels(),G=gainsMois();let F=null;try{const fo=window.SRServeur&&SRServeur.reglages().fete_forcee;if(fo&&fo!=='auto'&&fo!=='aucune')F=currentFete()}catch(e){}
- const heroImg=F&&FETE_IMG[F.tenue]?`./assets/daily/${FETE_IMG[F.tenue]}.png`:dsrc('saluer');
+ const heroImg=F&&FETE_IMG[F.tenue]?`./assets/daily/${FETE_IMG[F.tenue]}.png?v=2`:dsrc('saluer');
  let feteHtml='';try{feteHtml=F&&typeof window.feteBox0==='function'?window.feteBox0():''}catch(e){}
  return `<section class="home6"><div class="brand6"><img src="./assets/icons/icon-192.png" alt=""><b>SwipeRepas</b></div>
  <div class="hello6"><img class="daily-hero6" src="${heroImg}" alt="Daily"><div><h1>${F?F.emoji+' '+F.nom+' !':'Bonjour !'}</h1><p>${F?(F.jours>1?`Dans ${F.jours} jours. `:F.jours===1?'C’est demain ! ':F.jours===0?'C’est aujourd’hui ! ':'')+'Que faisons-nous aujourd’hui ?':'Que faisons-nous aujourd’hui ?'}</p></div></div>
