@@ -57,7 +57,11 @@ const pool0=root.phasePool;
 /* plats en sauce : environ 1 repas gardé sur 2 (idée de la personne, 30/11) — on fait comme si chaque carte posée était gardée */
 const estCompo=r=>!!(r&&r[11]&&r[11].compose);
 function ordonner(liste,c,pris,objectif,refus,sauce){refus=refus||{};sauce=sauce||{tot:0,sau:0};const SA={tot:sauce.tot,sau:sauce.sau};
- const prendre=L=>{if(!L.length)return null;const veut=SA.sau*2<SA.tot+1;let i=L.findIndex(r=>estCompo(r)===veut);if(i<0)i=0;const r=L.splice(i,1)[0];SA.tot++;if(estCompo(r))SA.sau++;return r};const par={},autres=[];for(const k of c.k)par[k]=[];
+ /* plats préférés des gens (sondages : steak, poulet rôti, carbonnade, stoemp, vol-au-vent, bolognaise, pizza…) : environ 1 plat « sans sauce » sur 2 */
+ const pop=r=>Number(r&&r[11]&&r[11].populaire||0);SA.ns=SA.ns||0;SA.np=SA.np||0;
+ const prendre=L=>{if(!L.length)return null;const veut=SA.sau*2<SA.tot+1;const ok=[];for(let j=0;j<L.length&&ok.length<12;j++)if(estCompo(L[j])===veut)ok.push(j);
+  let i=ok.length?ok[0]:0;if(!veut&&ok.length&&SA.np*2<=SA.ns){const jp=ok.find(j=>pop(L[j])>=70);if(jp!==undefined)i=jp}
+  const r=L.splice(i,1)[0];SA.tot++;if(estCompo(r))SA.sau++;else{SA.ns++;if(pop(r)>=70)SA.np++}return r};const par={},autres=[];for(const k of c.k)par[k]=[];
  for(const r of liste){const f=familles(r).filter(k=>par[k]);if(f.length)par[f[0]].push(r);else autres.push(r)}
  const nb=Object.assign({},pris),fait=()=>c.k.reduce((n,k)=>n+(nb[k]||0),0),out=[];let suite=0;
  const prochaineEnvie=()=>{const poids=k=>(nb[k]||0)+0.6*(refus[k]||0),L=c.k.filter(k=>par[k].length).sort((a,b)=>poids(a)-poids(b)||c.k.indexOf(a)-c.k.indexOf(b));if(!L.length)return null;nb[L[0]]=(nb[L[0]]||0)+1;return prendre(par[L[0]])};
