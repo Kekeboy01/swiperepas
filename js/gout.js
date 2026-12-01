@@ -87,5 +87,6 @@ if(typeof root.startWeek==='function'){const sw=root.startWeek;root.startWeek=fu
 function preselection(L,garder){if(!Array.isArray(L)||L.length<=220)return [L,[]];const n=L.length,sc=L.map((r,i)=>[score(r)+1.2*(1-i/n),i]).sort((a,b)=>b[0]-a[0]);
  const pris=new Set(sc.slice(0,150).map(x=>x[1]));for(let i=0;i<n&&pris.size<200;i++)pris.add(i);
  const devant=[],derriere=[];L.forEach((r,i)=>(pris.has(i)?devant:derriere).push(r));return [devant,derriere]}
-root.SRGout={traits,score,choisir,preselection,ressemble,memoire:()=>M,moment:()=>MS,_apprendre:apprendre,_reset:()=>{M={w:{},n:{},semaine:''};MS={w:{},serie:[],phase:-1};sauver()}};
+function pousser(k,d){M.w[k]=borne((M.w[k]||0)+d,-6,8);MS.w[k]=borne((MS.w[k]||0)+d,-6,8);sauver()}   /* demande explicite à Daily : « plus de poisson » */
+root.SRGout={pousser,traits,score,choisir,preselection,ressemble,memoire:()=>M,moment:()=>MS,_apprendre:apprendre,_reset:()=>{M={w:{},n:{},semaine:''};MS={w:{},serie:[],phase:-1};sauver()}};
 })(window);
