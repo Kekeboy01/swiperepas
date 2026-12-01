@@ -103,7 +103,7 @@ async function valider(){const L=await rpc('admin_propositions',{filtre:filtreV}
  (L.length?L.map(p=>{const r=p.recette,m=r[11]||{},z=p.resume||{},pp=z.plus_proche||{};const st=(m.steps||[]).map(x=>x.text).join('\n');
   return `<div class="carte" data-pid="${esc(p.id)}"><div class="ligne"><span style="font-size:1.6rem">${esc(r[0])}</span><input data-vt value="${esc(r[1])}" style="flex:1;margin:0"></div>
   <p class="muted"><small>${r[2]} min · ${r[7]} kcal · ${r[8]} g prot. par portion (4 pers.) · ${esc(z.livre||'')} p.${esc((z.pages||[]).join(','))}${z.lecture_ocr?` · lecture ${Math.round(z.lecture_ocr*100)} %`:''}</small></p>
-  ${pp.recette?`<p><small>Plat le plus proche déjà dans l’app : « ${esc(pp.recette)} » (ressemblance ${Math.round((pp.score||0)*100)} %)</small></p>`:''}
+  ${z.ia_locale?`<p><small>✨ Titre et étapes relus par ton IA locale (${esc(z.ia_locale)}) — vérifie quand même.</small></p>`:''}${pp.recette?`<p><small>Plat le plus proche déjà dans l’app : « ${esc(pp.recette)} » (ressemblance ${Math.round((pp.score||0)*100)} %)</small></p>`:''}
   ${(z.poids_estimes||[]).length?`<p class="msg err"><small>⚖️ Poids estimés (pièce → grammes) : ${esc(z.poids_estimes.join(', '))} — vérifie que les quantités sont réalistes.</small></p>`:''}
   ${Object.keys(z.ingredients_ajoutes||{}).length?`<p><small>🆕 Nouveaux ingrédients (valeurs Ciqual) : ${esc(Object.keys(z.ingredients_ajoutes).join(', '))}</small></p>`:''}
   <b>Ingrédients</b><ul>${String(r[4]).split('|').map(x=>`<li>${esc(ligneIng(x))}</li>`).join('')}</ul>
