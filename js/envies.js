@@ -56,11 +56,15 @@ const pool0=root.phasePool;
    une fois ~3 repas sur 4 de la phase pris dans les envies, on passe surtout à la variété (sans fermer les envies) */
 /* plats en sauce : environ 1 repas gardé sur 2 (idée de la personne, 30/11) — on fait comme si chaque carte posée était gardée */
 const estCompo=r=>!!(r&&r[11]&&r[11].compose);
-function ordonner(liste,c,pris,objectif,refus,sauce){refus=refus||{};sauce=sauce||{tot:0,sau:0};const SA={tot:sauce.tot,sau:sauce.sau};
+function ordonner(liste,c,pris,objectif,refus,sauce,deja){if(root.SRGout&&liste.length>220){const [d,f]=root.SRGout.preselection(liste);return ordonner0(d,c,pris,objectif,refus,sauce,deja).concat(f)}return ordonner0(liste,c,pris,objectif,refus,sauce,deja)}
+function ordonner0(liste,c,pris,objectif,refus,sauce,deja){refus=refus||{};sauce=sauce||{tot:0,sau:0};const SA={tot:sauce.tot,sau:sauce.sau},OUT=(deja||[]).slice();
  /* plats préférés des gens (sondages : steak, poulet rôti, carbonnade, stoemp, vol-au-vent, bolognaise, pizza…) : environ 1 plat « sans sauce » sur 2 */
  const pop=r=>Number(r&&r[11]&&r[11].populaire||0);SA.ns=SA.ns||0;SA.np=SA.np||0;
  const prendre=L=>{if(!L.length)return null;const veut=SA.sau*2<SA.tot+1;const ok=[];for(let j=0;j<L.length&&ok.length<12;j++)if(estCompo(L[j])===veut)ok.push(j);
-  let i=ok.length?ok[0]:0;if(!veut&&ok.length&&SA.np*2<=SA.ns){const jp=ok.find(j=>pop(L[j])>=70);if(jp!==undefined)i=jp}
+  const bonusPop=!veut&&SA.np*2<=SA.ns;let i=ok.length?ok[0]:0;
+  if(root.SRGout){if(ok.length){for(let j=ok[ok.length-1]+1;j<L.length&&ok.length<80;j++)if(estCompo(L[j])===veut)ok.push(j)}else for(let j=0;j<L.length&&ok.length<80;j++)ok.push(j);
+   i=root.SRGout.choisir(L,ok,OUT,bonusPop)}   /* moteur de goût : plaisir + variété */
+  else if(bonusPop&&ok.length){const jp=ok.find(j=>pop(L[j])>=70);if(jp!==undefined)i=jp}
   const r=L.splice(i,1)[0];SA.tot++;if(estCompo(r))SA.sau++;else{SA.ns++;if(pop(r)>=70)SA.np++}return r};const par={},autres=[];for(const k of c.k)par[k]=[];
  for(const r of liste){const f=familles(r).filter(k=>par[k]);if(f.length)par[f[0]].push(r);else autres.push(r)}
  const nb=Object.assign({},pris),fait=()=>c.k.reduce((n,k)=>n+(nb[k]||0),0),out=[];let suite=0;
@@ -68,7 +72,7 @@ function ordonner(liste,c,pris,objectif,refus,sauce){refus=refus||{};sauce=sauce
  while(true){const envOk=c.k.some(k=>par[k].length);if(!envOk&&!autres.length)break;
   const veutEnvie=fait()<objectif?(suite<c.part):(suite===c.sur-1);let r=null;
   if(veutEnvie)r=prochaineEnvie()||prendre(autres);else r=prendre(autres)||prochaineEnvie();
-  out.push(r);suite=(suite+1)%c.sur}
+  out.push(r);OUT.push(r);suite=(suite+1)%c.sur}
  return out}
 function cibleN(p){return Math.max(1,Math.round((p.count||5)*3/4))}
 root.phasePool=function(p){const a=pool0.apply(this,arguments);try{if(!p||p.type!=='meal'||!Array.isArray(a)||a.length<6)return a;if(p.slot==='mid'&&(S.week.midMode==='same'||S.week.midMode==='type'))return a;
@@ -78,7 +82,7 @@ root.phasePool=function(p){const a=pool0.apply(this,arguments);try{if(!p||p.type
 function reranger(){const E=S._envPhase,p=S.phases&&S.phases[S.phaseIndex];if(!E||S.view!=='swipe'||!p||E.pi!==S.phaseIndex||p.type!=='meal'||!Array.isArray(S.deck))return;
  const pris={},sauce={tot:0,sau:0};for(const x of (S.saved||[]).slice(E.depart)){const r=S.recipes[x.id];if(!r)continue;const f=familles(r).filter(k=>E.c.k.includes(k));if(f.length)pris[f[0]]=(pris[f[0]]||0)+(x.rep||1);sauce.tot++;if(estCompo(r))sauce.sau++}
  const tete=S.deck.slice(0,S.deckIndex),reste=S.deck.slice(S.deckIndex);if(reste.length<2)return;
- S.deck=tete.concat(ordonner(reste,E.c,pris,E.c.k.length?(E.c.part===3?cibleN(p):Math.round((p.count||5)*2/5)):0,E.refus,sauce))}
+ S.deck=tete.concat(ordonner(reste,E.c,pris,E.c.k.length?(E.c.part===3?cibleN(p):Math.round((p.count||5)*2/5)):0,E.refus,sauce,tete.slice(-3)))}
 /* apprentissage : plat gardé +1 par famille, plat refusé −0,5 */
 let vus=S.saved?S.saved.length:0;
 const render0=root.render;root.render=function(){try{const L=S.saved||[];if(L.length<vus)vus=L.length;if(L.length>vus){for(const x of L.slice(vus)){const r=S.recipes[x.id];if(r&&x.type==='meal')for(const k of familles(r))bouger(k,1)}vus=L.length;sauver();S._envBouge=true}if(S._envBouge){S._envBouge=false;reranger()}}catch(e){}return render0.apply(this,arguments)};
