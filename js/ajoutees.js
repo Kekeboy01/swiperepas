@@ -11,6 +11,7 @@ function ajouter(){if(fait||!Array.isArray(LISTE)||!S.recipes||!S.recipes.length
  const vus=new Set(S.recipes.map(r=>r[1]));let n=0;
  for(const x of LISTE){if(!x||!Array.isArray(x.r))continue;
   try{for(const [k,v] of Object.entries(x.ing||{}))if(typeof ING!=='undefined'&&!ING[k])ING[k]=v}catch(e){}
+  const rm=x.r[11]&&x.r[11].remplace;if(rm){const j=S.recipes.findIndex(z=>z&&z[1]===rm);if(j>=0){const r=JSON.parse(JSON.stringify(x.r));r[11]=Object.assign({},r[11]||{},{statut:'valide',ajoutee:x.id});S.recipes[j]=r;vus.add(r[1]);n++;continue}}   /* recette du catalogue réécrite (étapes précises) : remplacée sur place */
   if(vus.has(x.r[1]))continue;const r=JSON.parse(JSON.stringify(x.r));r[11]=Object.assign({},r[11]||{},{statut:'valide',ajoutee:x.id});S.recipes.push(r);vus.add(r[1]);n++}
  fait=true;S._qg=null;S.ajoutees=n;return n>0}
 const render0=root.render;root.render=function(){try{ajouter()}catch(e){}return render0.apply(this,arguments)};

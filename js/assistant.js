@@ -11,7 +11,7 @@
 if(typeof state==='undefined'||typeof app==='undefined')return;
 const S=state;
 const N=s=>norm(String(s||'')).replace(/[’']/g,' ');
-const C={ouvert:false,msgs:[],attente:null,envie:null};
+const C={ouvert:false,msgs:[],attente:null,envie:null,menu:null};
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fig=p=>root.dailyFig?root.dailyFig(p):'🧑‍🍳';
 const VIDE=new Set('je j ai a de des du la le les un une pour avec et ou en au aux me moi mon ma mes on veut voudrais aimerais envie faim manger mange ce soir midi aujourd hui demain bien plat plats truc chose quelque fais faire tu peux propose proposer donne donner idee idees recette recettes svp stp merci please un peu beaucoup bon bonne'.split(' '));
@@ -56,6 +56,14 @@ function repondre(texte){const t=N(texte),r=recette();
   const base=C.envie?chercher(C.envie,60):null;const R=avecCeQueJai(liste,base&&base.length?base:null);
   if(!R.length)return dire(`Avec ça je ne trouve pas de recette${C.envie?` de ${esc(C.envie)}`:''}. Tu veux que je cherche sans tenir compte de ce que tu as ?`,'reflechir',[{label:'🔎 Oui, cherche',act:'dire',v:C.envie||texte}]);
   return dire(`Voilà ce que je te propose avec ce que tu as :<br>${R.map(x=>`• <b>${esc(x.r[1])}</b> — ${x.manque.length?`il te manque : ${esc(x.manque.slice(0,4).join(', '))}${x.manque.length>4?'…':''}`:'tu as tout ✅'}`).join('<br>')}`,'cuisiner',R.map(x=>carte(x.r)))}
+ if(C.attente==='menu_n'){const m=t.match(/(\d+)/);C.menu.n=m?Math.max(1,Math.min(30,Number(m[1]))):(S.profile.people||4);C.attente='menu_pref';
+  return dire(`Super, pour ${C.menu.n} ! Une envie particulière ? <small>(fête, léger, poisson, végétarien, italien, belge, rapide… ou « non »)</small>`,'reflechir',['Fête','Léger','Poisson','Belge','Non'].map(x=>({label:x,act:'dire',v:x})))}
+ if(C.attente==='menu_pref'){C.attente=null;C.menu.pref=texte;return proposerMenu()}
+ if(/\b(autre menu|un autre menu|change le menu)\b/.test(t)&&C.menu)return proposerMenu();
+ if(/\b(menu|3 services|trois services|entree plat dessert|repas de fete|repas de noel|reveillon)\b/.test(t)){C.menu={n:null,pref:''};const m=t.match(/(\d+)\s*(personnes?|pers|invites?)/);
+  const p=/(fete|noel|reveillon|nouvel an|paques|anniversaire|leger|poisson|vege|vegetarien|italien|belge|rapide)/.exec(t);if(p)C.menu.pref=p[1];
+  if(m){C.menu.n=Number(m[1]);if(p)return proposerMenu();C.attente='menu_pref';return dire(`Un menu 3 services pour ${C.menu.n} 🎉 Une envie particulière ? <small>(fête, léger, poisson, végétarien, italien, belge… ou « non »)</small>`,'reflechir',['Fête','Léger','Poisson','Belge','Non'].map(x=>({label:x,act:'dire',v:x})))}
+  C.attente='menu_n';return dire(`Avec plaisir ! Vous serez combien à table ?`,'reflechir',['2','4','6','8'].map(x=>({label:x+' personnes',act:'dire',v:x})))}
  if(RX.salut.test(t)&&t.length<20)return dire(`Coucou ! Dis-moi ce qui te ferait plaisir (« j'ai envie de pâtes bolo »), ce que tu veux plus souvent dans tes swipes, ou pose-moi une question sur une recette.`,'saluer');
  if(RX.merci.test(t)&&t.length<25)return dire('Avec plaisir 😊 Bon appétit !','applaudir');
  /* dans une recette */
@@ -90,16 +98,56 @@ function repondre(texte){const t=N(texte),r=recette();
  if(/surprend/.test(t)){const P=S.recipes.filter(r=>r&&r[11]&&r[11].type!=='brique'&&(typeof allowed!=='function'||allowed(r))&&!/dessert|boisson|sauce|entree|accompagnement/.test(N(r[3])));
   const top=P.map(r=>[root.SRGout?root.SRGout.score(r)+Math.random():Math.random(),r]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);return dire('Et pourquoi pas un de ceux-là ? 😋','pointer',top.map(carte))}
  const w=mots(texte);
+ if(/^(comment|pourquoi|est ce que|c est quoi|qu est ce que|quel|quelle|quels|tu (as|connais|peux|sais)|peut on|on peut|combien)\b/.test(t)&&!RX.envie.test(t.replace(/^tu (as|connais|peux|sais)\b/,''))&&demanderIA(texte))return;
  if(RX.envie.test(t)||w.length&&w.length<=5){const q=w.join(' ');const L=chercher(q,40);
+  if(!L.length&&demanderIA(texte))return;
   if(!L.length)return dire(`Je n'ai rien trouvé pour « ${esc(texte)} ». Tu peux me dire un plat (pâtes bolo, poulet curry…), un ingrédient, ou « surprends-moi ».`,'reflechir');
   C.envie=q;C.attente='ingredients';
   return dire(`Miam, <b>${esc(q)}</b> ! J'ai ${L.length>=40?'plein de':L.length} recettes. Qu'est-ce que tu as déjà à la maison ? <small>(écris par ex. « haché, oignon, tomates » — ou « rien »)</small>`,'reflechir',L.slice(0,2).map(carte))}
+ if(demanderIA(texte))return;
  return dire(`Je n'ai pas encore compris 🙈 Je sais : proposer une recette (« j'ai envie de… »), cuisiner avec ce que tu as (« j'ai du poulet, du riz »), orienter tes swipes (« plus de poisson »), et dans une recette : remplacer un ingrédient, les temps de cuisson, la conservation, le nombre de personnes.`,'reflechir')}
+/* --- MENU 3 SERVICES : entrée, plat, dessert qui vont bien ensemble */
+const estDessert=r=>/dessert/.test(N(r[3]))||(r[11]&&r[11].type==='dessert');
+const estEntree=r=>/(^|,)entree/.test(N(r[3]))||(r[11]&&r[11].type==='entree')||(/soupe|veloute|potage|gaspacho|carpaccio|tartare de|oeufs mimosa|verrine|bruschetta|terrine/.test(N(r[1]))&&Number(r[7]||0)<420);
+const estPlat=r=>!estDessert(r)&&!estEntree(r)&&!/boisson|sauce|base|accompagnement/.test(N(r[3]))&&!(r[11]&&/brique|accompagnement|sauce/.test(r[11].type||''));
+const ok=r=>r&&(typeof allowed!=='function'||allowed(r))&&!(typeof dislikeHit==='function'&&dislikeHit(r).length);
+const tr=r=>root.SRGout?root.SRGout.traits(r):[];
+function composerMenu(pref){const t=N(pref||''),fete=/fete|noel|reveillon|nouvel an|paques|anniversaire|invite|reception|saint/.test(t),leger=/leger|light|healthy|minceur/.test(t),
+ rapide=/rapide|vite|express|simple/.test(t),vege=/vege|vegetarien|sans viande/.test(t),pref_tr=traitsDe(t).filter(k=>!/^k:|^d:/.test(k));
+ const note=r=>{let s=Number(r[11]&&r[11].populaire||0)/100+(root.SRGout?0.3*root.SRGout.score(r):0)+Math.random()*0.7;const f=tr(r);
+  for(const k of pref_tr)if(f.includes(k))s+=1.5;if(fete&&(r[11]&&(r[11].fete||r[11].fete_aussi)))s+=1.2;if(fete&&Number(r[2])>45)s+=0.3;
+  if(leger)s-=Number(r[7]||0)/500;if(rapide&&Number(r[2])>30)s-=1.5;if(vege&&f.some(k=>/^p:(poulet|dinde|boeuf|porc|veau|agneau|poisson|mer)/.test(k)))s-=5;return s};
+ const deja=(C.menu&&C.menu.vus)||new Set();const top=(f,n)=>S.recipes.filter(r=>ok(r)&&f(r)&&!deja.has(r[1])).map(r=>[note(r),r]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1]);
+ const E=top(estEntree,8),P=top(estPlat,8),D=top(estDessert,8);if(!E.length||!P.length||!D.length)return null;
+ let best=null,bs=-1e9;const prot=r=>tr(r).filter(k=>k.startsWith('p:')&&!k.endsWith('aucun')),cuis=r=>tr(r).filter(k=>k.startsWith('c:')&&!k.endsWith('aucun'));
+ for(const e of E)for(const p of P)for(const d of D){let s=note(e)*0.6+note(p)+note(d)*0.6;
+  if(prot(e).some(k=>prot(p).includes(k)))s-=1.2;                                   // pas deux fois la même protéine
+  const crem=[e,p,d].filter(r=>tr(r).includes('s:creme')||/creme|fromage/.test(N(r[1]))).length;if(crem>=2)s-=0.8*(crem-1);
+  const lourd=Number(p[7]||0)>650;if(lourd&&Number(e[7]||0)>300)s-=0.8;if(lourd&&/chocolat|creme|tiramisu|fondant|brownie|gateau/.test(N(d[1])))s-=0.6;
+  if(cuis(e).some(k=>cuis(p).includes(k)))s+=0.4;                                  // même univers (italien, belge…)
+  if(s>bs){bs=s;best=[e,p,d]}}
+ return best}
+function proposerMenu(){const n=C.menu.n||S.profile.people||4,M=composerMenu(C.menu.pref);
+ if(!M)return dire(`Je n'ai pas assez de recettes pour composer ce menu 😕 Essaie une autre préférence.`,'reflechir');C.menu.plats=M;C.menu.vus=C.menu.vus||new Set();M.forEach(r=>C.menu.vus.add(r[1]));
+ const tot=M.reduce((a,r)=>a+Number(r[2]||0),0);
+ return dire(`Voici ton menu pour <b>${n} personnes</b>${C.menu.pref&&!/^(non|rien|pas)/.test(N(C.menu.pref))?` (${esc(C.menu.pref)})`:''} :<br>🥗 <b>Entrée</b> — ${esc(M[0][1])}<br>🍽️ <b>Plat</b> — ${esc(M[1][1])}<br>🍰 <b>Dessert</b> — ${esc(M[2][1])}<br><small>Temps de préparation cumulé : environ ${tot} min. Astuce : le dessert se prépare souvent la veille.</small>`,'applaudir',
+  M.map(carte).concat([{label:'🛒 Tout ajouter aux courses',act:'menucourses',v:''},{label:'🔁 Un autre menu',act:'dire',v:'autre menu'}]))}
+/* --- IA LOCALE (PC) : les questions que Daily ne sait pas traiter */
+const CLIENT=(()=>{try{let c=root.localStorage.getItem('swiperepas_client');if(!c){c=Math.random().toString(36).slice(2)+Date.now().toString(36);root.localStorage.setItem('swiperepas_client',c)}return c}catch(e){return 'anonyme-'+Date.now()}})();
+function demanderIA(texte){const sv=root.SRServeur;if(!sv||!sv.rpc)return false;const r=recette();
+ const ctx={recette:r?{titre:r[1],temps:r[2],ingredients:String(r[4]).split('|').map(x=>x.split(';')[0]).slice(0,25),etapes:steps(r).map(x=>x.text).slice(0,12)}:null,
+  aime:(S.profile.loved||[]).slice(0,8),naime:(S.profile.disliked||[]).slice(0,8),allergies:(S.profile.allergies||[]).slice(0,8),personnes:S.profile.people||4};
+ const m={de:'daily',html:'Je réfléchis… 🤔',pose:'reflechir',actions:[]};C.msgs.push(m);
+ sv.rpc('daily_poser',{client_id:CLIENT,texte:texte.slice(0,300),ctx}).then(id=>{if(!id)throw 0;let n=0;
+  const tic=()=>{n++;sv.rpc('daily_reponse',{qid:id,client_id:CLIENT}).then(x=>{if(x&&x.statut==='repondu'&&x.reponse){m.html=esc(x.reponse).replace(/\n/g,'<br>')+'<br><small>✨ réponse de l’IA locale — vérifie toujours les allergies sur l’étiquette.</small>';afficher();return}
+   if(n<25)setTimeout(tic,2000);else{m.html=`Je ne peux pas répondre à ça pour l'instant (mon cerveau sur le PC est en pause 😴). Je sais déjà : proposer une recette, cuisiner avec ce que tu as, orienter tes swipes, faire un menu 3 services, et dans une recette : remplacer un ingrédient, les temps, la conservation.`;afficher()}}).catch(()=>{if(n<25)setTimeout(tic,2000)})};setTimeout(tic,1500)})
+ .catch(()=>{m.html=`Je n'ai pas compris 🙈 et je ne peux pas demander à mon cerveau du PC pour l'instant. Je sais : proposer une recette, cuisiner avec ce que tu as, orienter tes swipes, faire un menu 3 services, et dans une recette : remplacer un ingrédient, les temps, la conservation.`;afficher()});
+ return true}
 /* --- affichage */
 function vue(){const r=recette();return `<div class="dl-fond" data-dlfermer></div><section class="dl-panneau" role="dialog" aria-label="Parler à Daily">
  <header class="dl-tete">${fig('saluer')}<div><b>Daily</b><small>${r?'à propos de : '+esc(r[1].slice(0,40)):'ton assistant cuisine'}</small></div><button class="dl-x" data-dlfermer aria-label="Fermer">✕</button></header>
  <div class="dl-fil">${C.msgs.map(m=>m.de==='moi'?`<p class="dl-moi">${esc(m.texte)}</p>`:`<div class="dl-lui"><p>${m.html}</p>${(m.actions||[]).map(a=>`<button class="chip" data-dlact="${a.act}" data-dlv="${esc(a.v)}">${esc(a.label)}</button>`).join('')}</div>`).join('')}</div>
- <div class="dl-sugg">${(r?["Je n'ai pas de crème","Combien de temps ?","Pour 6 personnes","Ça se garde ?"]:["J'ai envie de pâtes bolo","Plus de poisson dans mes swipes","J'ai du poulet et du riz","Surprends-moi"]).map(s=>`<button class="chip" data-dlsugg="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+ <div class="dl-sugg">${(r?["Je n'ai pas de crème","Combien de temps ?","Pour 6 personnes","Ça se garde ?"]:["Fais-moi un menu 3 services","J'ai envie de pâtes bolo","Plus de poisson dans mes swipes","J'ai du poulet et du riz","Surprends-moi"]).map(s=>`<button class="chip" data-dlsugg="${esc(s)}">${esc(s)}</button>`).join('')}</div>
  <form class="dl-saisie" data-dlform><input data-dlin placeholder="Écris à Daily…" autocomplete="off" enterkeyhint="send"><button class="btn" type="submit">➤</button></form></section>`}
 let boite=null;
 function afficher(){if(!C.ouvert){if(boite){boite.remove();boite=null}return}if(!boite){boite=document.createElement('div');boite.className='dl-boite';document.body.appendChild(boite)}
@@ -115,6 +163,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-dlouvrir],
  if(a==='ouvrir'){C.ouvert=false;afficher();S.modal=Number(v);root.render();return}
  if(a==='cuisiner'){C.ouvert=false;afficher();S.cook=Number(v);S.modal=null;S.cookStep=0;root.render();return}
  if(a==='go'){C.ouvert=false;afficher();S.modal=null;S.view=v;root.render();return}
+ if(a==='menucourses'&&C.menu&&C.menu.plats){const n=C.menu.n||S.profile.people||4;for(const r of C.menu.plats)for(const x of ings(r,n))S.shopping.manual.push({key:'r-'+Date.now()+'-'+Math.random(),...x});try{save()}catch(e){};dire(`C'est ajouté à ta liste de courses 🛒 (pour ${n} personnes).`,'applaudir',[{label:'🛒 Voir la liste',act:'go',v:'shopping'}]);return afficher()}
  if(a==='dire')return envoyer(v)},true);
 /* bouton flottant : accueil, swipe et fiche recette */
 const render0=root.render;root.render=function(){const out=render0.apply(this,arguments);try{let f=document.querySelector('.dl-fab');const montrer=S.view!=='cook'&&S.cook==null;
