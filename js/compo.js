@@ -11,8 +11,8 @@ let DOC=null,ajoute=false;
 try{const c=root.localStorage.getItem(LS);if(c)DOC=JSON.parse(c)}catch(e){}
 const estCompo=r=>!!(r&&r[11]&&r[11].compose);
 function versRecette(p){const m={type:'plat',compose:true,statut:'propose',creation:'COMPOSER_SAUCES_0.1',source:'moteur-sauces',portions:4,entier:false,
- steps:p.etapes.map(x=>({text:x.text,timer:x.timer||0})),sauce:p.sauce,sauce_nom:p.sauce_nom,proteine_slot:p.proteine,famille:'sauce',
- note:'Plat composé par le moteur autour d’une sauce validée.'};
+ steps:p.etapes.map(x=>({text:x.text,timer:x.timer||0})),sauce:p.sauce,sauce_nom:p.sauce_nom,proteine_slot:p.proteine,famille:p.famille||'sauce',
+ note:p.famille==='pane'?'Assiette composée par le moteur autour d’une recette panée validée (livres scannés), avec une petite sauce froide à part.':'Plat composé par le moteur autour d’une sauce validée.'};
  return [p.emoji||'🍽️',p.titre,p.temps,p.tags,p.ings,p.etapes.map(x=>x.text).join(' '),'',p.n[0],p.n[1],p.n[2],p.n[3],m]}
 function ajouter(){if(ajoute||!DOC||!Array.isArray(DOC.plats)||!S.recipes||!S.recipes.length)return false;
  const vus=new Set(S.recipes.map(r=>r[1]));let n=0;for(const p of DOC.plats){if(!p||vus.has(p.titre))continue;S.recipes.push(versRecette(p));n++}
