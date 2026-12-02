@@ -1,4 +1,4 @@
-/* SwipeRepas — SAISIE RAPIDE « Je cuisine maintenant » 0.1 (6.4.0-beta.24).
+/* DeliSwipe — SAISIE RAPIDE « Je cuisine maintenant » 0.1 (6.4.0-beta.24).
    Sous les légumes (et les féculents), une case pour écrire ce qu'on a quand ce n'est pas dans les propositions.
    Le moteur reconnaît le mot dès les premières lettres, même sans accent, au singulier ou avec une petite faute
    (« aubergin », « celeri », « chicon », « patate »…) et le relie à l'ingrédient qu'il connaît dans le catalogue. */

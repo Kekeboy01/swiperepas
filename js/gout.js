@@ -1,4 +1,4 @@
-/* SwipeRepas — MOTEUR DE GOÛT 0.1 (6.4.0-beta.28).
+/* DeliSwipe — MOTEUR DE GOÛT 0.1 (6.4.0-beta.28).
    But : des plats toujours plus plaisants, variés, et trouvés vite.
    1) Chaque plat est décrit par quelques traits : protéine, féculent, cuisson, style de sauce, cuisine du monde, temps, calories, envie.
    2) Chaque « oui » renforce ses traits, chaque « non » les affaiblit. Deux mémoires :

@@ -1,4 +1,4 @@
-/* SwipeRepas — RECETTES VALIDÉES DEPUIS LA PAGE ADMIN 0.1 (6.4.0-beta.26).
+/* DeliSwipe — RECETTES VALIDÉES DEPUIS LA PAGE ADMIN 0.1 (6.4.0-beta.26).
    Les livres scannés sur le PC deviennent des recettes réécrites par le moteur ; l'admin les valide (onglet « 📥 À valider »).
    L'app reçoit ici les recettes validées (et leurs nouveaux ingrédients avec leur nutrition), gardées sur le téléphone
    pour le hors-connexion, et les ajoute au catalogue comme les autres (swipe, recherche, courses, mode cuisine). */

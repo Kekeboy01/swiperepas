@@ -1,4 +1,4 @@
-/* SwipeRepas — ENVIES DE LA SEMAINE 0.1 (6.4.0-beta.13).
+/* DeliSwipe — ENVIES DE LA SEMAINE 0.1 (6.4.0-beta.13).
    Dernière question de « Préparer ma semaine » : « Aide-moi à savoir ce qui te ferait envie » (3 envies max, ou « Surprends-moi »).
    - Environ 3 cartes sur 4 du swipe vont dans le sens des envies (réparties entre elles), 1 sur 4 reste de la variété.
    - Le choix pousse, il ne filtre pas : rien n'est retiré du catalogue.

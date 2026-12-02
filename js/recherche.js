@@ -1,4 +1,4 @@
-/* SwipeRepas — RECHERCHE PAR FAMILLE 0.1 (6.4.0-beta.25).
+/* DeliSwipe — RECHERCHE PAR FAMILLE 0.1 (6.4.0-beta.25).
    « poisson » trouve saumon, cabillaud, colin, thon… ; « bœuf » trouve steak, haché de bœuf, carbonnades… ;
    « viande », « porc », « volaille », « fruits de mer », « pâtes », « fromage », « végétarien » aussi.
    Plusieurs mots = toutes les conditions (« poisson riz »), « sans porc » retire une famille.

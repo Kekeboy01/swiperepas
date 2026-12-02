@@ -1,4 +1,4 @@
-/* SwipeRepas — LIEN AVEC LE SERVEUR (Supabase) 0.1 (6.4.0-beta.8).
+/* DeliSwipe — LIEN AVEC LE SERVEUR (Supabase) 0.1 (6.4.0-beta.8).
    - Le moteur reste sur le PC de la personne : ici on lit seulement ses RÉSULTATS, recette par recette.
    - La clé ci-dessous est la clé PUBLIQUE (publishable) : elle est faite pour être dans l'app. La clé secrète n'est jamais ici.
    - Statistiques anonymes (+1 par événement, aucun identifiant), réglages globaux (fêtes, modules), retours testeurs.

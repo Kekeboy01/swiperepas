@@ -1,4 +1,4 @@
-/* SwipeRepas — DAILY ASSISTANT 0.1 (6.4.0-beta.29).
+/* DeliSwipe — DAILY ASSISTANT 0.1 (6.4.0-beta.29).
    On parle à Daily comme à quelqu'un : il comprend la demande et c'est le MOTEUR qui agit (pas d'IA inventive) :
    - « j'ai envie de pâtes bolo »        → il demande ce qu'on a, puis propose les meilleures recettes (ce qu'il manque est indiqué) ;
    - « avec ce que j'ai : poulet, riz »   → recettes qui utilisent le plus ces ingrédients ;

@@ -1,4 +1,4 @@
-/* SwipeRepas — ACCROCHES 0.1 (6.4.0-beta.30).
+/* DeliSwipe — ACCROCHES 0.1 (6.4.0-beta.30).
    Une petite phrase qui donne envie sous le titre de chaque carte du swipe (« Fondant, gratiné, prêt en 25 min »).
    Écrites la nuit par l'IA locale du PC (Ollama), vérifiées automatiquement (pas d'ingrédient inventé, pas de promesse santé),
    envoyées dans le document « accroches » du serveur ; gardées sur le téléphone pour le hors-connexion. */

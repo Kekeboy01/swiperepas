@@ -1,4 +1,4 @@
-/* SwipeRepas 6.0.1 — nouvelle interface Terracotta.
+/* DeliSwipe 6.0.1 — nouvelle interface Terracotta.
    Couche posée PAR-DESSUS app.js (5.60.0) : aucune fonction existante n'est supprimée.
    Les écrans redessinés appellent les fonctions d'origine (planning, courses, prep meal, briques, sauces, anti-gaspi…).
    Les anciennes versions restent disponibles sous le nom <fonction>0. */
@@ -64,7 +64,7 @@ const flocon=(r,where)=>congelable(r)?`<button class="flake" data-cons6="${state
 /* ---------- Partage (navigateur) ---------- */
 async function partager(titre,texte,url){try{if(navigator.share){await navigator.share({title:titre,text:texte,url});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(texte+(url?'\n'+url:''));toast('Copié : colle-le où tu veux')}catch(e){toast('Partage indisponible sur cet appareil')}}
-function texteSemaine(){const lignes=[];for(let d=0;d<7;d++){const L=[['0','Midi'],['1','Soir'],['2','Dessert'],['4','Smoothie'],['3','Eau']].map(([s,l])=>{const id=state.planner[d+'-'+s];return id==null?null:`  ${l} : ${state.recipes[id][1]}`}).filter(Boolean);if(L.length)lignes.push(`${J[d]} ${dateDe(state.wk,d).getDate()}\n`+L.join('\n'))}return `🗓️ Ma semaine SwipeRepas (semaine ${state.wk+1})\n\n`+lignes.join('\n\n')}
+function texteSemaine(){const lignes=[];for(let d=0;d<7;d++){const L=[['0','Midi'],['1','Soir'],['2','Dessert'],['4','Smoothie'],['3','Eau']].map(([s,l])=>{const id=state.planner[d+'-'+s];return id==null?null:`  ${l} : ${state.recipes[id][1]}`}).filter(Boolean);if(L.length)lignes.push(`${J[d]} ${dateDe(state.wk,d).getDate()}\n`+L.join('\n'))}return `🗓️ Ma semaine DeliSwipe (semaine ${state.wk+1})\n\n`+lignes.join('\n\n')}
 
 /* ---------- Rappels de Daily (calculés sur les vraies dates du planning) ---------- */
 function rappels(){const out=[],t=idxAujourdhui();
@@ -82,7 +82,7 @@ const FETE_IMG={'saint-nicolas':'saint-nicolas/daily-saint-nicolas','noel':'noel
 window.home=function(){profil6();const R=rappels(),G=gainsMois();let F=null;try{const fo=window.SRServeur&&SRServeur.reglages().fete_forcee;if(fo&&fo!=='auto'&&fo!=='aucune')F=currentFete()}catch(e){}
  const heroImg=F&&FETE_IMG[F.tenue]?`./assets/daily/${FETE_IMG[F.tenue]}.png?v=2`:dsrc('saluer');
  let feteHtml='';try{feteHtml=F&&typeof window.feteBox0==='function'?window.feteBox0():''}catch(e){}
- return `<section class="home6"><div class="brand6"><img src="./assets/icons/icon-192.png" alt=""><b>SwipeRepas</b></div>
+ return `<section class="home6"><div class="brand6"><img src="./assets/icons/icon-192.png" alt=""><b>DeliSwipe</b></div>
  <div class="hello6"><img class="daily-hero6" src="${heroImg}" alt="Daily"><div><h1>${F?F.emoji+' '+F.nom+' !':'Bonjour !'}</h1><p>${F?(F.jours>1?`Dans ${F.jours} jours. `:F.jours===1?'C’est demain ! ':F.jours===0?'C’est aujourd’hui ! ':'')+'Que faisons-nous aujourd’hui ?':'Que faisons-nous aujourd’hui ?'}</p></div></div>
  ${feteHtml}
  ${R.map(x=>tip(x.txt+(x.btn?`<br>${x.btn}`:''),x.pose)).join('')}
@@ -99,9 +99,9 @@ window.nav=function(){const it=[['home','🏠','Accueil'],['planning','🗓️',
  const cur=state.view==='weekSetup'||state.view==='prep'||state.view==='prep6'||state.view==='swipe'?'planning':['search','pantry','nowCheck'].includes(state.view)?'now':state.view;
  return `<nav class="nav6">${it.map(([v,e,l])=>`<button data-go="${v}" class="${cur===v?'on':''}"><span>${e}</span>${l}</button>`).join('')}</nav>`};
 const topBar0=window.topBar;window.topBar0=topBar0;
-window.topBar=function(){return `<div class="top6"><button class="toplogo" data-go="home" aria-label="Accueil"><img src="./assets/icons/icon-192.png" alt=""><span>SwipeRepas</span></button><button class="top6-search" data-go="search" aria-label="Rechercher">🔎</button></div>`};
+window.topBar=function(){return `<div class="top6"><button class="toplogo" data-go="home" aria-label="Accueil"><img src="./assets/icons/icon-192.png" alt=""><span>DeliSwipe</span></button><button class="top6-search" data-go="search" aria-label="Rechercher">🔎</button></div>`};
 
-/* ---------- Profil : la mémoire de SwipeRepas ---------- */
+/* ---------- Profil : la mémoire de DeliSwipe ---------- */
 const profile0=window.profile;window.profile0=profile0;
 window.profile=function(){profil6();const p=P();const sec=(id,titre,html)=>`<details class="sec6" ${state.secOpen===id?'open':''} data-sec="${id}"><summary>${titre}</summary><div>${html}</div></details>`;
  const n=(k,lab,min,max)=>`<div class="row6"><span>${lab}</span><div class="stepper"><button data-pnum="${k}|-1">−</button><b>${p[k]}</b><button data-pnum="${k}|1">+</button></div></div>`;

@@ -1,4 +1,4 @@
-/* SwipeRepas — LE MOTEUR ADAPTE LES RECETTES 0.1 (6.4.0-beta.12).
+/* DeliSwipe — LE MOTEUR ADAPTE LES RECETTES 0.1 (6.4.0-beta.12).
    Les recettes sont des guides : avant le swipe, chaque recette est adaptée au profil avec les résultats du moteur
    (calculés sur le PC, servis par le serveur dans le document « adaptations », jamais le code du moteur).
    - « Je n'aime pas » / régime / allergie : l'ingrédient est remplacé au lieu d'éliminer la recette, si le moteur a un remplaçant sûr.

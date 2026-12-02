@@ -1,4 +1,4 @@
-/* SwipeRepas — PLATS COMPOSÉS AUTOUR D'UNE SAUCE 0.1 (6.4.0-beta.20).
+/* DeliSwipe — PLATS COMPOSÉS AUTOUR D'UNE SAUCE 0.1 (6.4.0-beta.20).
    Idée de la personne : partir de la sauce et reconstruire le repas autour (protéine + féculent + légume qui s'accordent).
    Le moteur compose les plats sur le PC (règles d'accord privées) ; l'app reçoit seulement les plats finis
    (document « compositions » du serveur, gardé sur le téléphone pour le hors-connexion).

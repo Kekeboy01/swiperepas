@@ -1,4 +1,4 @@
-/* SwipeRepas 6.0.0 — palette Terracotta (posée par-dessus app.css) */
+/* DeliSwipe 6.0.0 — palette Terracotta (posée par-dessus app.css) */
 :root{--t:#D8613F;--td:#BD4D31;--tom:#C94C3B;--cr:#FFF8F1;--mou:#E5B94B;--oli:#68705A;--gl:#DFF2F7;--tx:#29231F;--li:#EFE3D6;
  --green:#D8613F;--green-dark:#BD4D31;--brand:#D8613F;--bg:#FFF8F1;--text:#29231F}
 body{background:var(--cr);color:var(--tx)}

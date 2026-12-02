@@ -1,4 +1,4 @@
-/* SwipeRepas — MA FAMILLE 0.1 (6.4.0-beta.19).
+/* DeliSwipe — MA FAMILLE 0.1 (6.4.0-beta.19).
    Chaque membre a ses goûts : « aime », « n'aime pas », allergies, et « mange avec nous cette semaine ».
    Règles pour le groupe (membres présents + toi) :
    - une allergie d'un seul membre compte pour tout le monde (le moteur remplace si possible, avec avertissement) ;

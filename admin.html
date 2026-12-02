@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#D8613F">
-<title>SwipeRepas — Administration</title>
+<title>DeliSwipe — Administration</title>
 <style>
 :root{--t:#D8613F;--f:#2b2b2b;--g:#6b6b6b;--b:#eee;--ok:#2e6b3a;--ko:#a33}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--f);background:#faf7f4}
@@ -20,10 +20,10 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:8px 6px
 .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.8rem;background:#eee}.tag.ok{background:#e3f2e5;color:var(--ok)}.tag.ko{background:#fbe4e4;color:var(--ko)}.tag.p{background:#fff1d6;color:#8a5a00}
 .ligne{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.msg{padding:10px;border-radius:10px;background:#e3f2e5;color:var(--ok);margin:8px 0}.err{background:#fbe4e4;color:var(--ko)}
 </style></head><body>
-<header><h1>🛠️ SwipeRepas — Administration</h1><small id="qui"></small></header>
+<header><h1>🛠️ DeliSwipe — Administration</h1><small id="qui"></small></header>
 <nav id="onglets" hidden></nav>
 <main id="page"><div class="carte">Chargement…</div></main>
-<script src="./js/compte.js?v=6432"></script>
+<script src="./js/compte.js?v=6433"></script>
 <script>
 /* Page d'administration : tout passe par le serveur (Supabase), avec TON compte. Le serveur vérifie à chaque demande
    que tu es administrateur : sans ce droit, rien n'est lisible ni modifiable, même si quelqu'un trouve cette page.
@@ -99,7 +99,7 @@ let filtreV='a_valider';
 const ligneIng=x=>{const [n,q,u]=String(x).split(';');return `${q&&q!=='0'?q+' ':''}${u&&u!=='pce'?u+' ':''}${n}`};
 async function valider(){const L=await rpc('admin_propositions',{filtre:filtreV})||[];
  const chips=[['a_valider','À valider'],['valide','Validées'],['refuse','Refusées']].map(([k,l])=>`<button class="btn mini ${filtreV===k?'':'sec'}" data-fv="${k}">${l}</button>`).join(' ');
- page.innerHTML=bandeau()+`<div class="carte"><h3>📥 Recettes proposées par le moteur</h3><p class="muted"><small>Elles viennent des livres scannés : le moteur a réécrit chaque plat à la façon SwipeRepas. Corrige si besoin, puis valide : la recette arrive dans l’app au prochain lancement.</small></p><div class="ligne">${chips}</div></div>`+
+ page.innerHTML=bandeau()+`<div class="carte"><h3>📥 Recettes proposées par le moteur</h3><p class="muted"><small>Elles viennent des livres scannés : le moteur a réécrit chaque plat à la façon DeliSwipe. Corrige si besoin, puis valide : la recette arrive dans l’app au prochain lancement.</small></p><div class="ligne">${chips}</div></div>`+
  (L.length?L.map(p=>{const r=p.recette,m=r[11]||{},z=p.resume||{},pp=z.plus_proche||{};const st=(m.steps||[]).map(x=>x.text).join('\n');
   return `<div class="carte" data-pid="${esc(p.id)}"><div class="ligne"><span style="font-size:1.6rem">${esc(r[0])}</span><input data-vt value="${esc(r[1])}" style="flex:1;margin:0"></div>
   <p class="muted"><small>${r[2]} min · ${r[7]} kcal · ${r[8]} g prot. par portion (4 pers.) · ${esc(z.livre||'')} p.${esc((z.pages||[]).join(','))}${z.lecture_ocr?` · lecture ${Math.round(z.lecture_ocr*100)} %`:''}</small></p>

@@ -1,4 +1,4 @@
-/* SwipeRepas — TUTORIEL DAILY (6.4.0-beta.8). Un tour guidé de l'app, expliqué par Daily, écran par écran.
+/* DeliSwipe — TUTORIEL DAILY (6.4.0-beta.8). Un tour guidé de l'app, expliqué par Daily, écran par écran.
    Ouverture : carte sur l'accueil tant que le tuto n'a pas été vu, bouton « 📘 Tutoriel » dans le profil, ou ?tuto=1.
    Aucune donnée envoyée : on retient seulement « vu » dans le téléphone (clé swiperepas_tuto_vu). */
 (function(root){

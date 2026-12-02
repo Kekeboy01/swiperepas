@@ -1,4 +1,4 @@
-/* SwipeRepas 6.3.0 — Fiche « Santé & tolérances ».
+/* DeliSwipe 6.3.0 — Fiche « Santé & tolérances ».
    Couche posée PAR-DESSUS app.js + ui6.js, comme ui6 : aucune fonction existante n'est supprimée.
 
    Principes (cahier des charges du 26/11/2026) :

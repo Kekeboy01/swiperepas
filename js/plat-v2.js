@@ -1,4 +1,4 @@
-/* SwipeRepas — ILLUSTRATIONS DES PLATS 2.0 (6.4.0-beta.21).
+/* DeliSwipe — ILLUSTRATIONS DES PLATS 2.0 (6.4.0-beta.21).
    Le moteur dessine le plat à partir de ce qu'il sait qu'il y a dedans : protéine (et sa forme), féculent, légume, sauce, herbes, citron.
    Version plus gourmande : table en bois, assiette avec relief, ombres, dégradés, reflets brillants sur la sauce,
    sauce froide servie dans un petit ramequin, herbes fraîches. Tout est dessiné (SVG), rien n'est copié.

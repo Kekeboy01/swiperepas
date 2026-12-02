@@ -1,4 +1,4 @@
-/* SwipeRepas — COMPTES 0.1 (6.4.0-beta.8). Connexion facultative : lien magique par e-mail ou Google (Supabase Auth).
+/* DeliSwipe — COMPTES 0.1 (6.4.0-beta.8). Connexion facultative : lien magique par e-mail ou Google (Supabase Auth).
    Chargé AVANT app.js : au retour du lien magique ou de Google, les jetons arrivent dans l'adresse (#access_token=…)
    et l'app efface l'adresse au démarrage ; on les lit donc ici en premier.
    Sans compte, l'app marche exactement comme avant (tout reste dans le téléphone). La fiche Santé ne part jamais sur le serveur.

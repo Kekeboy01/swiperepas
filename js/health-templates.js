@@ -1,4 +1,4 @@
-/* SwipeRepas 6.3.0 — Profils de départ « Santé & tolérances ».
+/* DeliSwipe 6.3.0 — Profils de départ « Santé & tolérances ».
    Recherche documentaire du 26/11/2026, sources officielles françaises (Assurance Maladie / ameli.fr, Santé.fr,
    SNFGE, sociétés savantes, associations de patients). Chaque aliment est relié à la phrase de la source qui le justifie.
 

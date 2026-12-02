@@ -1,4 +1,4 @@
-/* SwipeRepas — PHOTOS DES PLATS 0.2 (index : nom du plat → fichier, une photo peut servir à plusieurs variantes)
+/* DeliSwipe — PHOTOS DES PLATS 0.2 (index : nom du plat → fichier, une photo peut servir à plusieurs variantes)
    0.1 (6.4.0-beta.22).
    Photos créées par la personne (Gemini, Copilot… à partir des prompts fournis) et rangées dans assets/photos/<nom-du-plat>.webp.
    La liste des photos disponibles est dans assets/photos/index.json. La photo de la personne elle-même (📷) reste prioritaire. */

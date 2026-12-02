@@ -1,4 +1,4 @@
-/* SwipeRepas — PHOTO DE MON REPAS 0.1 (6.4.0-beta.19).
+/* DeliSwipe — PHOTO DE MON REPAS 0.1 (6.4.0-beta.19).
    Sur la fiche d'une recette : « 📷 Ajouter ma photo ». La photo (prise ou choisie) est réduite (1000 px, JPEG)
    et gardée UNIQUEMENT sur le téléphone (IndexedDB). Elle remplace l'illustration partout : fiche, swipe, listes.
    Plus tard (avec validation dans l'admin) : partager sa photo avec les autres utilisateurs. */
