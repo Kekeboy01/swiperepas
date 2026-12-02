@@ -1,6 +1,6 @@
-/* DeliSwipe — palette « Terracotta doux » (02/12/2026) : terracotta + sauge du logo (posée par-dessus app.css) */
-:root{--t:#D8613F;--td:#BD4D31;--tom:#C94C3B;--cr:#FFF8F1;--mou:#E5B94B;--oli:#6B7F6E;--sauge:#6B7F6E;--sauge-f:#3F5244;--sauge-c:#E7EEE8;--corail:#F07868;--gl:#DFF2F7;--tx:#29231F;--li:#EFE3D6;
- --green:#D8613F;--green-dark:#BD4D31;--brand:#D8613F;--bg:#FFF8F1;--text:#29231F;--green2:#6B7F6E;--mint:#E7EEE8}
+/* DeliSwipe — palette « Épurée » (02/12/2026) : blanc cassé, boutons anthracite, touches sauge et corail du logo (posée par-dessus app.css) */
+:root{--t:#2B2B2B;--td:#1F1F1F;--tom:#C94C3B;--cr:#FAF9F7;--mou:#E5B94B;--oli:#6B7F6E;--sauge:#6B7F6E;--sauge-f:#3F5244;--sauge-c:#E7EEE8;--corail:#F07868;--gl:#EEF2EE;--tx:#262626;--li:#E9E6E1;
+ --green:#2B2B2B;--green-dark:#1F1F1F;--brand:#2B2B2B;--bg:#FAF9F7;--text:#262626;--green2:#6B7F6E;--mint:#E7EEE8}
 body{background:var(--cr);color:var(--tx)}
 .btn{background:var(--t);border-color:var(--t);color:#fff;border-radius:16px}
 .btn:hover{background:var(--td)}
@@ -34,7 +34,7 @@ main#app{padding-bottom:90px}
 .actions6{display:grid;gap:12px;margin:16px 0}.actions6.two{grid-template-columns:1fr 1fr}
 .act6{display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto auto;align-items:center;text-align:left;background:#fff;border:1.5px solid var(--li);border-radius:20px;padding:16px;color:var(--tx);column-gap:10px}
 .act6 span{grid-row:1/3;font-size:1.8rem}.act6 b{font-size:1.05rem;text-transform:uppercase;letter-spacing:.02em}.act6 small{color:#7a6d63}
-.act6:first-child{background:var(--t);border-color:var(--t);color:#fff}.act6:first-child small{color:#fde3d8}
+.act6:first-child{background:var(--t);border-color:var(--t);color:#fff}.act6:first-child small{color:#D6D3CE}
 .actions6.two .act6{grid-template-columns:1fr;text-align:center;padding:22px;background:#fff;color:var(--tx);border-color:var(--li)}
 .actions6.two .act6.on{border-color:var(--t);color:var(--td);box-shadow:0 0 0 2px var(--t) inset}
 /* Profil */
@@ -42,9 +42,9 @@ main#app{padding-bottom:90px}
 .sec6>summary{padding:14px 16px;font-weight:700;cursor:pointer;list-style:none}
 .sec6>summary::after{content:'›';float:right;transition:.2s}.sec6[open]>summary::after{transform:rotate(90deg)}
 .sec6>div{padding:0 16px 14px}
-.row6{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f5ece3}
+.row6{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #EFECE8}
 .stepper{display:flex;align-items:center;gap:10px}.stepper button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--li);background:var(--cr);font-size:1.1rem}
-.seg6{display:inline-flex;background:#f6ebe0;border-radius:999px;padding:3px;flex-wrap:wrap}
+.seg6{display:inline-flex;background:#F0EEEA;border-radius:999px;padding:3px;flex-wrap:wrap}
 .seg6 button{border:0;background:none;padding:7px 12px;border-radius:999px;font-size:.88rem;color:var(--tx)}
 .seg6 button.on{background:var(--t);color:#fff;font-weight:700}
 /* Prep meal */
@@ -65,11 +65,11 @@ main#app{padding-bottom:90px}
 .plan6{padding:8px 14px}.weeks6{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .days6{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
 .days6 button{flex:1;min-width:44px;background:#fff;border:1.5px solid var(--li);border-radius:14px;padding:6px 2px;font-size:.78rem;display:flex;flex-direction:column;align-items:center;color:var(--tx)}
-.days6 button small{font-size:1rem;font-weight:700}.days6 button.has{border-color:#f0b9a4}
+.days6 button small{font-size:1rem;font-weight:700}.days6 button.has{border-color:#C9D3CA}
 .days6 button.on{background:var(--t);color:#fff;border-color:var(--t)}
 .dayhead6{display:flex;justify-content:space-between;align-items:center}.dayhead6 h2{margin:6px 0}
 .day6{background:#fff;border-radius:18px;border:1.5px solid var(--li)}
-.meal6{display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px solid #f5ece3;padding:4px 10px 4px 0}
+.meal6{display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px solid #EFECE8;padding:4px 10px 4px 0}
 .meal6:last-child{border-bottom:0}
 .meal6-main{flex:1;display:flex;gap:10px;align-items:center;background:none;border:0;text-align:left;padding:10px 0 10px 12px;color:var(--tx)}
 .meal6-ico{font-size:1.3rem}.meal6-txt{display:flex;flex-direction:column}
@@ -87,16 +87,17 @@ main#app{padding-bottom:90px}
 .tabs6 button{flex:1;background:none;border:0;padding:10px;font-weight:600;color:#8b7d72;border-bottom:3px solid transparent}
 .tabs6 button.on{color:var(--t);border-color:var(--t)}
 .ings6{display:flex;flex-direction:column}
-.ing6{display:grid;grid-template-columns:1fr auto 18px;gap:10px;align-items:center;background:none;border:0;border-bottom:1px solid #f5ece3;padding:12px 2px;text-align:left;color:var(--tx);font-size:.98rem}
+.ing6{display:grid;grid-template-columns:1fr auto 18px;gap:10px;align-items:center;background:none;border:0;border-bottom:1px solid #EFECE8;padding:12px 2px;text-align:left;color:var(--tx);font-size:.98rem}
 .ing6 b{color:#5d5249;font-weight:600}.ing6 i{font-style:normal;color:#b9a99b}.ing6.on b,.ing6.on i{color:var(--t)}
 .nut6{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
 .nut6 div{background:var(--cr);border-radius:12px;padding:8px 2px}.nut6 b{display:block}.nut6 small{font-size:.72rem;color:#7a6d63}
 .bar6{display:flex;justify-content:space-around;margin:12px 0}
 .bar6 button{background:none;border:0;display:flex;flex-direction:column;align-items:center;font-size:1.3rem;color:var(--tx)}
 .bar6 small{font-size:.75rem;color:#7a6d63}
-.cons6>div{padding:10px 0;border-bottom:1px solid #f5ece3}.cons6 p{margin:4px 0 0;font-size:.92rem}
+.cons6>div{padding:10px 0;border-bottom:1px solid #EFECE8}.cons6 p{margin:4px 0 0;font-size:.92rem}
 .btn.wide{width:100%}
 
 /* palette Terracotta doux : touches sauge */
 .swipe-card.swipe-like{box-shadow:0 14px 38px #6B7F6E55}
 .mot6a{color:#262626}.mot6b{color:var(--sauge)}
+.chip.on,.choice.on{background:var(--sauge-c)!important;border-color:var(--sauge)!important;color:var(--sauge-f)!important}

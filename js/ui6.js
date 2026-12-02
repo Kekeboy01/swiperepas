@@ -253,5 +253,5 @@ app.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(!
 },true);
 
 /* ---------- Démarrage ---------- */
-try{profil6();document.querySelector('meta[name=theme-color]')?.setAttribute('content','#D8613F')}catch(e){}
+try{profil6();document.querySelector('meta[name=theme-color]')?.setAttribute('content','#FAF9F7')}catch(e){}
 })();
