@@ -12,6 +12,7 @@ const S=state,REG={fete_forcee:'auto',modules_beta:{},premium_actif:false,pubs_a
 let pret=false;
 /* avec un compte connecté, on envoie son jeton (les règles du serveur savent alors qui parle) ; sinon la clé publique seule */
 async function entetes(){const t=root.SRAuth?await root.SRAuth.jeton().catch(()=>null):null;return Object.assign({},H,t?{'Authorization':'Bearer '+t}:{})}
+function fonction(nom,args){return entetes().then(h=>root.fetch(URL+'/functions/v1/'+nom,{method:'POST',headers:h,body:JSON.stringify(args||{})})).then(r=>r.json().catch(()=>null))}
 function rpc(nom,args){return entetes().then(h=>root.fetch(URL+'/rest/v1/rpc/'+nom,{method:'POST',headers:h,body:JSON.stringify(args||{})})).then(r=>r.ok?r.json().catch(()=>null):Promise.reject(r.status))}
 function compter(evt){try{rpc('compter',{evt}).catch(()=>{})}catch(e){}}
 function reglages(){return root.fetch(URL+'/rest/v1/reglages?select=cle,valeur',{headers:H}).then(r=>r.ok?r.json():[]).then(L=>{(L||[]).forEach(x=>REG[x.cle]=x.valeur);pret=true;appliquerFete();accueil();if(typeof root.render==='function')root.render()}).catch(()=>{})}
@@ -36,7 +37,7 @@ function remplacements(r){const k=(r._sr&&r._sr.k)||r[1]+'|'+r[4];if(CACHE[k]!==
 function versRecette(r,d){const R=d.resultats||{};return{titre:r[1],cle:(r._sr&&r._sr.k)||r[1]+'|'+r[4],version:d.version,ingredients:(d.ingredients||[]).map(g=>({nom:g.nom,quantite:g.quantite,raison:g.cles?null:'ingrédient non reconnu par le moteur',par_profil:g.cles?Object.fromEntries(Object.entries(g.cles).map(([p,c])=>[p,R[c]||{resultat:'UNKNOWN',raison:'résultat absent du serveur'}])):null}))}}
 function documentMoteur(nom){return rpc('document_moteur',{nom_doc:nom})}
 function retour(o){try{entetes().then(h=>root.fetch(URL+'/rest/v1/retours',{method:'POST',headers:Object.assign({'Prefer':'return=minimal'},h),body:JSON.stringify({cas:String(o.cas||'').slice(0,300),cible:String(o.cible||'').slice(0,120),avis:o.avis,version:String(o.version||'').slice(0,60)})})).catch(()=>{})}catch(e){}}
-root.SRServeur={module_actif,rpc,compter,reglages:()=>REG,pret:()=>pret,droits,emplacementPub,remplacements,documentMoteur,retour,URL};
+root.SRServeur={module_actif,rpc,fonction,compter,reglages:()=>REG,pret:()=>pret,droits,emplacementPub,remplacements,documentMoteur,retour,URL};
 /* compteurs anonymes */
 compter('visite');
 const app=root.document.getElementById('app');

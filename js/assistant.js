@@ -132,16 +132,22 @@ function proposerMenu(){const n=C.menu.n||S.profile.people||4,M=composerMenu(C.m
  const tot=M.reduce((a,r)=>a+Number(r[2]||0),0);
  return dire(`Voici ton menu pour <b>${n} personnes</b>${C.menu.pref&&!/^(non|rien|pas)/.test(N(C.menu.pref))?` (${esc(C.menu.pref)})`:''} :<br>🥗 <b>Entrée</b> — ${esc(M[0][1])}<br>🍽️ <b>Plat</b> — ${esc(M[1][1])}<br>🍰 <b>Dessert</b> — ${esc(M[2][1])}<br><small>Temps de préparation cumulé : environ ${tot} min. Astuce : le dessert se prépare souvent la veille.</small>`,'applaudir',
   M.map(carte).concat([{label:'🛒 Tout ajouter aux courses',act:'menucourses',v:''},{label:'🔁 Un autre menu',act:'dire',v:'autre menu'}]))}
-/* --- IA LOCALE (PC) : les questions que Daily ne sait pas traiter */
+/* --- IA de Daily : questions libres. Gratuit : 5/jour, IA du PC. Premium : 30/jour, IA OVH (fonction daily-premium). */
 const CLIENT=(()=>{try{let c=root.localStorage.getItem('swiperepas_client');if(!c){c=Math.random().toString(36).slice(2)+Date.now().toString(36);root.localStorage.setItem('swiperepas_client',c)}return c}catch(e){return 'anonyme-'+Date.now()}})();
 function demanderIA(texte){const sv=root.SRServeur;if(!sv||!sv.rpc)return false;const r=recette();
  const ctx={recette:r?{titre:r[1],temps:r[2],ingredients:String(r[4]).split('|').map(x=>x.split(';')[0]).slice(0,25),etapes:steps(r).map(x=>x.text).slice(0,12)}:null,
   aime:(S.profile.loved||[]).slice(0,8),naime:(S.profile.disliked||[]).slice(0,8),allergies:(S.profile.allergies||[]).slice(0,8),personnes:S.profile.people||4};
  const m={de:'daily',html:'Je réfléchis… 🤔',pose:'reflechir',actions:[]};C.msgs.push(m);
- sv.rpc('daily_poser',{client_id:CLIENT,texte:texte.slice(0,300),ctx}).then(id=>{if(!id)throw 0;let n=0;
-  const tic=()=>{n++;sv.rpc('daily_reponse',{qid:id,client_id:CLIENT}).then(x=>{if(x&&x.statut==='repondu'&&x.reponse){m.html=esc(x.reponse).replace(/\n/g,'<br>')+'<br><small>✨ réponse de l’IA locale — vérifie toujours les allergies sur l’étiquette.</small>';afficher();return}
-   if(n<25)setTimeout(tic,2000);else{m.html=`Je ne peux pas répondre à ça pour l'instant (mon cerveau sur le PC est en pause 😴). Je sais déjà : proposer une recette, cuisiner avec ce que tu as, orienter tes swipes, faire un menu 3 services, et dans une recette : remplacer un ingrédient, les temps, la conservation.`;afficher()}}).catch(()=>{if(n<25)setTimeout(tic,2000)})};setTimeout(tic,1500)})
- .catch(()=>{m.html=`Je n'ai pas compris 🙈 et je ne peux pas demander à mon cerveau du PC pour l'instant. Je sais : proposer une recette, cuisiner avec ce que tu as, orienter tes swipes, faire un menu 3 services, et dans une recette : remplacer un ingrédient, les temps, la conservation.`;afficher()});
+ const SAIT=`Je sais déjà : proposer une recette, cuisiner avec ce que tu as, orienter tes swipes, faire un menu 3 services, et dans une recette : remplacer un ingrédient, les temps, la conservation.`;
+ const fin=(rep,x)=>{const reste=x&&x.reste!=null?(x.reste===0?`<br><small>C’était ta dernière question à l’IA pour aujourd’hui${x.premium?'':' (5 par jour en gratuit, 30 en premium)'}.</small>`:x.reste===1?'<br><small>Il te reste 1 question à l’IA aujourd’hui.</small>':''):'';
+  m.html=esc(rep).replace(/\n/g,'<br>')+'<br><small>✨ réponse de l’IA de Daily — vérifie toujours les allergies sur l’étiquette.</small>'+reste;m.pose='saluer';afficher()};
+ sv.rpc('daily_poser2',{client_id:CLIENT,texte:texte.slice(0,300),ctx}).then(x=>{
+  if(!x||x.erreur==='limite'){m.html=x&&x.erreur==='limite'?`Tu as utilisé tes ${x.limite||5} questions à l’IA pour aujourd’hui 🙂 Reviens demain${x.premium?'':', ou passe en premium pour en avoir 30 par jour'}. ${SAIT}`:`Je n'ai pas compris 🙈 ${SAIT}`;afficher();return}
+  if(!x.id)throw 0;const id=x.id;let n=0,max=x.cible==='ovh'?30:25;
+  if(x.cible==='ovh'&&sv.fonction)sv.fonction('daily-premium',{qid:id,client_id:CLIENT}).then(f=>{if(f&&f.ok&&f.reponse){n=999;fin(f.reponse,x)}}).catch(()=>{});
+  const tic=()=>{if(n>=999)return;n++;sv.rpc('daily_reponse',{qid:id,client_id:CLIENT}).then(y=>{if(n>=999)return;if(y&&y.statut==='repondu'&&y.reponse){n=999;fin(y.reponse,x);return}
+   if(n<max)setTimeout(tic,2000);else{m.html=`Je ne peux pas répondre à ça pour l'instant (je me repose un peu 😴, réessaie plus tard). ${SAIT}`;afficher()}}).catch(()=>{if(n<max)setTimeout(tic,2000)})};setTimeout(tic,2500)})
+ .catch(()=>{m.html=`Je n'ai pas compris 🙈 et je ne peux pas demander à mon cerveau pour l'instant. ${SAIT}`;afficher()});
  return true}
 /* --- affichage */
 function vue(){const r=recette();return `<div class="dl-fond" data-dlfermer></div><section class="dl-panneau" role="dialog" aria-label="Parler à Daily">
