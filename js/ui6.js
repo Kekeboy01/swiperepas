@@ -82,7 +82,7 @@ const FETE_IMG={'saint-nicolas':'saint-nicolas/daily-saint-nicolas','noel':'noel
 window.home=function(){profil6();const R=rappels(),G=gainsMois();let F=null;try{const fo=window.SRServeur&&SRServeur.reglages().fete_forcee;if(fo&&fo!=='auto'&&fo!=='aucune')F=currentFete()}catch(e){}
  const heroImg=F&&FETE_IMG[F.tenue]?`./assets/daily/${FETE_IMG[F.tenue]}.png?v=2`:dsrc('saluer');
  let feteHtml='';try{feteHtml=F&&typeof window.feteBox0==='function'?window.feteBox0():''}catch(e){}
- return `<section class="home6"><div class="brand6"><img class="logo6" src="./assets/logo-deliswipe.png" alt="DeliSwipe"></div>
+ return `<section class="home6"><div class="brand6"><div class="lock6"><img src="./assets/icons/icon-192.png" alt=""><b><span class="mot6a">Deli</span><span class="mot6b">Swipe</span></b></div></div>
  <div class="hello6"><img class="daily-hero6" src="${heroImg}" alt="Daily"><div><h1>${F?F.emoji+' '+F.nom+' !':'Bonjour !'}</h1><p>${F?(F.jours>1?`Dans ${F.jours} jours. `:F.jours===1?'C’est demain ! ':F.jours===0?'C’est aujourd’hui ! ':'')+'Que faisons-nous aujourd’hui ?':'Que faisons-nous aujourd’hui ?'}</p></div></div>
  ${feteHtml}
  ${R.map(x=>tip(x.txt+(x.btn?`<br>${x.btn}`:''),x.pose)).join('')}
@@ -97,9 +97,15 @@ window.home=function(){profil6();const R=rappels(),G=gainsMois();let F=null;try{
 const nav0=window.nav;window.nav0=nav0;
 window.nav=function(){const it=[['home','🏠','Accueil'],['planning','🗓️','Semaine'],['now','🍳','Cuisiner'],['shopping','🛒','Courses'],['profile','👤','Profil']];
  const cur=state.view==='weekSetup'||state.view==='prep'||state.view==='prep6'||state.view==='swipe'?'planning':['search','pantry','nowCheck'].includes(state.view)?'now':state.view;
- return `<nav class="nav6">${it.map(([v,e,l])=>`<button data-go="${v}" class="${cur===v?'on':''}"><span>${e}</span>${l}</button>`).join('')}</nav>`};
+ const ICO={home:'<path d="M5 12l-2 0l9-9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/>',
+  planning:'<path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-12a2 2 0 0 1-2-2z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/><path d="M8 15h2v2h-2z"/>',
+  now:'<path d="M12 3c1.918 0 3.52 1.35 3.91 3.151a4 4 0 0 1 2.09 7.723l0 7.126h-12v-7.126a4 4 0 1 1 2.092-7.723a4 4 0 0 1 3.908-3.151z"/><path d="M6.161 17.009l11.839-.009"/>',
+  shopping:'<path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M17 17h-11v-14h-2"/><path d="M6 5l14 1l-1 7h-13"/>',
+  profile:'<path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0-8 0"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>'};
+ const svg=v=>`<svg class="ico6" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[v]||''}</svg>`;
+ return `<nav class="nav6">${it.map(([v,e,l])=>`<button data-go="${v}" class="${cur===v?'on':''}"><span>${ICO[v]?svg(v):e}</span>${l}</button>`).join('')}</nav>`};
 const topBar0=window.topBar;window.topBar0=topBar0;
-window.topBar=function(){return `<div class="top6"><button class="toplogo" data-go="home" aria-label="Accueil"><img src="./assets/icons/icon-192.png" alt=""><span class="mot6"><span class="mot6a">Deli</span><span class="mot6b">Swipe</span></span></button><button class="top6-search" data-go="search" aria-label="Rechercher">🔎</button></div>`};
+window.topBar=function(){return `<div class="top6"><button class="toplogo" data-go="home" aria-label="Accueil"><img src="./assets/icons/icon-192.png" alt=""><span class="mot6"><span class="mot6a">Deli</span><span class="mot6b">Swipe</span></span></button><button class="top6-search" data-go="search" aria-label="Rechercher"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0"/><path d="M21 21l-6-6"/></svg></button></div>`};
 
 /* ---------- Profil : la mémoire de DeliSwipe ---------- */
 const profile0=window.profile;window.profile0=profile0;
@@ -253,5 +259,5 @@ app.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(!
 },true);
 
 /* ---------- Démarrage ---------- */
-try{profil6();document.querySelector('meta[name=theme-color]')?.setAttribute('content','#FAF9F7')}catch(e){}
+try{profil6();document.querySelector('meta[name=theme-color]')?.setAttribute('content','#FFF4DF')}catch(e){}
 })();

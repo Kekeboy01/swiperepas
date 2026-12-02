@@ -143,7 +143,7 @@ function boxFiche(r,i){const k=r&&cle(r);if(!r)return '';const L=liste(r);
  <button class="chip" data-adaptoff="${i}">Voir la recette d’origine</button></div>`}
 (typeof app!=='undefined'?app:document.body).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
  if(D.adaptoff!==undefined||D.adapton!==undefined){e.stopPropagation();e.preventDefault();const r=S.recipes[Number(D.adaptoff??D.adapton)];if(!r)return;const k=cle(r);if(D.adaptoff!==undefined)OFF.add(k);else OFF.delete(k);saveOff();toutAdapter(true);root.render()}},true);
-const st=document.createElement('style');st.textContent='.adapt-l{margin:.2rem 0}.adapt-b h3{margin:.1rem 0 .4rem}.adapt-al{background:#fff4e0;border-radius:10px;padding:.5rem .7rem;font-size:.92rem}';document.head.appendChild(st);
+const st=document.createElement('style');st.textContent='.adapt-l{margin:.2rem 0}.adapt-b h3{margin:.1rem 0 .4rem}.adapt-al{background:#FBF1C9;border-radius:10px;padding:.5rem .7rem;font-size:.92rem}';document.head.appendChild(st);
 root.SRAdapt={ligne,boxFiche,toutAdapter,empreinte,cle,_doc:()=>DOC,_set:d=>{DOC=d;sig=''}};
 setTimeout(charger,0);
 })(window);

@@ -13,6 +13,6 @@ const render0=root.render;root.render=function(){const out=render0.apply(this,ar
  const a=accroche(r);if(h&&a&&!h.nextElementSibling?.classList?.contains('accroche')){const p=document.createElement('p');p.className='accroche';p.textContent=a;h.after(p)}}}catch(e){}return out};
 function charger(){const sv=root.SRServeur;if(!sv||!sv.documentMoteur)return;sv.documentMoteur('accroches').then(d=>{if(!d||!d.a)return;A=d.a;try{root.localStorage.setItem(LS,JSON.stringify(d))}catch(e){}}).catch(()=>{})}
 setTimeout(charger,0);
-const st=document.createElement('style');st.textContent='.swipe-card .accroche{margin:.1rem 0 .35rem;font-style:italic;color:#9a4a2c;font-size:.95rem}';document.head.appendChild(st);
+const st=document.createElement('style');st.textContent='.swipe-card .accroche{margin:.1rem 0 .35rem;font-style:italic;color:#8A2445;font-size:.95rem}';document.head.appendChild(st);
 root.SRAccroches={accroche,nb:()=>Object.keys(A).length,_set:d=>{A=d.a||{}}};
 })(window);
