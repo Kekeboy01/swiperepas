@@ -6,15 +6,15 @@
 (function(root){
 if(typeof state==='undefined'||typeof root.render!=='function')return;
 const S=state,app=root.document.getElementById('app'),KEY='swiperepas_beta',KR='swiperepas_beta_retours';
-const on=()=>{try{return localStorage.getItem(KEY)!=='0'}catch(e){return true}}; // actif par défaut (tests en conditions réelles) ; « Désactiver » met '0'
+const on=()=>{try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}; // 6.4.0 : écran de test réservé aux testeurs (lien ?beta=1) ; les remplacements dans les recettes sont pour tout le monde
 try{if(/[?&]beta=1/.test(root.location.search||''))localStorage.setItem(KEY,'1');if(/[?&]beta=0/.test(root.location.search||''))localStorage.removeItem(KEY)}catch(e){}
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let DATA=null,ERR=null,LOADING=false;
 function load(){if(DATA||LOADING)return;LOADING=true;const fin=d=>{DATA=d;LOADING=false;if(S.view==='moteurBeta')root.render()},err=e=>{ERR=String(e);LOADING=false;if(S.view==='moteurBeta')root.render()};
  /* local (copie de test sur le PC) d'abord ; sinon le serveur (version en ligne : les résultats du moteur ne sont pas dans GitHub) */
- root.fetch('./data/moteur_beta.json?v=6441').then(r=>r.ok?r.json():Promise.reject(r.status)).then(fin).catch(()=>root.SRServeur?root.SRServeur.documentMoteur('moteur_beta').then(d=>d?fin(d):err('pas encore de données sur le serveur')).catch(err):err('serveur injoignable'))}
+ root.fetch('./data/moteur_beta.json?v=6442').then(r=>r.ok?r.json():Promise.reject(r.status)).then(fin).catch(()=>root.SRServeur?root.SRServeur.documentMoteur('moteur_beta').then(d=>d?fin(d):err('pas encore de données sur le serveur')).catch(err):err('serveur injoignable'))}
 let PIL=null,PIL_ERR=null,PIL_LOADING=false;
-function loadPil(){if(PIL||PIL_LOADING)return;PIL_LOADING=true;root.fetch('./data/pilote_recettes.json?v=6441').then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{PIL=d;PIL.parCle={};d.recettes.forEach(x=>PIL.parCle[x.cle]=x);PIL_LOADING=false;if(S.modal!=null)root.render()}).catch(e=>{PIL_ERR=String(e);PIL_LOADING=false;if(S.modal!=null||S.view==='moteurBeta')root.render()})}
+function loadPil(){if(PIL||PIL_LOADING)return;PIL_LOADING=true;root.fetch('./data/pilote_recettes.json?v=6442').then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{PIL=d;PIL.parCle={};d.recettes.forEach(x=>PIL.parCle[x.cle]=x);PIL_LOADING=false;if(S.modal!=null)root.render()}).catch(e=>{PIL_ERR=String(e);PIL_LOADING=false;if(S.modal!=null||S.view==='moteurBeta')root.render()})}
 const B=S.beta=S.beta||{onglet:'sauces',sauce:null,ing:null,prot:null,profil:null};B.rec=B.rec||{idx:null,ing:null};
 /* profil du foyer -> profil précalculé (allergie lait / œufs, régime végétarien) ; modifiable à la main */
 function profilAuto(){const p=S.profile||{},al=(p.allergies||[]).map(String);if(al.includes('lait'))return'lait';if(al.includes('œufs'))return'oeufs';if(/veget|végét|vegan/i.test(p.diet||''))return'vegetarien';return'aucun'}
@@ -36,12 +36,12 @@ function nonProuve(c){if(!c||c.resultat!=='REVIEW'||!/FUNCTION_MATCH/.test(c.rai
 function liste(titre,arr,cas,montrerRaison,qte){if(!arr||!arr.length)return'';return `<h4>${titre}</h4><ul class="blist">${arr.map(c=>`<li><b>${esc(c.cible)}</b> ${badge(c.status)}${c.denaturation?` <small>· changement ${esc(c.denaturation)}</small>`:''}${montrerRaison||c.resultat!=='CANDIDATE'?`<br><small class="muted">${esc(c.raison||'')}</small>`:''}${c.dimensions_inconnues&&c.dimensions_inconnues.length?`<br><small class="muted">non évalué : ${esc(c.dimensions_inconnues.join(', '))}</small>`:''}${nonProuve(c)}${c.resultat!=='REJECTED'?gainTxt(c,qte):''} ${retour(cas,c.cible)}</li>`).join('')}</ul>`}
 const ROLE_FR={PROTEINE_PRINCIPALE:'protéine principale',FECULENT:'féculent',LEGUME_ACCOMPAGNEMENT:'légume d’accompagnement',GRAS_DE_CUISSON:'matière grasse de cuisson',AROMATIQUE_CUIT:'épice / aromate (cuit)',AROMATIQUE_CRU:'épice / aromate (cru)',BASE_SAUCE_REDUITE:'base de sauce chaude',BASE_SAUCE_FROIDE:'base de sauce froide',EMULSIFIANT:'émulsifiant',PHASE_GRASSE_EMULSION:'matière grasse de l’émulsion',GRAS_DE_ROUX:'matière grasse du roux'};
 /* Fiche recette : « 🔄 Remplacer un ingrédient » (pilote 50 recettes). Affiche seulement ce que le moteur a précalculé. */
-function boxRecette(r,i){if(!on()||!r||(root.SRServeur&&!root.SRServeur.module_actif('remplacements')))return'';if(!PIL&&!PIL_ERR){loadPil();return `<div class="panel brec"><p class="muted">🔄 Chargement des remplacements…</p></div>`}
+function boxRecette(r,i){if(!r||(root.SRServeur&&!root.SRServeur.module_actif('remplacements')))return'';if(!PIL&&!PIL_ERR){loadPil();return `<div class="panel brec"><p class="muted">🔄 Chargement des remplacements…</p></div>`}
  let x=PIL?PIL.parCle[(r._sr&&r._sr.k)||r[1]+'|'+r[4]]:null;
  if(!x&&root.SRServeur){const v=root.SRServeur.remplacements(r);if(v===null)return `<div class="panel brec"><p class="muted">🔄 Je demande les remplacements au serveur…</p></div>`;if(v)x=v}
  if(!x)return `<div class="panel brec"><p class="muted"><small>🔄 Remplacer un ingrédient : pas encore disponible pour cette recette.</small></p></div>`;
  const pa=profilAuto(),p=B.profil||pa,sel=B.rec.idx===i?B.rec.ing:null,g=sel!=null?x.ingredients[sel]:null;
- let h=`<div class="panel brec"><h3>🔄 Remplacer un ingrédient <span class="bb bb-rev">bêta</span></h3><p class="muted"><small>Choisis l’ingrédient qui te manque ou que tu ne veux pas.</small></p>
+ let h=`<div class="panel brec"><h3>🔄 Remplacer un ingrédient</h3><p class="muted"><small>Choisis l’ingrédient qui te manque ou que tu ne veux pas.</small></p>
  <div class="chips">${Object.keys(PNOM).map(k=>`<button class="chip ${k===p?'on':''}" data-brprof="${k}">${PNOM[k]}${k===pa?' (mon profil)':''}</button>`).join('')}</div>
  <div class="chips">${x.ingredients.map((ig,k)=>`<button class="chip ${k===sel?'on':''}" data-bring="${k}" data-brix="${i}">${esc(ig.nom)}</button>`).join('')}</div>`;
  if(g){const res=g.par_profil&&g.par_profil[p];
@@ -83,7 +83,7 @@ function ecran(){if(!DATA){load();return `<div class="beta6"><h2>🧪 Bêta mote
 /* intégration : même schéma que health.js (enveloppe du profil et du rendu) */
 const profile0=root.profile;root.profile=function(){const out=profile0.apply(this,arguments);
  const box=on()?`<button class="act6" data-go="moteurBeta"><span>🧪</span><b>Bêta moteur</b><small>Tester les remplacements d’ingrédients</small></button>`:'';
- const sw=`<p class="center"><small><button class="linkbtn" data-btoggle>${on()?'Désactiver':'Activer'} le mode bêta (test)</button></small></p>`;
+ const sw=on()?`<p class="center"><small><button class="linkbtn" data-btoggle>Quitter le mode testeur</button></small></p>`:'';
  const k='<div class="actions"><button class="btn secondary" data-dailyagain>';return out.includes(k)?out.replace(k,box+sw+k):out+box+sw};
 const render0=root.render;root.render=function(){if(S.view==='moteurBeta'&&S.cook==null){if(!on()){S.view='profile';return render0.apply(this,arguments)}const v=S.view;S.view='profile';const nv=root.nav();S.view=v;app.innerHTML=(root.topBar?root.topBar():'')+ecran()+nv+(S.modal!=null&&typeof root.modal==='function'?root.modal(S.modal):'');return}return render0.apply(this,arguments)};
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset,stop=()=>{e.stopPropagation();e.preventDefault()},rr=()=>root.render();
