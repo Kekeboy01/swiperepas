@@ -55,7 +55,7 @@ function initApp(){
  function paquet(){const p=Object.assign({},S.profile||{});delete p.health;delete p.allergies;delete p.sensible;const o={v:1,profile:p};
   for(const[k,cle]of Object.entries(CLES)){let v=LSg(cle);if(k==='hist'&&Array.isArray(v))v=v.slice(-200);if(v!=null)o[k]=v}return o}
  const localVide=()=>{const p=S.profile||{};return !(p.loved||[]).length&&!(p.disliked||[]).length&&!LSg(CLES.gout)};
- function appliquer(srv,maj){const loc=S.profile||{},p=Object.assign({},srv.profile||{},{health:loc.health,allergies:loc.allergies||[],sensible:loc.sensible||[]});
+ function appliquer(srv,maj){const loc=S.profile||{},p=Object.assign({people:2,loved:[],disliked:[],equipment:[],family:['Moi']},srv.profile||{},{health:loc.health,allergies:loc.allergies||[],sensible:loc.sensible||[]});
   if(loc.health===undefined)delete p.health;LSs(KP+'profile',p);LSs(KP+'onboarded',true);
   for(const[k,cle]of Object.entries(CLES))if(k in srv)LSs(cle,srv[k]);
   const u=session&&session.user;if(u)LSs(K_UID,u.id);if(maj)LSs(K_MAJ,maj);dernier='';root.location.reload()}

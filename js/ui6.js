@@ -24,7 +24,7 @@ const tip=(html,pose='conseils')=>`<div class="daily-tip small">${window.dailyFi
 function profil6(){const p=P();let ch=false;const d=(k,v)=>{if(p[k]===undefined){p[k]=v;ch=true}};
  /* la présentation de Daily (objectif, meal prep) reste la source : si elle change, le profil suit */
  if(p.goal!==p._goal){p.mode=p.goal==='leger'?'allege':p.goal==='equilibre'?'equilibre':'normal';p.proteine=p.goal==='muscle'||(Array.isArray(p.goals)&&p.goals.includes('muscle'));p._goal=p.goal;ch=true}
- if(p.mealprep!==p._mp){p.prepMeal=p.mealprep==='oui';p._mp=p.mealprep;ch=true}d('prepRepas',3);d('semaines',1);d('midis',5);d('soirs',5);d('desserts',0);d('smoothies',0);d('eaux',0);
+ if(p.mealprep!==p._mp){p.prepMeal=p.mealprep==='oui';p._mp=p.mealprep;ch=true}d('people',2);for(const k of ['allergies','loved','disliked','equipment','sensible'])if(!Array.isArray(p[k])){p[k]=[];ch=true}if(!Array.isArray(p.family)){p.family=['Moi'];ch=true}d('prepRepas',3);d('semaines',1);d('midis',5);d('soirs',5);d('desserts',0);d('smoothies',0);d('eaux',0);
  if(ch)save();}
 window.profil6=profil6;
 
