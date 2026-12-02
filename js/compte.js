@@ -35,29 +35,76 @@ async function deconnecter(){const t=session&&session.access_token;session=null;
 root.SRAuth={URL,CLE,api,jeton,charger,lienMagique,google,deconnecter,session:()=>session,utilisateur:()=>session&&session.user,connecte:()=>!!session,surChangement:f=>abonnes.push(f),erreur:()=>root.__SR_AUTH_ERREUR||null};
 if(session)charger();
 
-/* 2) Partie app : bloc « 👤 Mon compte » dans le profil (seulement si l'app est chargée) */
+/* 2) Partie app : bloc « 👤 Mon compte » dans le profil (seulement si l'app est chargée)
+   6.4.0-beta.35 : formule (gratuit / premium), questions Daily du jour, préférences sauvegardées sur le compte
+   (profil sans santé ni allergies, goûts appris, envies, échanges d'ingrédients, historique), suppression du compte. */
 let initFait=false;
+const KP='sr517_',K_UID='swiperepas_sync_uid',K_MAJ='swiperepas_sync_maj';
+const CLES={gout:'swiperepas_gout',envies:'swiperepas_envies_appris',swaps:KP+'swaps',sides:KP+'sides',sauce:KP+'sauce',hist:KP+'hist',gains:KP+'gains',adaptoff:'swiperepas_adapt_off'};
+const LSg=k=>{try{return JSON.parse(root.localStorage.getItem(k)||'null')}catch(e){return null}};
+const LSs=(k,v)=>{try{v==null?root.localStorage.removeItem(k):root.localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(e){}};
+async function rpcAuth(nom,args){const t=await jeton();if(!t)return null;const r=await api('/rest/v1/rpc/'+nom,{method:'POST',headers:{'Authorization':'Bearer '+t},body:JSON.stringify(args||{})}).catch(()=>null);if(!r||!r.ok)return Promise.reject(r?r.status:0);return r.json().catch(()=>null)}
+let googleActif=null;
+api('/auth/v1/settings').then(r=>r.ok?r.json():null).then(d=>{googleActif=!!(d&&d.external&&d.external.google);if(root.SRAuth._initApp&&typeof state!=='undefined'&&state.view==='profile'&&root.render)root.render()}).catch(()=>{googleActif=false});
 function initApp(){
  if(initFait||typeof state==='undefined'||typeof root.profile!=='function')return;initFait=true;
  const S=state,app=root.document.getElementById('app'),C=S.compte=S.compte||{msg:'',envoye:false,email:''};
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const quand=d=>{if(!d)return '';const m=Math.round((Date.now()-new Date(d))/60000);return m<1?'à l’instant':m<60?`il y a ${m} min`:m<1440?`il y a ${Math.round(m/60)} h`:`le ${new Date(d).toLocaleDateString('fr-BE')}`};
+ /* --- préférences : ce qui part sur le compte (jamais la santé, les allergies ni les personnes à protéger) */
+ function paquet(){const p=Object.assign({},S.profile||{});delete p.health;delete p.allergies;delete p.sensible;const o={v:1,profile:p};
+  for(const[k,cle]of Object.entries(CLES)){let v=LSg(cle);if(k==='hist'&&Array.isArray(v))v=v.slice(-200);if(v!=null)o[k]=v}return o}
+ const localVide=()=>{const p=S.profile||{};return !(p.loved||[]).length&&!(p.disliked||[]).length&&!LSg(CLES.gout)};
+ function appliquer(srv,maj){const loc=S.profile||{},p=Object.assign({},srv.profile||{},{health:loc.health,allergies:loc.allergies||[],sensible:loc.sensible||[]});
+  if(loc.health===undefined)delete p.health;LSs(KP+'profile',p);LSs(KP+'onboarded',true);
+  for(const[k,cle]of Object.entries(CLES))if(k in srv)LSs(cle,srv[k]);
+  const u=session&&session.user;if(u)LSs(K_UID,u.id);if(maj)LSs(K_MAJ,maj);dernier='';root.location.reload()}
+ let dernier='',envoi=false;
+ async function envoyer(force){const u=session&&session.user;if(!u||envoi||C.choix||root.localStorage.getItem(K_UID)!==u.id)return;
+  const j=JSON.stringify(paquet());if(!force&&j===dernier)return;envoi=true;
+  try{const t=await rpcAuth('sauver_preferences',{prefs:JSON.parse(j)});dernier=j;if(t){LSs(K_MAJ,t);C.maj=t}}catch(e){}envoi=false}
+ async function synchro(){const u=session&&session.user;if(!u)return;let m=null;try{m=await rpcAuth('mon_compte')}catch(e){return}
+  if(!m)return;C.formule=m.formule;C.premium=!!m.premium;C.fin=m.fin;C.maj=m.prefs_maj;
+  const deja=root.localStorage.getItem(K_UID)===u.id,last=root.localStorage.getItem(K_MAJ);
+  if(!m.preferences){LSs(K_UID,u.id);await envoyer(true)}
+  else if(!deja){if(localVide())return appliquer(m.preferences,m.prefs_maj);C.choix={prefs:m.preferences,maj:m.prefs_maj}}
+  else if(m.prefs_maj&&last&&new Date(m.prefs_maj)-new Date(last)>3000)return appliquer(m.preferences,m.prefs_maj); /* modifié depuis un autre téléphone */
+  else dernier=JSON.stringify(paquet())===JSON.stringify(m.preferences)?JSON.stringify(paquet()):'';
+  try{const cl=root.localStorage.getItem('swiperepas_client');if(cl&&root.SRServeur)C.daily=await root.SRServeur.rpc('daily_info',{client_id:cl})}catch(e){}
+  if(S.view==='profile')root.render()}
+ setInterval(()=>{if(session&&session.user)envoyer(false)},15000);
+ root.document.addEventListener('visibilitychange',()=>{if(root.document.visibilityState==='hidden')envoyer(false)});
  function bloc(){const u=session&&session.user,err=root.SRAuth.erreur();
-  if(session&&u)return `<div class="panel compte6"><h3>👤 Mon compte</h3><p>Connecté : <b>${esc(u.email)}</b> <small class="muted">(${u.fournisseur==='google'?'Google':'lien magique'})</small></p><p class="muted"><small>Ton compte sert à retrouver tes préférences et, plus tard, à partager ta liste en famille. Ta fiche Santé reste dans ce téléphone.</small></p><button class="btn secondary" data-cpdeco>Se déconnecter</button></div>`;
+  if(session&&u){const prem=C.premium,d=C.daily;
+   return `<div class="panel compte6"><h3>👤 Mon compte</h3><p>Connecté : <b>${esc(u.email)}</b></p>
+   <p>Formule : <b>${prem?'⭐ Premium':'Gratuit'}</b>${prem&&C.fin?` <small class="muted">jusqu’au ${new Date(C.fin).toLocaleDateString('fr-BE')}</small>`:''}</p>
+   ${d?`<p class="muted"><small>💬 Questions à l’IA de Daily aujourd’hui : ${d.reste} sur ${d.limite} restantes${prem?'':' (30 par jour en premium)'}.</small></p>`:''}
+   ${C.choix?`<div class="bwarn" style="padding:.6rem;border-radius:12px"><p><b>Ton compte a déjà des préférences</b> (sauvegardées ${esc(quand(C.choix.maj))}). Lesquelles garder ?</p><button class="btn wide" data-cpprendre>☁️ Reprendre celles du compte</button><button class="btn secondary wide" data-cpgarder>📱 Garder celles de ce téléphone</button></div>`
+     :`<p class="muted"><small>☁️ Tes goûts, ton profil et ton historique sont sauvegardés sur ton compte${C.maj?' ('+esc(quand(C.maj))+')':''} : tu les retrouves sur un autre téléphone. Tes allergies et ta fiche Santé restent dans ce téléphone.</small></p>`}
+   ${C.supp?`<div class="bwarn" style="padding:.6rem;border-radius:12px"><p><b>Supprimer ton compte ?</b> Ton adresse e-mail, ta formule et tes préférences sauvegardées seront effacées définitivement. Ce qui est dans ce téléphone reste.</p><button class="btn wide" data-cpsuppok>Oui, supprimer définitivement</button><button class="btn secondary wide" data-cpsuppnon>Annuler</button></div>`:''}
+   <div class="actions"><button class="btn secondary" data-cpdeco>Se déconnecter</button>${C.supp?'':'<button class="btn secondary" data-cpsupp>🗑️ Supprimer mon compte</button>'}</div>
+   ${C.msg?`<p class="muted">${esc(C.msg)}</p>`:''}<p class="muted"><small><a href="./confidentialite.html">🔒 Tes données et ta vie privée</a></small></p></div>`}
   if(session&&!u)return `<div class="panel compte6"><h3>👤 Mon compte</h3><p class="muted">Connexion en cours…</p></div>`;
   return `<div class="panel compte6"><h3>👤 Mon compte <small class="muted">(facultatif)</small></h3>
-   <p class="muted"><small>Sans compte, tout marche comme avant. Avec un compte, tu retrouveras tes préférences (bientôt). Ta fiche Santé reste dans ce téléphone.</small></p>
+   <p class="muted"><small>Sans compte, tout marche comme avant. Avec un compte, tes goûts et ton profil te suivent sur un autre téléphone, et tu peux passer en premium. Tes allergies et ta fiche Santé restent dans ce téléphone.</small></p>
    ${err?`<p class="bwarn">⚠️ ${esc(err)}</p>`:''}
-   <button class="btn wide" data-cpgoogle>Continuer avec Google</button>
-   <div class="field"><label>Ou reçois un lien de connexion par e-mail</label><input type="email" data-cpemail value="${esc(C.email)}" placeholder="ton@email.fr" autocomplete="email"></div>
-   <button class="btn secondary wide" data-cplien>📧 Recevoir le lien magique</button>
-   ${C.msg?`<p class="${C.envoye?'bgain':'bwarn'}">${esc(C.msg)}</p>`:''}</div>`}
+   ${googleActif?'<button class="btn wide" data-cpgoogle>Continuer avec Google</button>':''}
+   <div class="field"><label>${googleActif?'Ou reçois':'Reçois'} un lien de connexion par e-mail (pas de mot de passe)</label><input type="email" data-cpemail value="${esc(C.email)}" placeholder="ton@email.be" autocomplete="email"></div>
+   <button class="btn ${googleActif?'secondary ':''}wide" data-cplien>📧 Recevoir le lien de connexion</button>
+   ${C.msg?`<p class="${C.envoye?'bgain':'bwarn'}">${esc(C.msg)}</p>`:''}<p class="muted"><small><a href="./confidentialite.html">🔒 Tes données et ta vie privée</a></small></p></div>`}
  const profile0=root.profile;root.profile=function(){const out=profile0.apply(this,arguments);const k='<div class="actions"><button class="btn secondary" data-dailyagain>';return out.includes(k)?out.replace(k,bloc()+k):out+bloc()};
- root.SRAuth.surChangement(()=>{if(S.view==='profile')root.render()});
+ root.SRAuth.surChangement(()=>{if(session&&session.user)synchro();if(S.view==='profile')root.render()});
+ if(session&&session.user)setTimeout(synchro,500);
  app.addEventListener('input',e=>{if(e.target&&e.target.dataset&&e.target.dataset.cpemail!==undefined)C.email=e.target.value},true);
  app.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;const D=b.dataset,stop=()=>{e.stopPropagation();e.preventDefault()};
   if(D.cpgoogle!==undefined){stop();root.SRAuth.google();return}
-  if(D.cplien!==undefined){stop();C.msg='Envoi…';C.envoye=false;root.render();const r=await root.SRAuth.lienMagique(C.email);C.envoye=r.ok;C.msg=r.ok?'📧 C’est envoyé ! Ouvre l’e-mail sur ce téléphone et touche le lien.':r.erreur;root.render();return}
-  if(D.cpdeco!==undefined){stop();await root.SRAuth.deconnecter();C.msg='';root.render();return}},true);
+  if(D.cplien!==undefined){stop();C.msg='Envoi…';C.envoye=false;root.render();const r=await root.SRAuth.lienMagique(C.email);C.envoye=r.ok;C.msg=r.ok?'📧 C’est envoyé ! Ouvre l’e-mail sur ce téléphone et touche le lien (regarde aussi dans les indésirables).':r.erreur;root.render();return}
+  if(D.cpprendre!==undefined){stop();const c=C.choix;C.choix=null;appliquer(c.prefs,c.maj);return}
+  if(D.cpgarder!==undefined){stop();C.choix=null;const u=session&&session.user;if(u)LSs(K_UID,u.id);await envoyer(true);C.msg='✓ Les préférences de ce téléphone sont maintenant celles du compte.';root.render();return}
+  if(D.cpsupp!==undefined){stop();C.supp=true;root.render();return}
+  if(D.cpsuppnon!==undefined){stop();C.supp=false;root.render();return}
+  if(D.cpsuppok!==undefined){stop();C.msg='Suppression…';root.render();try{await rpcAuth('supprimer_mon_compte');LSs(K_UID,null);LSs(K_MAJ,null);await root.SRAuth.deconnecter();C.supp=false;C.msg='Ton compte est supprimé. L’app continue de marcher sans compte.'}catch(x){C.msg='La suppression n’a pas marché. Réessaie, ou écris-nous.'}root.render();return}
+  if(D.cpdeco!==undefined){stop();await envoyer(true);await root.SRAuth.deconnecter();C.msg='';C.choix=null;C.daily=null;C.premium=false;root.render();return}},true);
 }
 root.SRAuth._initApp=initApp;
 try{root.document&&root.document.readyState!=='loading'?setTimeout(initApp,0):root.addEventListener('DOMContentLoaded',initApp)}catch(e){}
