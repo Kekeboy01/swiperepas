@@ -83,7 +83,7 @@ function initApp(){
      :`<p class="muted"><small>☁️ Tes goûts, ton profil et ton historique sont sauvegardés sur ton compte${C.maj?' ('+esc(quand(C.maj))+')':''} : tu les retrouves sur un autre téléphone. Tes allergies et ta fiche Santé restent dans ce téléphone.</small></p>`}
    ${C.supp?`<div class="bwarn" style="padding:.6rem;border-radius:12px"><p><b>Supprimer ton compte ?</b> Ton adresse e-mail, ta formule et tes préférences sauvegardées seront effacées définitivement. Ce qui est dans ce téléphone reste.</p><button class="btn wide" data-cpsuppok>Oui, supprimer définitivement</button><button class="btn secondary wide" data-cpsuppnon>Annuler</button></div>`:''}
    <div class="actions"><button class="btn secondary" data-cpdeco>Se déconnecter</button>${C.supp?'':'<button class="btn secondary" data-cpsupp>🗑️ Supprimer mon compte</button>'}</div>
-   ${C.msg?`<p class="muted">${esc(C.msg)}</p>`:''}<p class="muted"><small><a href="./confidentialite.html">🔒 Tes données et ta vie privée</a></small></p></div>`}
+   ${C.msg?`<p class="muted">${esc(C.msg)}</p>`:''}<p class="muted"><small><a href="./confidentialite.html">🔒 Tes données et ta vie privée</a> · <a href="./conditions.html">📜 Conditions d’utilisation</a></small></p></div>`}
   if(session&&!u)return `<div class="panel compte6"><h3>👤 Mon compte</h3><p class="muted">Connexion en cours…</p></div>`;
   return `<div class="panel compte6"><h3>👤 Mon compte <small class="muted">(facultatif)</small></h3>
    <p class="muted"><small>Sans compte, tout marche comme avant. Avec un compte, tes goûts et ton profil te suivent sur un autre téléphone, et tu peux passer en premium. Tes allergies et ta fiche Santé restent dans ce téléphone.</small></p>
@@ -92,7 +92,7 @@ function initApp(){
    ${googleActif&&!C.voirEmail?'<p class="center"><button class="lien6" data-cpvoiremail>Pas de compte Google ? Recevoir un lien par e-mail</button></p>':
    `<div class="field"><label>${googleActif?'Ou reçois':'Reçois'} un lien de connexion par e-mail (pas de mot de passe)</label><input type="email" data-cpemail value="${esc(C.email)}" placeholder="ton@email.be" autocomplete="email"></div>
    <button class="btn ${googleActif?'secondary ':''}wide" data-cplien>📧 Recevoir le lien de connexion</button>`}
-   ${C.msg?`<p class="${C.envoye?'bgain':'bwarn'}">${esc(C.msg)}</p>`:''}<p class="muted"><small><a href="./confidentialite.html">🔒 Tes données et ta vie privée</a></small></p></div>`}
+   ${C.msg?`<p class="${C.envoye?'bgain':'bwarn'}">${esc(C.msg)}</p>`:''}<p class="muted"><small><a href="./confidentialite.html">🔒 Tes données et ta vie privée</a> · <a href="./conditions.html">📜 Conditions d’utilisation</a></small></p></div>`}
  const profile0=root.profile;root.profile=function(){const out=profile0.apply(this,arguments);const k='<div class="actions"><button class="btn secondary" data-dailyagain>';return out.includes(k)?out.replace(k,bloc()+k):out+bloc()};
  root.SRAuth.surChangement(()=>{if(session&&session.user)synchro();if(S.view==='profile')root.render()});
  if(session&&session.user)setTimeout(synchro,500);
