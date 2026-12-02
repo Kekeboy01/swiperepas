@@ -1,6 +1,6 @@
-/* DeliSwipe 6.0.0 — palette Terracotta (posée par-dessus app.css) */
-:root{--t:#D8613F;--td:#BD4D31;--tom:#C94C3B;--cr:#FFF8F1;--mou:#E5B94B;--oli:#68705A;--gl:#DFF2F7;--tx:#29231F;--li:#EFE3D6;
- --green:#D8613F;--green-dark:#BD4D31;--brand:#D8613F;--bg:#FFF8F1;--text:#29231F}
+/* DeliSwipe — palette « Terracotta doux » (02/12/2026) : terracotta + sauge du logo (posée par-dessus app.css) */
+:root{--t:#D8613F;--td:#BD4D31;--tom:#C94C3B;--cr:#FFF8F1;--mou:#E5B94B;--oli:#6B7F6E;--sauge:#6B7F6E;--sauge-f:#3F5244;--sauge-c:#E7EEE8;--corail:#F07868;--gl:#DFF2F7;--tx:#29231F;--li:#EFE3D6;
+ --green:#D8613F;--green-dark:#BD4D31;--brand:#D8613F;--bg:#FFF8F1;--text:#29231F;--green2:#6B7F6E;--mint:#E7EEE8}
 body{background:var(--cr);color:var(--tx)}
 .btn{background:var(--t);border-color:var(--t);color:#fff;border-radius:16px}
 .btn:hover{background:var(--td)}
@@ -96,3 +96,7 @@ main#app{padding-bottom:90px}
 .bar6 small{font-size:.75rem;color:#7a6d63}
 .cons6>div{padding:10px 0;border-bottom:1px solid #f5ece3}.cons6 p{margin:4px 0 0;font-size:.92rem}
 .btn.wide{width:100%}
+
+/* palette Terracotta doux : touches sauge */
+.swipe-card.swipe-like{box-shadow:0 14px 38px #6B7F6E55}
+.mot6a{color:#262626}.mot6b{color:var(--sauge)}

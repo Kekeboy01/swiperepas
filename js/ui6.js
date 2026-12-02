@@ -99,7 +99,7 @@ window.nav=function(){const it=[['home','🏠','Accueil'],['planning','🗓️',
  const cur=state.view==='weekSetup'||state.view==='prep'||state.view==='prep6'||state.view==='swipe'?'planning':['search','pantry','nowCheck'].includes(state.view)?'now':state.view;
  return `<nav class="nav6">${it.map(([v,e,l])=>`<button data-go="${v}" class="${cur===v?'on':''}"><span>${e}</span>${l}</button>`).join('')}</nav>`};
 const topBar0=window.topBar;window.topBar0=topBar0;
-window.topBar=function(){return `<div class="top6"><button class="toplogo" data-go="home" aria-label="Accueil"><img src="./assets/icons/icon-192.png" alt=""><span>DeliSwipe</span></button><button class="top6-search" data-go="search" aria-label="Rechercher">🔎</button></div>`};
+window.topBar=function(){return `<div class="top6"><button class="toplogo" data-go="home" aria-label="Accueil"><img src="./assets/icons/icon-192.png" alt=""><span class="mot6"><span class="mot6a">Deli</span><span class="mot6b">Swipe</span></span></button><button class="top6-search" data-go="search" aria-label="Rechercher">🔎</button></div>`};
 
 /* ---------- Profil : la mémoire de DeliSwipe ---------- */
 const profile0=window.profile;window.profile0=profile0;

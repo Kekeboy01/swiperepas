@@ -22,7 +22,7 @@
 .hcard-up{position:absolute;top:12px;font-size:.75rem;color:#b3a69b}
 .hbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .hb{border-radius:16px;padding:14px 6px;font-weight:800;border:1.5px solid var(--li);background:#fff;color:var(--tx);min-height:56px}
-.hb.ok{border-color:var(--oli);color:#3d6b34}.hb.nope{border-color:var(--t);color:var(--td)}.hb.excl{background:var(--tom);border-color:var(--tom);color:#fff}
+.hb.ok{border-color:var(--oli);color:#3F5244}.hb.nope{border-color:var(--t);color:var(--td)}.hb.excl{background:var(--tom);border-color:var(--tom);color:#fff}
 .health6 .seg6,.sheet .seg6{flex-wrap:nowrap;flex:none}.health6 .seg6 button,.sheet .seg6 button{white-space:nowrap}
 .hpanel{background:var(--cr);border:1.5px solid var(--li);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:.9rem;line-height:1.45}.hpanel p{margin:4px 0}
 .hlist{margin:6px 0 10px;padding-left:18px}.hlist li{margin:4px 0}.hlist small{color:#7a6d63}
