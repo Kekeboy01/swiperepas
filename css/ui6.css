@@ -27,6 +27,7 @@ main#app{padding-bottom:90px}
 .home6{padding:14px 16px}
 .brand6{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--td);font-size:1.1rem}
 .brand6 img{width:32px;height:32px;border-radius:9px}
+.brand6 img.logo6{width:auto;height:58px;border-radius:0}
 .hello6{display:flex;align-items:center;gap:12px;margin:18px 0 8px}
 .daily-hero6{width:120px;height:120px;object-fit:contain;border-radius:50%;background:#fff}
 .hello6 h1{margin:0;font-size:1.7rem}.hello6 p{margin:2px 0 0;font-size:1.1rem}
