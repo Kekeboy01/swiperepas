@@ -88,9 +88,10 @@ function initApp(){
   return `<div class="panel compte6"><h3>👤 Mon compte <small class="muted">(facultatif)</small></h3>
    <p class="muted"><small>Sans compte, tout marche comme avant. Avec un compte, tes goûts et ton profil te suivent sur un autre téléphone, et tu peux passer en premium. Tes allergies et ta fiche Santé restent dans ce téléphone.</small></p>
    ${err?`<p class="bwarn">⚠️ ${esc(err)}</p>`:''}
-   ${googleActif?'<button class="btn wide" data-cpgoogle>Continuer avec Google</button>':''}
-   <div class="field"><label>${googleActif?'Ou reçois':'Reçois'} un lien de connexion par e-mail (pas de mot de passe)</label><input type="email" data-cpemail value="${esc(C.email)}" placeholder="ton@email.be" autocomplete="email"></div>
-   <button class="btn ${googleActif?'secondary ':''}wide" data-cplien>📧 Recevoir le lien de connexion</button>
+   ${googleActif?'<button class="btn wide cp-google" data-cpgoogle><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:8px;background:#fff;border-radius:50%;padding:2px"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continuer avec Google</button>':''}
+   ${googleActif&&!C.voirEmail?'<p class="center"><button class="lien6" data-cpvoiremail>Pas de compte Google ? Recevoir un lien par e-mail</button></p>':
+   `<div class="field"><label>${googleActif?'Ou reçois':'Reçois'} un lien de connexion par e-mail (pas de mot de passe)</label><input type="email" data-cpemail value="${esc(C.email)}" placeholder="ton@email.be" autocomplete="email"></div>
+   <button class="btn ${googleActif?'secondary ':''}wide" data-cplien>📧 Recevoir le lien de connexion</button>`}
    ${C.msg?`<p class="${C.envoye?'bgain':'bwarn'}">${esc(C.msg)}</p>`:''}<p class="muted"><small><a href="./confidentialite.html">🔒 Tes données et ta vie privée</a></small></p></div>`}
  const profile0=root.profile;root.profile=function(){const out=profile0.apply(this,arguments);const k='<div class="actions"><button class="btn secondary" data-dailyagain>';return out.includes(k)?out.replace(k,bloc()+k):out+bloc()};
  root.SRAuth.surChangement(()=>{if(session&&session.user)synchro();if(S.view==='profile')root.render()});
@@ -98,6 +99,7 @@ function initApp(){
  app.addEventListener('input',e=>{if(e.target&&e.target.dataset&&e.target.dataset.cpemail!==undefined)C.email=e.target.value},true);
  app.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;const D=b.dataset,stop=()=>{e.stopPropagation();e.preventDefault()};
   if(D.cpgoogle!==undefined){stop();root.SRAuth.google();return}
+  if(D.cpvoiremail!==undefined){stop();C.voirEmail=true;root.render();return}
   if(D.cplien!==undefined){stop();C.msg='Envoi…';C.envoye=false;root.render();const r=await root.SRAuth.lienMagique(C.email);C.envoye=r.ok;C.msg=r.ok?'📧 C’est envoyé ! Ouvre l’e-mail sur ce téléphone et touche le lien (regarde aussi dans les indésirables).':r.erreur;root.render();return}
   if(D.cpprendre!==undefined){stop();const c=C.choix;C.choix=null;appliquer(c.prefs,c.maj);return}
   if(D.cpgarder!==undefined){stop();C.choix=null;const u=session&&session.user;if(u)LSs(K_UID,u.id);await envoyer(true);C.msg='✓ Les préférences de ce téléphone sont maintenant celles du compte.';root.render();return}
