@@ -233,7 +233,7 @@ function foodRes(q){const h=H();const l=Core.searchFoods(q,ING_());if(String(q||
 function healthScreen(){const h=HE();const rules=h.foodRules,unk=rules.filter(x=>x.status==='UNKNOWN').length;
  const groups=['STRICT_EXCLUSION','AVOID','LIMIT','UNKNOWN','FAVOR','TOLERATED'].map(s=>[s,rules.filter(x=>x.status===s)]).filter(g=>g[1].length);
  return `<div class="health6"><button class="chip" data-go="profile">← Profil</button>
- <h1 class="h6">Santé & tolérances</h1><p class="muted">Daily peut adapter vos propositions de repas à vos besoins et tolérances alimentaires.</p>${DISCLAIMER}
+ <h1 class="h6">Santé & tolérances</h1><p class="muted">Daily peut adapter vos propositions de repas à vos besoins et tolérances alimentaires.</p>${DISCLAIMER}<p class="bwarn appareil6">📱 <b>Propre à cet appareil</b> : tes allergies et ta fiche Santé sont des infos sensibles, elles ne quittent jamais ce téléphone (même avec un compte). Sur une tablette ou un PC, il faudra les remettre.</p>
  <div class="row6"><span>Adapter mes repas avec ces réglages</span><div class="seg6"><button class="${h.enabled?'on':''}" data-henable="1">Oui</button><button class="${h.enabled?'':'on'}" data-henable="0">Non</button></div></div>
  ${questions(h)}
  <h2 class="h2h">Ma situation</h2>

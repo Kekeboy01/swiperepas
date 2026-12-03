@@ -40,7 +40,7 @@ if(session)charger();
    (profil sans santé ni allergies, goûts appris, envies, échanges d'ingrédients, historique), suppression du compte. */
 let initFait=false;
 const KP='sr517_',K_UID='swiperepas_sync_uid',K_MAJ='swiperepas_sync_maj';
-const CLES={gout:'swiperepas_gout',envies:'swiperepas_envies_appris',swaps:KP+'swaps',sides:KP+'sides',sauce:KP+'sauce',hist:KP+'hist',gains:KP+'gains',adaptoff:'swiperepas_adapt_off'};
+const CLES={planner:KP+'planner',plannerPeople:KP+'plannerPeople',shop:KP+'shop',pantry:KP+'pantry',stock:KP+'stock',skip:KP+'skip',prep:KP+'prep',pret:KP+'pret',gout:'swiperepas_gout',envies:'swiperepas_envies_appris',swaps:KP+'swaps',sides:KP+'sides',sauce:KP+'sauce',hist:KP+'hist',gains:KP+'gains',adaptoff:'swiperepas_adapt_off'};
 const LSg=k=>{try{return JSON.parse(root.localStorage.getItem(k)||'null')}catch(e){return null}};
 const LSs=(k,v)=>{try{v==null?root.localStorage.removeItem(k):root.localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(e){}};
 async function rpcAuth(nom,args){const t=await jeton();if(!t)return null;const r=await api('/rest/v1/rpc/'+nom,{method:'POST',headers:{'Authorization':'Bearer '+t},body:JSON.stringify(args||{})}).catch(()=>null);if(!r||!r.ok)return Promise.reject(r?r.status:0);return r.json().catch(()=>null)}
@@ -73,7 +73,7 @@ function initApp(){
   try{const cl=root.localStorage.getItem('swiperepas_client');if(cl&&root.SRServeur)C.daily=await root.SRServeur.rpc('daily_info',{client_id:cl})}catch(e){}
   if(S.view==='profile')root.render()}
  setInterval(()=>{if(session&&session.user)envoyer(false)},15000);
- root.document.addEventListener('visibilitychange',()=>{if(root.document.visibilityState==='hidden')envoyer(false)});
+ let dernierTirage=Date.now();root.document.addEventListener('visibilitychange',()=>{if(root.document.visibilityState==='hidden')envoyer(false);else if(session&&session.user&&Date.now()-dernierTirage>30000){dernierTirage=Date.now();envoyer(false).then(synchro)}}); /* 6.4.8 : au retour sur l'app, on récupère la semaine et les courses modifiées sur un autre appareil */
  function bloc(){const u=session&&session.user,err=root.SRAuth.erreur();
   if(session&&u){const prem=C.premium,d=C.daily;
    return `<div class="panel compte6"><h3>👤 Mon compte</h3><p>Connecté : <b>${esc(u.email)}</b></p>

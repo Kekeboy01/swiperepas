@@ -140,3 +140,11 @@ body::after{left:-18px;bottom:62px;width:170px;height:170px;background-image:url
 .insc6 .insc-ou{margin:.6rem 0 .2rem}
 .insc6 .linkbtn{font-weight:600;color:var(--bet,#A92F55)}
 .insc6 a{color:var(--vp,#293A32)}
+/* 6.4.8 courses en famille */
+.partage-onglets{display:flex;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .8rem}
+.partage6 .shop-row{display:flex;align-items:center;gap:.5rem}
+.partage6 .pnom{flex:1;font-weight:600}
+.partage6 .pq{white-space:nowrap}
+.partage6 .pqui{min-width:3.5rem;text-align:right}
+.partage6 .pcode{letter-spacing:.15em;color:var(--bet,#A92F55)}
+.appareil6{font-size:.9em}
