@@ -135,3 +135,8 @@ body::after{left:-18px;bottom:62px;width:170px;height:170px;background-image:url
 .inst6{border:2px solid var(--bet)!important;background:#fff}
 .inst6 h3{margin-top:0}.inst-e p{margin:.6rem 0 .2rem}.inst-e ol{margin:.2rem 0 .4rem;padding-left:1.3rem}.inst-e li{margin:.2rem 0}
 .inst-autres summary{cursor:pointer;color:var(--vp);font-weight:700;margin-top:.4rem}
+/* 6.4.7 écran « Crée ton compte » */
+.insc6 .cp-google{display:flex;align-items:center;justify-content:center;gap:4px}
+.insc6 .insc-ou{margin:.6rem 0 .2rem}
+.insc6 .linkbtn{font-weight:600;color:var(--bet,#A92F55)}
+.insc6 a{color:var(--vp,#293A32)}
