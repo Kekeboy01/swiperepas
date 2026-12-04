@@ -45,15 +45,36 @@ const sauver=()=>{try{root.localStorage.setItem(LS,JSON.stringify(M))}catch(e){}
 const borne=(x,a,b)=>Math.max(a,Math.min(b,x));
 function apprendre(r,signe){const f=traits(r).filter(k=>!/^[dk]:|:aucun$/.test(k));   /* on n'apprend que les traits qui distinguent un plat */if(!f.length)return;const lr=1/Math.sqrt(f.length),tot=Object.values(M.n).reduce((a,b)=>a+b,0),vite=tot<60?1.6:1;
  for(const k of f){M.w[k]=borne((M.w[k]||0)+signe*lr*vite,-6,8);M.n[k]=(M.n[k]||0)+1;MS.w[k]=borne((MS.w[k]||0)+signe*lr*2,-6,8)}
+ if(Math.abs(signe)>=0.5)compterOuiNon(f,signe>0);
  MS.serie.push(signe>0?1:-1);if(MS.serie.length>6)MS.serie.shift();sauver()}
 function nouvelleSemaine(){const id=new Date().toISOString().slice(0,10);if(M.semaine===id)return;M.semaine=id;for(const k in M.w)M.w[k]=Math.round(M.w[k]*0.9*100)/100;sauver()}
 function phaseCourante(){if(MS.phase!==S.phaseIndex){MS={w:{},serie:[],phase:S.phaseIndex}}}
+/* ---------- ZONES VERTE / ORANGE / ROUGE ----------
+   On compte, pour chaque trait (poisson, sauce crème, pané…), combien de fois il a été gardé ou refusé,
+   et pareil pour chaque PAIRE de traits (ex. poisson + sauce crème) : c'est là qu'on trouve les corrélations
+   (« le poisson oui, la crème oui, mais le poisson à la crème non »).
+   Taux lissé = (oui+1)/(oui+non+2) ; il faut au moins 3 décisions pour classer. ≥ 62 % vert, ≤ 38 % rouge, sinon orange. */
+const PRINC=/^[pftsc]:/;
+function compterOuiNon(f,oui){M.co=M.co||{};M.pc=M.pc||{};const c=oui?'o':'n';
+ for(const k of f){(M.co[k]=M.co[k]||{o:0,n:0})[c]++}
+ const g=f.filter(k=>PRINC.test(k)).sort();for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++){if(g[i].split(':')[0]===g[j].split(':')[0])continue;const k=g[i]+'&'+g[j];(M.pc[k]=M.pc[k]||{o:0,n:0})[c]++}
+ const K=Object.keys(M.pc);if(K.length>600){K.sort((a,b)=>(M.pc[a].o+M.pc[a].n)-(M.pc[b].o+M.pc[b].n)).slice(0,K.length-500).forEach(k=>delete M.pc[k])}}
+const taux=x=>x?(x.o+1)/(x.o+x.n+2):0.5,total=x=>x?x.o+x.n:0;
+const zoneDe=x=>total(x)<3?null:taux(x)>=0.62?'vert':taux(x)<=0.38?'rouge':'orange';
+/* une paire est « parlante » si son taux s'écarte nettement de ce que ses deux traits laissent attendre */
+function correlation(k){const x=(M.pc||{})[k];if(total(x)<3)return 0;const[a,b]=k.split('&'),att=(taux((M.co||{})[a])+taux((M.co||{})[b]))/2;const d=taux(x)-att;return Math.abs(d)>=0.2?d:0}
+function bonusZones(r){const f=traits(r),co=M.co||{};let z=0;
+ for(const k of f){const x=co[k],zn=zoneDe(x);if(!zn)continue;const conf=Math.min(1,total(x)/8);z+=zn==='vert'?0.35*conf:zn==='rouge'?-0.8*conf:0}
+ const g=f.filter(k=>PRINC.test(k)).sort();for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++){const k=g[i]+'&'+g[j],d=correlation(k);if(!d)continue;const conf=Math.min(1,total(M.pc[k])/6),zp=zoneDe(M.pc[k]);
+  z+=3*d*conf+(d<0&&zp==='rouge'?-2*conf:d>0&&zp==='vert'?0.8*conf:0)}   /* une combinaison clairement refusée passe avant le goût de chaque ingrédient seul */
+ return borne(z,-3.5,1.8)}
 /* score de plaisir */
 function score(r,bonusPop){const f=traits(r);if(!f.length)return 0;const tot=Object.values(M.n).reduce((a,b)=>a+b,0);
  let s=0,ex=0;for(const k of f){s+=(M.w[k]||0)+1.5*(MS.w[k]||0);ex+=1/Math.sqrt(1+(M.n[k]||0))}
  s=3*Math.tanh(s/3);   /* plafonné : un goût appris ne doit pas tout écraser */const pop=Number(r[11]&&r[11].populaire||0);s+=0.6*pop/100+(bonusPop&&pop>=70?1:0);
  s+=(tot<40?0.35:tot<150?0.2:0.08)*ex/f.length;
  try{if(S.lovedHit&&S.lovedHit.has(r))s+=0.8}catch(e){}
+ s+=bonusZones(r);
  return s}
 /* ressemblance entre deux plats (0 à 1+) */
 const POIDS={p:0.4,f:0.25,t:0.2,c:0.15,s:0.1};
@@ -97,5 +118,5 @@ function preselection(L,garder){if(!Array.isArray(L)||L.length<=220)return [L,[]
  const pris=new Set(sc.slice(0,150).map(x=>x[1]));for(let i=0;i<n&&pris.size<200;i++)pris.add(i);
  const devant=[],derriere=[];L.forEach((r,i)=>(pris.has(i)?devant:derriere).push(r));return [devant,derriere]}
 function pousser(k,d){M.w[k]=borne((M.w[k]||0)+d,-6,8);MS.w[k]=borne((MS.w[k]||0)+d,-6,8);sauver()}   /* demande explicite à Daily : « plus de poisson » */
-root.SRGout={pousser,traits,score,choisir,preselection,ressemble,memoire:()=>M,moment:()=>MS,_apprendre:apprendre,_reset:()=>{M={w:{},n:{},semaine:''};MS={w:{},serie:[],phase:-1};sauver()}};
+root.SRGout={zones:()=>({co:M.co||{},pc:M.pc||{}}),zoneDe,correlation,taux,total,oublier:k=>{if(M.co)delete M.co[k];if(M.pc)for(const p in M.pc)if(p.split('&').includes(k))delete M.pc[p];if(M.pc)delete M.pc[k];delete M.w[k];sauver()},pousser,traits,score,choisir,preselection,ressemble,memoire:()=>M,moment:()=>MS,_apprendre:apprendre,_reset:()=>{M={w:{},n:{},semaine:''};MS={w:{},serie:[],phase:-1};sauver()}};
 })(window);
