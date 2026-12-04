@@ -102,3 +102,8 @@ body::before,body::after{opacity:.35}
 .nav7 button svg{width:22px;height:22px}
 .ligne7 span{font:600 15px var(--f7)!important;text-transform:none!important}
 .ligne7 small{font-size:12px!important}
+/* 6.5.1 notifications */
+.nt7{display:flex;align-items:flex-start;gap:10px;padding:8px 0;font-size:14px}
+.nt7 input{width:20px;height:20px;accent-color:#2F7054;margin:0;flex:none}
+.ntinv{background:#DCE9D9!important;border:0!important}
+.ntinv p{margin:0 0 8px}
