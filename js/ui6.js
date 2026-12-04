@@ -196,7 +196,7 @@ window.modal=function(i){const r=state.recipes[i];if(!r)return '';const p=state.
  <div class="tabs6"><button class="${tab==='ing'?'on':''}" data-tab6="ing">Ingrédients</button><button class="${tab==='steps'?'on':''}" data-tab6="steps">Étapes</button><button class="${tab==='nut'?'on':''}" data-tab6="nut">Nutrition</button></div>
  ${tab==='ing'?`<p class="muted small">Pour ${p} personne(s)${P().proteine&&searchType(r)==='meal'?' · plus protéiné (+25 % de protéine)':''} · touche un ingrédient pour le changer.</p><div class="ings6">${lignes}</div>${window.SRAdapt?SRAdapt.boxFiche(r,i):''}${window.SRBeta&&window.SRBeta.boxRecette?window.SRBeta.boxRecette(r,i):''}`:tab==='steps'?st:nut}
  ${tipTxt?tip(tipTxt):''}
- <div class="bar6"><button data-cons6="${i}">❄️<small>Conservation</small></button><button data-share6="r${i}">📤<small>Partager</small></button><button data-add6r="${i}">＋<small>Ajouter</small></button></div>
+ <div class="bar6"><button data-cons6="${i}">❄️<small>Conservation</small></button><button data-share6="r${i}">📤<small>Partager</small></button><button data-add6r="${i}">📅<small>Programmer</small></button></div>
  <button class="btn wide" data-cook="${i}">Commencer à cuisiner</button>
  ${extra?`<details class="sec6"><summary>Conseils et infos</summary><div>${extra}</div></details>`:''}
  <details class="sec6"><summary>Plus d’actions</summary><div class="actions"><button class="btn secondary" data-read="${i}">🔊 Lire</button><button class="btn secondary" data-cooked="${i}">✅ Je l’ai cuisiné</button><button class="btn secondary" data-copyrecipe="${i}">📋 Copier</button><button class="btn secondary" data-recipelink="${i}">🔗 Lien</button></div></details><div data-shortbox></div></article></div>`};
