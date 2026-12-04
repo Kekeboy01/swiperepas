@@ -23,7 +23,7 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:8px 6px
 <header><h1>🛠️ DeliSwipe — Administration</h1><small id="qui"></small></header>
 <nav id="onglets" hidden></nav>
 <main id="page"><div class="carte">Chargement…</div></main>
-<script src="./js/compte.js?v=6469"></script>
+<script src="./js/compte.js?v=6470"></script>
 <script>
 /* Page d'administration : tout passe par le serveur (Supabase), avec TON compte. Le serveur vérifie à chaque demande
    que tu es administrateur : sans ce droit, rien n'est lisible ni modifiable, même si quelqu'un trouve cette page.
@@ -121,10 +121,10 @@ async function retours(){const L=await rest('/rest/v1/retours?select=cree_le,avi
  <p class="muted"><small>Les 👎 sont les choses à apprendre au moteur.</small></p></div>`}
 /* ---------- 📈 CE QUI PLAÎT : goût collectif anonyme (gardé / refusé / ouvert / cuisiné / modifié / retour) ---------- */
 let CAT=null;
-async function catalogue(){if(CAT)return CAT;try{const L=await (await fetch('data/recettes.json?v=6469')).json();CAT={};(L||[]).forEach(r=>{if(Array.isArray(r)&&r[1]&&!(r[11]&&r[11].quarantaine))CAT[r[1]]=r})}catch(e){CAT={}}return CAT}
+async function catalogue(){if(CAT)return CAT;try{const L=await (await fetch('data/recettes.json?v=6470')).json();CAT={};(L||[]).forEach(r=>{if(Array.isArray(r)&&r[1]&&!(r[11]&&r[11].quarantaine))CAT[r[1]]=r})}catch(e){CAT={}}return CAT}
 const NOMT={p:'',f:'',t:'',s:'sauce ',c:'cuisine '};
 const nomTrait=k=>k.split('&').map(x=>{const[g,v]=x.split(':');return (NOMT[g]||'')+String(v||'').replace(/_/g,' ')}).join(' + ');
-async function plait(){const [G,C,JN]=await Promise.all([rpc('admin_gout'),catalogue(),rpc('admin_journal',{jours:28}).catch(()=>null)]);const R=(G&&G.recettes)||[],T=(G&&G.traits)||[];
+async function plait(){const [G,C,JN,RQX,ORT]=await Promise.all([rpc('admin_gout'),catalogue(),rpc('admin_journal',{jours:28}).catch(()=>null),rpc('admin_recherches',{jours:28}).catch(()=>null),rpc('admin_orthographe',{jours:90}).catch(()=>null)]);const R=(G&&G.recettes)||[],T=(G&&G.traits)||[];
  const taux=x=>(x.oui+1)/(x.oui+x.non+2),pc=v=>Math.round(100*v)+' %';
  const pistes=x=>{const r=C[x.cle],m=(r&&r[11])||{},P=[],dec=x.oui+x.non,t=taux(x);
   if(dec>=5&&t>=0.65){if(!m.allege&&Number(r&&r[7])>=600)P.push('🥗 plaît beaucoup : créer une version allégée');if(m.famille!=='salade'&&!/^salade/i.test(x.cle))P.push('🍱 à proposer en prep meal');}
@@ -137,9 +137,10 @@ async function plait(){const [G,C,JN]=await Promise.all([rpc('admin_gout'),catal
  const M={};T.forEach(t=>M[t.cle]=t);
  const combos=T.filter(t=>t.cle.includes('&')&&t.oui+t.non>=3).map(t=>{const[a,b]=t.cle.split('&'),att=((M[a]?taux(M[a]):.5)+(M[b]?taux(M[b]):.5))/2,d=taux(t)-att;return [t,d]}).filter(x=>Math.abs(x[1])>=0.2).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,12);
  const zone=(titre,L)=>`<div class="carte" style="flex:1;min-width:220px"><h3>${titre}</h3>${L.length?L.sort((a,b)=>(b.oui+b.non)-(a.oui+a.non)).slice(0,15).map(t=>`<div>${esc(nomTrait(t.cle))} <small class="muted">${t.oui} 👍 · ${t.non} 👎 (${pc(taux(t))})</small></div>`).join(''):'<small class="muted">Pas encore assez de données.</small>'}</div>`;
- const RQ=(JN&&JN.recherches)||[],PL=(JN&&JN.plats)||[];
+ const RQ=RQX||[],PL=(JN&&JN.plats)||[],OR=ORT||[];
  const journal=`<div class="carte"><h3>🧾 Journal des 28 derniers jours</h3><p><b>${JN?JN.appareils:0}</b> appareils · <b>${JN?JN.evenements:0}</b> événements <small class="muted">(personnes distinctes, pas des clics ; effacé après 90 jours)</small></p>
- <h4>🔎 Ce que les gens cherchent</h4>${RQ.length?`<table><tr><th>Recherche</th><th>Personnes</th><th>Résultats (moy.)</th><th>Sans résultat</th></tr>${RQ.slice(0,30).map(q=>`<tr><td>${esc(q.requete)}</td><td>${q.personnes}</td><td>${q.resultats_moyens??'—'}</td><td>${q.sans_resultat?'<b>'+q.sans_resultat+'</b> ⚠️':'0'}</td></tr>`).join('')}</table>`:'<small class="muted">Pas encore de recherche enregistrée.</small>'}
+ <h4>🔎 Ce que les gens cherchent, et ce que ça donne</h4><p class="muted"><small>En personnes distinctes. « Sans résultat » ⚠️ = le plat manque au catalogue. Des résultats mais rien d’ouvert = le plat existe mais ne donne pas envie (photo, titre, recette).</small></p>${RQ.length?`<div style="overflow:auto"><table><tr><th>Recherche</th><th>Personnes</th><th>Résultats</th><th>Sans résultat</th><th>Ouvert</th><th>Programmé</th><th>Cuisiné</th><th>❤️</th></tr>${RQ.slice(0,40).map(q=>`<tr><td>${esc(q.requete)}${q.corrige_en?`<br><small class="muted">corrigé en « ${esc(q.corrige_en)} »</small>`:''}</td><td><b>${q.personnes}</b></td><td>${q.resultats_moyens??'—'}</td><td>${q.sans_resultat?'<b>'+q.sans_resultat+'</b> ⚠️':'0'}</td><td>${q.ouverts}</td><td>${q.programmes}</td><td>${q.cuisines}</td><td>${q.favoris}</td></tr>`).join('')}</table></div>`:'<small class="muted">Pas encore de recherche enregistrée.</small>'}
+ <h4>✍️ Fautes de frappe repérées (90 jours)</h4><p class="muted"><small>« auto » = l’app a corrigé toute seule et trouvé des résultats. « à la main » = la personne n’a rien trouvé puis a retapé autrement dans la minute et demie. Utile pour ajouter des synonymes ou renommer un plat.</small></p>${OR.length?`<table><tr><th>Tapé</th><th>Voulu</th><th>Comment</th><th>Personnes</th><th>Fois</th></tr>${OR.slice(0,60).map(o=>`<tr><td>${esc(o.de)}</td><td><b>${esc(o.vers)}</b></td><td>${o.source==='auto'?'auto':'à la main'}</td><td>${o.personnes}</td><td>${o.fois}</td></tr>`).join('')}</table>`:'<small class="muted">Rien pour l’instant.</small>'}
  <h4>🍽️ Entonnoir par plat (personnes distinctes)</h4>${PL.length?`<div style="overflow:auto"><table><tr><th>Plat</th><th>Montré</th><th>Gardé</th><th>Refusé</th><th>Ouvert</th><th>Programmé</th><th>Cuisiné</th><th>❤️</th></tr>${PL.slice(0,60).map(x=>`<tr><td>${esc(x.plat)}</td><td>${x.montres}</td><td>${x.gardes}</td><td>${x.refuses}</td><td>${x.vus}</td><td>${x.programmes}</td><td>${x.cuisines}</td><td>${x.favoris}</td></tr>`).join('')}</table></div>`:'<small class="muted">Pas encore de données.</small>'}</div>`;
  page.innerHTML=`<div class="carte"><h3>📈 Profil type (tous les utilisateurs, anonyme)</h3><p class="muted"><small>Calculé sur les plats gardés, refusés et cuisinés. Il faut au moins 3 décisions sur un trait pour le classer. C’est ce profil que l’app utilise pour les nouveaux utilisateurs (leurs propres goûts prennent vite le dessus).</small></p></div>
  <div style="display:flex;gap:10px;flex-wrap:wrap">${zone('🟢 On aime',Z.vert)}${zone('🟠 Ça dépend',Z.orange)}${zone('🔴 On évite',Z.rouge)}</div>

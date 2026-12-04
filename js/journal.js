@@ -8,7 +8,7 @@
 (function(root){
 if(typeof state==='undefined')return;
 const S=state,doc=root.document,app=doc.getElementById('app');if(!app)return;
-const MOTEUR='gout-6.8.3',KA='deliswipe_appareil',KQ='deliswipe_journal_file',KOFF='deliswipe_stats_off';
+const MOTEUR='gout-6.8.4',KA='deliswipe_appareil',KQ='deliswipe_journal_file',KOFF='deliswipe_stats_off';
 const lire=k=>{try{return root.localStorage.getItem(k)}catch(e){return null}};
 const ecrire=(k,v)=>{try{root.localStorage.setItem(k,v)}catch(e){}};
 const coupe=()=>lire(KOFF)==='1';
@@ -19,7 +19,9 @@ let sess=null,derniere=0;
 function session(){const n=Date.now();if(!sess||n-derniere>30*60000)sess=uuid().slice(0,8);derniere=n;return sess}
 const jour=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const titre=r=>Array.isArray(r)?String(r[1]||'').slice(0,140):r?String(r).slice(0,140):null;
+const DEPUIS=new Map();   /* plat ouvert depuis une recherche (cette session) → la recherche */
 function noter(t,r,x,pos){if(coupe())return;let L=[];try{L=JSON.parse(lire(KQ)||'[]')}catch(e){}
+ const pt=titre(r);if(pt&&(t==='programme'||t==='cuisine'||t==='fav')&&DEPUIS.has(pt)){x=Object.assign({},x||{},{q:DEPUIS.get(pt)})}
  const o={t,s:session(),j:jour(),m:MOTEUR};const p=titre(r);if(p)o.p=p;if(pos!=null)o.pos=pos;if(x)o.x=x;
  L.push(o);ecrire(KQ,JSON.stringify(L.slice(-1000)))}
 let envoi=false;
@@ -29,20 +31,24 @@ async function envoyer(){if(envoi||coupe()||!root.SRServeur||!root.navigator.onL
 const R=i=>S.recipes[Number(i)];
 /* cartes montrées : une ligne par carte et par session */
 let vue='',tCarte=0,cCarte='';
-function impression(){if(S.view!=='swipe'||!Array.isArray(S.deck))return;const r=S.deck[S.deckIndex];if(!r)return;if(cCarte!==r[1]){cCarte=r[1];tCarte=Date.now()}const k=sess+'|'+r[1];if(k===vue)return;vue=k;
+function impression(){if(S.view!=='swipe'||!Array.isArray(S.deck))return;const r=S.deck[S.deckIndex];if(!r)return;if(cCarte!==r[1]){cCarte=r[1];tCarte=Date.now()}const k=session()+'|'+r[1];if(k===vue)return;vue=k;
  const p=S.phases&&S.phases[S.phaseIndex];noter('impression',r,p?{phase:p.type}:null,S.deckIndex)}
 /* recherches : mots normalisés et triés, une fois par session et par requête */
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe').replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>1).map(w=>w.replace(/s$/,'')).sort().join(' ').slice(0,40);
 const deja=new Set();let minuteur=null,derniereQ='';
-function recherche(){const q=norm(S.search&&S.search.q);if(!q)return;derniereQ=q;const k=sess+'|'+q;if(deja.has(k))return;deja.add(k);
- let n=null;try{n=(typeof root.searchRows==='function'?root.searchRows():[]).length}catch(e){}noter('recherche',null,{q,n})}
+let precedente=null;   /* {q,n,t} : pour repérer « steack » (0 résultat) puis « steak » tapé à la main */
+function recherche(){const brut=S.search&&S.search.q,q=norm(brut);if(!q)return;derniereQ=q;const k=session()+'|'+q;if(deja.has(k))return;deja.add(k);
+ let n=null;try{n=(typeof root.searchRows==='function'?root.searchRows():[]).length}catch(e){}
+ const x={q,n};const o=S._ortho;if(o&&o.de===brut){x.n=0;x.corrige=norm(o.vers);x.nc=o.n}
+ const P=precedente;if(P&&P.n===0&&!P.corrige&&(x.n||0)>0&&Date.now()-P.t<90000&&root.SROrthographe&&root.SROrthographe.distance(P.q,q,3)<=3&&P.q!==q)x.de=P.q;
+ precedente={q,n:x.n,t:Date.now(),corrige:x.corrige};noter('recherche',null,x)}
 app.addEventListener('input',e=>{if(e.target&&e.target.matches&&e.target.matches('[data-searchq]')){clearTimeout(minuteur);minuteur=setTimeout(recherche,1500)}},true);
 app.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!b.dataset)return;const D=b.dataset;
  try{
   if(D.swipe!==undefined){const r=S.deck&&S.deck[S.deckIndex];if(r){/* temps de décision : au-delà de 60 s, l'app a sans doute été laissée ouverte → pas de mesure */
     const ms=cCarte===r[1]&&tCarte?Date.now()-tCarte:null;noter(D.swipe==='yes'?'oui':'non',r,ms!=null&&ms<=60000?{ms}:{long:1},S.deckIndex);cCarte='';tCarte=0}return}
   if(D.swipeback!==undefined){const r=S.deck&&S.deck[S.deckIndex-1];if(r)noter('retour',r,null,S.deckIndex-1);return}
-  if(D.recipe!==undefined){const r=R(D.recipe);if(r)noter('vue',r,S.view==='search'&&derniereQ?{depuis:'recherche',q:derniereQ}:{depuis:S.view});return}
+  if(D.recipe!==undefined){const r=R(D.recipe);if(r){const dr=S.view==='search'&&derniereQ;if(dr)DEPUIS.set(titre(r),derniereQ);noter('vue',r,dr?{depuis:'recherche',q:derniereQ}:{depuis:S.view})}return}
   if(D.cook!==undefined||D.cooked!==undefined){const r=R(D.cook!==undefined?D.cook:D.cooked);if(r)noter('cuisine',r,{mode:D.cook!==undefined?'pas_a_pas':'declare'});return}
   if(D.hnote!==undefined){const[k,v]=D.hnote.split('|');const h=(S.hist||[])[Number(k)];if(h)noter('note',h.t,{v});return}
   if(D.ingswap!==undefined){const[i,de,vers]=D.ingswap.split('|');const r=R(i);if(r)noter('modif',r,{quoi:'ingredient',de:String(de||'').slice(0,50),vers:String(vers||'').slice(0,50)});return}
