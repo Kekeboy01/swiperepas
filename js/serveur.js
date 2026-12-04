@@ -26,7 +26,11 @@ function appliquerFete(){if(typeof fete0!=='function')return;root.currentFete=fu
  try{const t=new Date();t.setHours(0,0,0,0);let d=x.d(t.getFullYear());if(+d<+t-864e5*(x.ap||0))d=x.d(t.getFullYear()+1);return Object.assign({},x,{date:d,jours:Math.max(0,Math.round((d-t)/864e5))})}catch(e){return Object.assign({},x)}}}
 /* Message d'accueil choisi dans l'admin : montré une fois par message */
 function accueil(){const m=typeof REG.message_accueil==='string'?REG.message_accueil.trim():'';if(!m)return;try{if(root.localStorage.getItem('swiperepas_msg_vu')===m)return;root.localStorage.setItem('swiperepas_msg_vu',m)}catch(e){}if(typeof root.toast==='function')root.toast('🧑‍🍳 '+m)}
-const module_actif=k=>(REG.modules_beta||{})[k]!==false;
+/* état d'une fonction (réglé dans l'admin) : 'on' = ouverte, 'off' = éteinte, 'verrou' = premium et la personne n'a pas le premium.
+   Anciennes valeurs acceptées : true = gratuit, false = éteint. Premium éteint dans l'admin = tout le monde y a accès. */
+function etat(k){const v=(REG.modules_beta||{})[k];if(v===false||v==='off')return 'off';
+ if(v==='premium'&&REG.premium_actif&&!(S.compte&&S.compte.premium))return 'verrou';return 'on'}
+const module_actif=k=>etat(k)==='on';
 /* Droits : préparés pour le premium, mais tout est ouvert tant que premium_actif = false */
 function droits(){return{formule:'gratuit',premium_actif:!!REG.premium_actif,pubs:!!REG.pubs_actives,acces:fonction=>true}}   /* tant que le premium n'existe pas, toutes les fonctions sont ouvertes */
 function emplacementPub(){return REG.pubs_actives?'<div class="pub6 muted"><small>Espace partenaire</small></div>':''}
@@ -37,7 +41,7 @@ function remplacements(r){const k=(r._sr&&r._sr.k)||r[1]+'|'+r[4];if(CACHE[k]!==
 function versRecette(r,d){const R=d.resultats||{};return{titre:r[1],cle:(r._sr&&r._sr.k)||r[1]+'|'+r[4],version:d.version,ingredients:(d.ingredients||[]).map(g=>({nom:g.nom,quantite:g.quantite,raison:g.cles?null:'ingrédient non reconnu par le moteur',par_profil:g.cles?Object.fromEntries(Object.entries(g.cles).map(([p,c])=>[p,R[c]||{resultat:'UNKNOWN',raison:'résultat absent du serveur'}])):null}))}}
 function documentMoteur(nom){return rpc('document_moteur',{nom_doc:nom})}
 function retour(o){try{entetes().then(h=>root.fetch(URL+'/rest/v1/retours',{method:'POST',headers:Object.assign({'Prefer':'return=minimal'},h),body:JSON.stringify({cas:String(o.cas||'').slice(0,300),cible:String(o.cible||'').slice(0,120),avis:o.avis,version:String(o.version||'').slice(0,60)})})).catch(()=>{})}catch(e){}}
-root.SRServeur={module_actif,rpc,fonction,compter,reglages:()=>REG,pret:()=>pret,droits,emplacementPub,remplacements,documentMoteur,retour,URL};
+root.SRServeur={module_actif,etat,rpc,fonction,compter,reglages:()=>REG,pret:()=>pret,droits,emplacementPub,remplacements,documentMoteur,retour,URL};
 /* compteurs anonymes */
 compter('visite');
 const app=root.document.getElementById('app');

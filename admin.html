@@ -23,7 +23,7 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:8px 6px
 <header><h1>🛠️ DeliSwipe — Administration</h1><small id="qui"></small></header>
 <nav id="onglets" hidden></nav>
 <main id="page"><div class="carte">Chargement…</div></main>
-<script src="./js/compte.js?v=6459"></script>
+<script src="./js/compte.js?v=6460"></script>
 <script>
 /* Page d'administration : tout passe par le serveur (Supabase), avec TON compte. Le serveur vérifie à chaque demande
    que tu es administrateur : sans ce droit, rien n'est lisible ni modifiable, même si quelqu'un trouve cette page.
@@ -32,6 +32,7 @@ const A=window.SRAuth,$=s=>document.querySelector(s),page=$('#page');
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const date=d=>d?new Date(d).toLocaleString('fr-BE',{dateStyle:'short',timeStyle:'short'}):'—';
 const FETES=[['auto','Automatique (selon la date)'],['aucune','Aucune fête'],['saint_nicolas','🎁 Saint-Nicolas'],['noel','🎄 Noël'],['nouvel_an','🥂 Nouvel An'],['epiphanie','👑 Épiphanie'],['chandeleur','🥞 Chandeleur'],['carnaval','🎭 Carnaval'],['paques','🐣 Pâques'],['halloween','🎃 Halloween'],['fete_nationale_fr','🇫🇷 Fête nationale française'],['fete_nationale_be','🇧🇪 Fête nationale belge']];
+const FONCTIONS=[['assistant','💬 Discuter avec Daily'],['devine','🔮 Daily devine (aide à choisir)'],['partage','👨‍👩‍👧 Famille partagée (liste, notes, planning)'],['foyer','👥 Profils du foyer (qui mange quoi)'],['adapt','🩺 Adaptations santé'],['remplacements','🔄 Remplacer un ingrédient'],['cuisine','🍳 Mode cuisine pas à pas'],['lire','🔊 Lecture de la recette à voix haute'],['frigo','🧊 Je cuisine avec ce que j’ai'],['pantry','🥫 Garde-manger'],['photo','📷 Mes photos de plats'],['notifs','🔔 Rappels (notifications)'],['liens','🔗 Partager par lien'],['tutoriel','📘 Tutoriel']];
 const EVT={visite:'Visites',recette_vue:'Recettes ouvertes',swipe:'Swipes',semaine_generee:'Semaines générées',courses_ouvertes:'Courses ouvertes',mode_cuisine:'Mode cuisine',remplacement_ouvert:'Remplacements ouverts',tuto_termine:'Tutos terminés',inscription:'Inscriptions'};
 let onglet='bord',msg='',E={};
 async function rest(chemin,o){o=o||{};const t=await A.jeton();const r=await A.api(chemin,Object.assign({},o,{headers:Object.assign({'Authorization':'Bearer '+t},o.headers||{})}));
@@ -78,14 +79,16 @@ async function reglages(){const L=await rest('/rest/v1/reglages?select=cle,valeu
  page.innerHTML=bandeau()+`<div class="carte"><h3>🎉 Fête</h3><p class="muted"><small>« Automatique » : l’app choisit selon la date (ex. Saint-Nicolas 10 jours avant le 6 décembre). Forcer une fête change Daily, les recettes mises en avant et la vitrine, pour tout le monde, au prochain démarrage de l’app.</small></p>
  <select id="fete">${FETES.map(([k,l])=>`<option value="${k}" ${R.fete_forcee===k?'selected':''}>${l}</option>`).join('')}</select><button class="btn" data-s="fete_forcee">Enregistrer la fête</button></div>
  <div class="carte"><h3>💬 Message d’accueil</h3><p class="muted"><small>Affiché une fois aux utilisateurs à l’ouverture de l’app (laisser vide pour rien afficher).</small></p><textarea id="msgacc" rows="2" maxlength="200">${esc(typeof R.message_accueil==='string'?R.message_accueil:'')}</textarea><button class="btn" data-s="message_accueil">Enregistrer le message</button></div>
- <div class="carte"><h3>🧪 Modules</h3>${[['remplacements','🔄 Remplacer un ingrédient'],['repas_test','🍽️ Repas test'],['tutoriel','📘 Tutoriel']].map(([k,l])=>`<label class="ligne"><input type="checkbox" style="width:auto" data-m="${k}" ${mb[k]!==false?'checked':''}> ${l}</label>`).join('')}<button class="btn" data-s="modules_beta">Enregistrer les modules</button></div>
+ <div class="carte"><h3>🎛️ Fonctions de l’app</h3><p class="muted"><small><b>Gratuit</b> : tout le monde l’a. <b>💎 Premium</b> : réservé aux comptes Premium, mais <b>seulement si « Premium actif » est allumé</b> plus bas (sinon c’est gratuit pour tous). <b>Éteint</b> : le bouton disparaît de l’app. Effet au prochain démarrage de l’app.</small></p>
+ <table>${FONCTIONS.map(([k,l])=>{const v=mb[k]===false?'off':(mb[k]==='premium'||mb[k]==='off'?mb[k]:'on');return `<tr><td>${l}</td><td><select data-m="${k}" style="width:auto">${[['on','✅ Gratuit'],['premium','💎 Premium'],['off','⛔ Éteint']].map(([o,t])=>`<option value="${o}" ${v===o?'selected':''}>${t}</option>`).join('')}</select></td></tr>`}).join('')}</table>
+ <button class="btn" data-s="modules_beta">Enregistrer les fonctions</button></div>
  <div class="carte"><h3>💎 Premium et pubs (prévus, éteints)</h3><p class="muted"><small>Tant que c’est éteint, tout est gratuit et sans pub. À n’allumer que quand le paiement et la page de confidentialité seront prêts.</small></p>
  <label class="ligne"><input type="checkbox" style="width:auto" id="prem" ${R.premium_actif===true?'checked':''}> Premium actif</label><label class="ligne"><input type="checkbox" style="width:auto" id="pubs" ${R.pubs_actives===true?'checked':''}> Pubs actives</label><button class="btn sec" data-s="premium">Enregistrer</button></div>`;
  const sauver=async(cle,valeur)=>{await rest('/rest/v1/reglages?cle=eq.'+cle,{method:'PATCH',headers:{'Prefer':'return=minimal'},body:JSON.stringify({valeur,maj_le:new Date().toISOString()})})};
  page.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const s=b.dataset.s;
   if(s==='fete_forcee')await sauver(s,$('#fete').value);
   if(s==='message_accueil')await sauver(s,$('#msgacc').value.trim());
-  if(s==='modules_beta'){const o={};page.querySelectorAll('[data-m]').forEach(c=>o[c.dataset.m]=c.checked);await sauver(s,o)}
+  if(s==='modules_beta'){const o={};page.querySelectorAll('[data-m]').forEach(c=>o[c.dataset.m]=c.value);await sauver(s,o)}
   if(s==='premium'){if(($('#prem').checked||$('#pubs').checked)&&!confirm('Allumer le premium ou les pubs pour tous les utilisateurs ?'))return;await sauver('premium_actif',$('#prem').checked);await sauver('pubs_actives',$('#pubs').checked)}
   msg='✅ Enregistré';reglages()})}
 async function soucis(){const L=await rpc('admin_signalements')||[];const a=L.filter(x=>!x.traite);
