@@ -1,0 +1,104 @@
+/* DeliSwipe — PRÉSENTATION 7 « carnet de cuisine » (6.5.0) : titres Fraunces, texte Inter, photos d'abord, moins d'émojis et de majuscules.
+   Couleurs de la charte : betterave #A92F55 · basilic #2F7054 · crème #FFF4DF · vert profond #293A32 · gris végétal #5E6B62 · bord #E9DCC3 */
+:root{--f7t:"Fraunces",Georgia,"Times New Roman",serif;--f7:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body,button,input,select,textarea{font-family:var(--f7)}
+h1,.h6,.t7,.sheet6 h1,.sheet h1{font-family:var(--f7t);font-weight:600;letter-spacing:-.01em}
+h2{font-family:var(--f7t);font-weight:600}
+.panel h2,.sec6 summary,.eyebrow7{font-family:var(--f7)}
+/* plus de MAJUSCULES criardes */
+.act6 b,.hentry b,.btn,.chip{text-transform:none!important;letter-spacing:0!important}
+/* feuilles de basilic en fond : plus discrètes */
+body::before,body::after{opacity:.35}
+
+/* ---------- menu du bas ---------- */
+.nav7{grid-template-columns:repeat(5,1fr)!important}
+.nav7 button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#5E6B62;background:none;border:0;min-height:52px}
+.nav7 button.on{color:var(--bet,#A92F55);font-weight:600}
+.nav7 button.on::after{display:none}
+
+/* ---------- Accueil ---------- */
+.home7{display:flex;flex-direction:column;gap:12px;padding-bottom:12px}
+.hd7{display:flex;align-items:flex-end;justify-content:space-between;margin-top:4px}
+.date7{margin:0;font-size:13px;color:#5E6B62}
+.t7{margin:2px 0 0;font-size:30px;color:#293A32}
+.eyebrow7{margin:10px 0 0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#2F7054}
+.soir7{background:#fff;border-radius:22px;overflow:hidden;border:1px solid #E9DCC3}
+.soir7-img{display:block;width:100%;padding:0;border:0;background:#EFE3CC;cursor:pointer}
+.soir7-img img{display:block;width:100%;height:210px;object-fit:cover}
+.soir7-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.soir7-b h2{margin:0;font-size:21px;line-height:1.2;color:#293A32}
+.soir7-b .muted{margin:0;font-size:13px}
+.vide7{background:#fff}
+.row7{display:flex;gap:8px;margin-top:6px}
+.btn7{flex:1;min-height:46px;border:0;border-radius:14px;background:#A92F55;color:#fff;font:600 15px var(--f7);cursor:pointer}
+.btn7.sec{flex:none;padding:0 16px;background:#fff;color:#293A32;border:1px solid #E9DCC3;font-weight:500}
+.ent7{display:flex;align-items:baseline;justify-content:space-between}
+.lien7{border:0;background:none;color:#A92F55;font:600 13px var(--f7);padding:8px 0;cursor:pointer}
+.sem7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.jour7{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:2px 0;color:#5E6B62;font:500 12px var(--f7);cursor:pointer}
+.jour7 img,.jour7 i{width:42px;height:42px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-style:normal;box-sizing:border-box}
+.jour7 .plus7{border:1.5px dashed #C9BA9C;color:#8A8F86;font-size:18px}
+.jour7 .pt7{background:#fff;border:1px solid #E9DCC3;font-size:18px}
+.jour7.auj span{color:#A92F55;font-weight:700}
+.jour7.auj img,.jour7.auj i{box-shadow:0 0 0 2px #FFF4DF,0 0 0 4px #A92F55}
+.idees7{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.idee7{min-height:92px;padding:12px 10px;border:1px solid #E9DCC3;border-radius:16px;background:#fff;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:8px;color:#293A32;cursor:pointer}
+.idee7 b{font:600 13px/1.25 var(--f7)}
+.idee7 .ic.bet{color:#A92F55}.idee7 .ic.bas{color:#2F7054}.idee7 .ic.cit{color:#9A7614}
+.plus7z{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.plus7z:empty{display:none}
+
+/* ---------- Profil rangé ---------- */
+.prof7{display:flex;flex-direction:column;gap:6px}
+.grp7 .eyebrow7{margin:14px 4px 6px}
+.lst7{display:flex;flex-direction:column;background:#fff;border:1px solid #E9DCC3;border-radius:18px;overflow:hidden}
+.lst7>*{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+.lst7>*+*{border-top:1px solid #F1E7D3!important}
+.lst7 details.sec6>summary{padding:15px 16px;font:600 15px var(--f7);color:#293A32;list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.lst7 details.sec6>summary::-webkit-details-marker{display:none}
+.lst7 details.sec6>summary::after{content:"›";font-size:20px;color:#8A8F86;transition:transform .15s}
+.lst7 details.sec6[open]>summary::after{transform:rotate(90deg)}
+.lst7 details.sec6>div{padding:0 16px 16px}
+.lst7 details .panel{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;background:none!important}
+.ligne7{display:flex!important;align-items:center;gap:8px;width:100%;padding:15px 16px!important;min-height:52px;text-align:left;color:#293A32;font:600 15px var(--f7);cursor:pointer}
+.ligne7 span{flex:1}
+.ligne7 small{color:#5E6B62;font-weight:400}
+.ligne7 svg{color:#8A8F86}
+
+/* ---------- Découvrir (recherche) : grille de photos ---------- */
+[data-results]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+[data-results] .empty{grid-column:1/-1}
+.search-card{display:flex!important;flex-direction:column;gap:0!important;padding:0!important;overflow:hidden;border-radius:18px!important;background:#fff;border:1px solid #E9DCC3}
+.search-card .search-img{width:100%!important;height:auto!important;aspect-ratio:1;border-radius:0!important;overflow:hidden}
+.search-card .search-img img{width:100%!important;height:100%!important;object-fit:cover;border-radius:0!important}
+.search-card>div:last-child{padding:10px 10px 12px;display:flex;flex-wrap:wrap;gap:6px}
+.search-card h3{width:100%;margin:0 0 2px;font:600 14px/1.25 var(--f7);color:#293A32}
+.search-card .chip{font-size:12px!important;padding:6px 9px!important;min-height:32px}
+.search-card .muted{width:100%;font-size:12px}
+
+/* ---------- Recette ---------- */
+.sheet6 .hero{width:100%;height:260px;object-fit:cover;border-radius:0 0 22px 22px}
+.sheet6 h1{font-size:25px;line-height:1.15;color:#293A32}
+.sheet6 .meta6 span{background:#FFF4DF;border:1px solid #E9DCC3;border-radius:10px;padding:4px 10px;font-size:12px}
+.sheet6 .tabs6{border-bottom:1px solid #E9DCC3}
+.sheet6 .tabs6 button{background:none!important;border:0!important;border-radius:0!important;padding:8px 2px 10px!important;margin-right:18px;color:#5E6B62;font:500 15px var(--f7)}
+.sheet6 .tabs6 button.on{color:#293A32;font-weight:600;box-shadow:inset 0 -2px 0 #A92F55}
+.sheet6 .ing6{border-radius:0!important;border:0!important;border-bottom:1px solid #F1E7D3!important;background:none!important;padding:11px 2px!important}
+
+/* ---------- Courses ---------- */
+.prog7{margin:2px 0 10px}
+.prog7 p{margin:0 0 6px;font-size:13px}
+.bar7{height:4px;border-radius:2px;background:#E9DCC3;overflow:hidden}
+.bar7 i{display:block;height:4px;background:#2F7054;border-radius:2px}
+.partage-onglets{display:grid!important;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:14px;background:#EFE3CC;gap:0!important}
+.partage-onglets .chip{border:0!important;background:transparent!important;color:#5E6B62;min-height:36px;border-radius:10px!important;font-weight:500;box-shadow:none!important}
+.partage-onglets .chip.on{background:#fff!important;color:#293A32!important;font-weight:600;box-shadow:0 1px 2px rgba(41,58,50,.12)!important}
+.shop-rayon{border-radius:18px!important}
+
+/* ---------- Swipe ---------- */
+.swipe-card,.card6{border-radius:26px!important;overflow:hidden}
+.swipe-card h2,.card6 h2{font-family:var(--f7t)}
+.nav7 button span{font-size:11px!important;line-height:1.1;white-space:nowrap}
+.nav7 button svg{width:22px;height:22px}
+.ligne7 span{font:600 15px var(--f7)!important;text-transform:none!important}
+.ligne7 small{font-size:12px!important}
