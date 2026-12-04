@@ -1,4 +1,6 @@
-/* DeliSwipe — LISTE DE COURSES FAMILIALE + NOTES PARTAGÉES (6.4.8)
+/* DeliSwipe — LISTE DE COURSES FAMILIALE + NOTES PARTAGÉES (6.4.8) + SEMAINE PARTAGÉE (6.4.9)
+   6.4.9 : la famille partage aussi la semaine (planning) : ce que l'un planifie, les autres le voient. Le dernier qui modifie gagne.
+   Les courses issues de la semaine commune ne sont plus comptées en double (on prend le maximum), les ajouts à la main s'additionnent.
    Dans Courses, trois onglets : 🛒 Ma liste · 👨‍👩‍👧 Famille · 📝 Notes.
    - Chaque compte de la famille publie sa propre liste (ce qui n'est pas encore coché) : la liste familiale les additionne.
    - On coche dans la liste familiale : c'est coché pour tout le monde (et dans ta liste à toi).
@@ -21,12 +23,26 @@ const msgErr=e=>{const m=String(e&&e.message||e);for(const k in ERR)if(m.include
 const quand=d=>{if(!d)return '';const m=Math.round((Date.now()-new Date(d))/60000);return m<1?'à l’instant':m<60?`il y a ${m} min`:m<1440?`il y a ${Math.round(m/60)} h`:`le ${new Date(d).toLocaleDateString('fr-BE')}`};
 
 /* --- ma liste à moi, en lignes simples [clé, nom, quantité, unité, rayon] (seulement ce qui n'est pas coché) */
-function maListe(){try{return root.shopRows().filter(x=>!S.shopping.checked[x.key]).map(x=>[x.key,x.name,Math.round(x.qty*100)/100,x.unit,x.rayon||''])}catch(e){return[]}}
+function maListe(){try{const tous=root.shopRows().filter(x=>!S.shopping.checked[x.key]);const man=S.shopping.manual;S.shopping.manual=[];let plan;try{plan=root.shopRows()}finally{S.shopping.manual=man}
+ const pq={};for(const x of plan)pq[x.key]=x.qty;const out=[];for(const x of tous){const q=Math.min(x.qty,pq[x.key]||0),m=x.qty-q;if(q>0)out.push([x.key,x.name,Math.round(q*100)/100,x.unit,x.rayon||'','p']);if(m>0.001)out.push([x.key,x.name,Math.round(m*100)/100,x.unit,x.rayon||'','m'])}return out}catch(e){return[]}}
+/* --- semaine partagée : on envoie les plats par leur nom (pas leur numéro) */
+function planPaquet(){const p={},n={};for(const[k,id]of Object.entries(S.planner||{})){const r=S.recipes[id];if(r)p[k]=r[1]}for(const[k,v]of Object.entries(S.plannerPeople||{}))if(p[k]!=null)n[k]=v;return{p,n}}
+let planJ=null,planMaj=null;try{planMaj=localStorage.getItem('deliswipe_fam_plan_maj');planJ=localStorage.getItem('deliswipe_fam_plan_j')}catch(e){}
+const garderPlan=()=>{try{if(planJ==null){localStorage.removeItem('deliswipe_fam_plan_j');localStorage.removeItem('deliswipe_fam_plan_maj')}else{localStorage.setItem('deliswipe_fam_plan_j',planJ);if(planMaj)localStorage.setItem('deliswipe_fam_plan_maj',planMaj)}}catch(e){}};
+async function publierPlan(){if(!P.etat)return;const j=JSON.stringify(planPaquet());if(j===planJ)return;try{const t=await rpc('famille_plan_publier',{plan:JSON.parse(j)});planJ=j;planMaj=t;garderPlan()}catch(e){}}
+function appliquerPlan(){const x=P.etat&&P.etat.plan;if(!x||!x.plan||x.maj===planMaj)return false;const j=JSON.stringify(planPaquet());
+ if(planJ!==null&&j!==planJ)return false; /* j'ai changé ma semaine entre-temps : c'est moi qui envoie */
+ const idx=new Map();S.recipes.forEach((r,i)=>{if(r&&!idx.has(r[1]))idx.set(r[1],i)});const np={},nn={};for(const[k,t]of Object.entries(x.plan.p||{})){const i=idx.get(t);if(i!=null){np[k]=i;if(x.plan.n&&x.plan.n[k]!=null)nn[k]=x.plan.n[k]}}
+ S.planner=np;S.plannerPeople=Object.assign({},S.plannerPeople||{},nn);for(const k of Object.keys(S.plannerPeople))if(np[k]==null)delete S.plannerPeople[k];sauverShop();planJ=JSON.stringify(planPaquet());planMaj=x.maj;garderPlan()
+ if(!x.moi&&root.toast)root.toast('📅 Semaine mise à jour'+(x.prenom?' par '+x.prenom:''));return true}
+async function synchroPlan(){if(!P.etat)return;const j=JSON.stringify(planPaquet());
+ if(planJ===null){const x=P.etat.plan;if(x&&x.plan&&Object.keys(x.plan.p||{}).length){planJ=j;planMaj=null;appliquerPlan();return true}await publierPlan();return false} /* en rejoignant : la semaine de la famille d'abord */
+ if(j!==planJ){await publierPlan();return false}return appliquerPlan()}
 let dernierEnvoi='',enCours=false;
 async function publier(force){if(!connecte()||!P.etat||enCours)return;const L=maListe(),j=JSON.stringify(L);if(!force&&j===dernierEnvoi)return;enCours=true;
  try{await rpc('famille_publier',{lignes:L});dernierEnvoi=j}catch(e){}enCours=false}
 async function charger(silencieux){if(!connecte()){P.etat=null;P.charge=true;return}
- try{P.etat=await rpc('famille_etat');P.charge=true;appliquerCoches();if(P.etat&&!P.noteEdit)P.note=(P.etat.note||{}).texte||''}catch(e){P.charge=true;if(!silencieux)P.msg=msgErr(e)}
+ try{P.etat=await rpc('famille_etat');P.charge=true;const pc=await synchroPlan();appliquerCoches();if(pc&&!actif()&&S.view!=='shopping')root.render();if(P.etat&&!P.noteEdit)P.note=(P.etat.note||{}).texte||''}catch(e){P.charge=true;if(!silencieux)P.msg=msgErr(e)}
  if(S.view==='shopping'&&P.onglet!=='moi'&&!P.noteEdit&&!actif())root.render()}
 const actif=()=>{const a=root.document.activeElement;return a&&a.closest&&a.closest('.partage6')&&/INPUT|TEXTAREA/.test(a.tagName)};
 /* ce qu'un proche a coché dans la liste familiale est aussi coché dans ma liste */
@@ -35,7 +51,8 @@ function appliquerCoches(){const C=(P.etat||{}).coches||{};let ch=false;for(cons
 
 /* --- liste familiale : on additionne les listes de chacun (même article + même unité) */
 function fusion(){const E=P.etat||{},m={};
- for(const l of E.listes||[])for(const x of l.lignes||[]){const[k,nom,q,u,ray]=x;m[k]??={cle:k,nom,qte:0,unite:u,rayon:ray||'🧺 Divers',qui:[]};m[k].qte+=Number(q)||0;const qui=l.moi?'toi':l.prenom;if(!m[k].qui.includes(qui))m[k].qui.push(qui)}
+ for(const l of E.listes||[])for(const x of l.lignes||[]){const[k,nom,q,u,ray,src]=x;m[k]??={cle:k,nom,qte:0,pmax:0,unite:u,rayon:ray||'🧺 Divers',qui:[]};if(src==='p')m[k].pmax=Math.max(m[k].pmax,Number(q)||0);else{m[k].qte+=Number(q)||0;const qui=l.moi?'toi':l.prenom;if(!m[k].qui.includes(qui))m[k].qui.push(qui)}}
+ for(const x of Object.values(m)){x.qte+=x.pmax;if(x.pmax&&!x.qui.includes('semaine'))x.qui.unshift('semaine')}
  const lignes=Object.values(m);for(const e of E.extra||[])lignes.push({cle:'x:'+e.id,id:e.id,nom:e.nom,qte:Number(e.qte)||0,unite:e.unite||'',rayon:'✍️ Ajouté à la main',qui:[e.moi?'toi':e.prenom],extra:true});
  return lignes}
 
@@ -48,7 +65,7 @@ function sansFamille(){return `<section class="panel partage6"><h2>👨‍👩�
  ${P.msg?`<p class="bwarn">${esc(P.msg)}</p>`:''}</section>`}
 function vueFamille(){const E=P.etat,C=E.coches||{},L=fusion(),g={};for(const x of L)(g[x.rayon]??=[]).push(x);
  const membres=(E.membres||[]).map(m=>m.moi?'toi':esc(m.prenom)).join(', ');
- return `<section class="panel partage6"><h2>👨‍👩‍👧 ${esc(E.nom)}</h2><p class="muted"><small>Avec : ${membres}. Code pour inviter : <b class="pcode">${esc(E.code)}</b> <button class="chip" data-pcopiercode>📋 Copier</button></small></p></section>
+ return `<section class="panel partage6"><h2>👨‍👩‍👧 ${esc(E.nom)}</h2><p class="muted"><small>Avec : ${membres}. Code pour inviter : <b class="pcode">${esc(E.code)}</b> <button class="chip" data-pcopiercode>📋 Copier</button></small></p><p class="muted"><small>📅 Votre <b>semaine est partagée</b> : ce que l’un planifie, tout le monde le voit${E.plan&&E.plan.maj?` (modifiée ${quand(E.plan.maj)}${E.plan.prenom?' par '+(E.plan.moi?'toi':esc(E.plan.prenom)):''})`:''}.</small></p></section>
  ${L.length?Object.entries(g).map(([ray,items])=>`<section class="panel shop-rayon partage6"><h2>${esc(ray)}</h2>${items.map(x=>`<div class="shop-row ${C[x.cle]?'done':''}"><input type="checkbox" data-pcoche="${esc(x.cle)}" ${C[x.cle]?'checked':''}><span class="pnom">${esc(x.nom)}</span><span class="pq">${x.qte?fmtQ(x.qte)+' '+esc(x.unite):''}</span><small class="muted pqui">${x.qui.map(esc).join(', ')}</small>${x.extra?`<button class="chip" data-pretirer="${x.id}">✕</button>`:''}</div>`).join('')}</section>`).join(''):`<section class="panel partage6"><p class="muted">La liste familiale est vide. Ajoute des plats à ta semaine, ou un article ci-dessous.</p></section>`}
  <section class="panel partage6"><div class="field"><label>Ajouter à la liste familiale</label><input data-pajout value="${esc(P.ajout)}" placeholder="ex. 2 l lait, pain, 6 œufs" maxlength="80"></div>
  <div class="actions"><button class="btn" data-pajouter>＋ Ajouter</button><button class="btn secondary" data-pvider>🧹 Retirer ce qui est coché</button><button class="btn secondary" data-pactu>🔄</button></div>
@@ -72,7 +89,7 @@ function lireAjout(t){t=String(t||'').trim();const m=t.match(/^(\d+(?:[.,]\d+)?)
 app.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('button,input[type=checkbox]');if(!b)return;const D=b.dataset,stop=()=>{e.stopPropagation()};
  if(D.ponglet){stop();P.onglet=D.ponglet;P.msg='';root.render();if(P.onglet!=='moi'){await publier(true);await charger();root.render()}return}
  if(D.pcreer!==undefined){stop();P.msg='';try{await rpc('famille_creer',{nom:P.nom,prenom:P.prenom});await charger();await publier(true);await charger()}catch(x){P.msg=msgErr(x)}root.render();return}
- if(D.prejoindre!==undefined){stop();P.msg='';try{await rpc('famille_rejoindre',{code:P.code,prenom:P.prenom});await charger();await publier(true);await charger()}catch(x){P.msg=msgErr(x)}root.render();return}
+ if(D.prejoindre!==undefined){stop();P.msg='';if(Object.keys(S.planner||{}).length&&!root.confirm('En rejoignant, ta semaine sera remplacée par celle de la famille (si elle en a déjà une). On continue ?'))return;planJ=null;garderPlan();try{await rpc('famille_rejoindre',{code:P.code,prenom:P.prenom});await charger();await publier(true);await charger()}catch(x){P.msg=msgErr(x)}root.render();return}
  if(D.pcoche!==undefined){stop();const k=D.pcoche,v=b.checked;if(P.etat){P.etat.coches=P.etat.coches||{};P.etat.coches[k]=v}
   if(!k.startsWith('x:')){try{if(root.shopRows().some(x=>x.key===k)){S.shopping.checked[k]=v;sauverShop()}}catch(x){}}
   root.render();try{await rpc('famille_cocher',{cle:k,coche:v})}catch(x){P.msg=msgErr(x);root.render()}return}
@@ -81,11 +98,11 @@ app.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closes
  if(D.pvider!==undefined){stop();try{await rpc('famille_vider_coches');await publier(true);await charger()}catch(x){P.msg=msgErr(x)}root.render();return}
  if(D.pactu!==undefined){stop();await publier(true);await charger();root.render();return}
  if(D.pcopiercode!==undefined){stop();const c=(P.etat||{}).code||'';const t=`Rejoins notre liste de courses sur DeliSwipe 🛒 : ouvre https://deliswipe.com → Courses → 👨‍👩‍👧 Famille, et entre le code ${c}`;try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);root.toast&&root.toast('Invitation copiée')}}catch(x){}return}
- if(D.pquitter!==undefined){stop();if(!root.confirm('Quitter la famille ? Ta liste ne sera plus partagée.'))return;try{await rpc('famille_quitter');P.etat=null;dernierEnvoi=''}catch(x){P.msg=msgErr(x)}root.render();return}
+ if(D.pquitter!==undefined){stop();if(!root.confirm('Quitter la famille ? Ta liste ne sera plus partagée.'))return;try{await rpc('famille_quitter');P.etat=null;dernierEnvoi='';planJ=null;garderPlan();planMaj=null;garderPlan()}catch(x){P.msg=msgErr(x)}root.render();return}
 },true);
 /* mise à jour automatique : toutes les 12 s quand on regarde la liste familiale ou les notes, et on publie ma liste quand elle change */
-setInterval(()=>{if(root.document.visibilityState!=='visible'||!connecte())return;if(S.view==='shopping'&&P.onglet!=='moi')charger(true);else if(P.etat)publier(false)},12000);
-if(root.SRAuth&&root.SRAuth.surChangement)root.SRAuth.surChangement(()=>{P.charge=false;P.etat=null;dernierEnvoi='';if(connecte())charger(true)});
+setInterval(()=>{if(root.document.visibilityState!=='visible'||!connecte())return;if(S.view==='shopping'&&P.onglet!=='moi')charger(true);else if(P.etat){publier(false);charger(true)}},12000);
+if(root.SRAuth&&root.SRAuth.surChangement)root.SRAuth.surChangement(()=>{P.charge=false;P.etat=null;dernierEnvoi='';if(!connecte()){planJ=null;planMaj=null;garderPlan()}if(connecte())charger(true)});
 setTimeout(()=>{if(connecte())charger(true)},2500);
 root.SRPartage={charger,publier,etat:()=>P.etat};
 })(typeof window!=='undefined'?window:globalThis);
