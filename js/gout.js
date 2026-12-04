@@ -45,8 +45,7 @@ const sauver=()=>{try{root.localStorage.setItem(LS,JSON.stringify(M))}catch(e){}
 const borne=(x,a,b)=>Math.max(a,Math.min(b,x));
 function apprendre(r,signe){const f=traits(r).filter(k=>!/^[dk]:|:aucun$/.test(k));   /* on n'apprend que les traits qui distinguent un plat */if(!f.length)return;const lr=1/Math.sqrt(f.length),tot=Object.values(M.n).reduce((a,b)=>a+b,0),vite=tot<60?1.6:1;
  for(const k of f){M.w[k]=borne((M.w[k]||0)+signe*lr*vite,-6,8);M.n[k]=(M.n[k]||0)+1;MS.w[k]=borne((MS.w[k]||0)+signe*lr*2,-6,8)}
- if(Math.abs(signe)>=0.5)compterOuiNon(f,signe>0);
- MS.serie.push(signe>0?1:-1);if(MS.serie.length>6)MS.serie.shift();sauver()}
+ if(!apprendre.silencieux){MS.serie.push(signe>0?1:-1);if(MS.serie.length>6)MS.serie.shift()}sauver()}
 function nouvelleSemaine(){const id=new Date().toISOString().slice(0,10);if(M.semaine===id)return;M.semaine=id;for(const k in M.w)M.w[k]=Math.round(M.w[k]*0.9*100)/100;sauver()}
 function phaseCourante(){if(MS.phase!==S.phaseIndex){MS={w:{},serie:[],phase:S.phaseIndex}}}
 /* ---------- ZONES VERTE / ORANGE / ROUGE ----------
@@ -55,18 +54,19 @@ function phaseCourante(){if(MS.phase!==S.phaseIndex){MS={w:{},serie:[],phase:S.p
    (« le poisson oui, la crème oui, mais le poisson à la crème non »).
    Taux lissé = (oui+1)/(oui+non+2) ; il faut au moins 3 décisions pour classer. ≥ 62 % vert, ≤ 38 % rouge, sinon orange. */
 const PRINC=/^[pftsc]:/;
-function compterOuiNon(f,oui){M.co=M.co||{};M.pc=M.pc||{};const c=oui?'o':'n';
- for(const k of f){(M.co[k]=M.co[k]||{o:0,n:0})[c]++}
- const g=f.filter(k=>PRINC.test(k)).sort();for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++){if(g[i].split(':')[0]===g[j].split(':')[0])continue;const k=g[i]+'&'+g[j];(M.pc[k]=M.pc[k]||{o:0,n:0})[c]++}
+function compterOuiNon(f,oui,d){d=d||1;M.co=M.co||{};M.pc=M.pc||{};const c=oui?'o':'n';
+ for(const k of f){const x=(M.co[k]=M.co[k]||{o:0,n:0});x[c]=Math.max(0,x[c]+d)}
+ const g=f.filter(k=>PRINC.test(k)).sort();for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++){if(g[i].split(':')[0]===g[j].split(':')[0])continue;const k=g[i]+'&'+g[j];const x=(M.pc[k]=M.pc[k]||{o:0,n:0});x[c]=Math.max(0,x[c]+d)}
  const K=Object.keys(M.pc);if(K.length>600){K.sort((a,b)=>(M.pc[a].o+M.pc[a].n)-(M.pc[b].o+M.pc[b].n)).slice(0,K.length-500).forEach(k=>delete M.pc[k])}}
 const taux=x=>x?(x.o+1)/(x.o+x.n+2):0.5,total=x=>x?x.o+x.n:0;
 const zoneDe=x=>total(x)<3?null:taux(x)>=0.62?'vert':taux(x)<=0.38?'rouge':'orange';
 /* une paire est « parlante » si son taux s'écarte nettement de ce que ses deux traits laissent attendre */
 function correlation(k){const x=(M.pc||{})[k];if(total(x)<3)return 0;const[a,b]=k.split('&'),att=(taux((M.co||{})[a])+taux((M.co||{})[b]))/2;const d=taux(x)-att;return Math.abs(d)>=0.2?d:0}
 function bonusZones(r){const f=traits(r),co=M.co||{};let z=0;
- for(const k of f){const x=co[k],zn=zoneDe(x);if(!zn)continue;const conf=Math.min(1,total(x)/8);z+=zn==='vert'?0.35*conf:zn==='rouge'?-0.8*conf:0}
+ /* le goût de chaque trait seul est déjà dans les poids (M.w) : ici, seulement ce que l'addition ne voit pas, les combinaisons */
  const g=f.filter(k=>PRINC.test(k)).sort();for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++){const k=g[i]+'&'+g[j],d=correlation(k);if(!d)continue;const conf=Math.min(1,total(M.pc[k])/6),zp=zoneDe(M.pc[k]);
-  z+=3*d*conf+(d<0&&zp==='rouge'?-2*conf:d>0&&zp==='vert'?0.8*conf:0)}   /* une combinaison clairement refusée passe avant le goût de chaque ingrédient seul */
+  z+=3*d*conf+(d<0&&zp==='rouge'?-2*conf:d>0&&zp==='vert'?0.8*conf:0);
+  if(d<0&&zp==='rouge')z-=conf*(Math.max(0,M.w[g[i]]||0)+Math.max(0,M.w[g[j]]||0))}   /* combinaison refusée : on retire aussi le bonus que ses deux traits apportent seuls */   /* une combinaison clairement refusée passe avant le goût de chaque ingrédient seul */
  return borne(z,-3.5,1.8)}
 /* ---------- PROFIL TYPE (goût collectif anonyme, servi par le serveur) ----------
    Pour un nouvel utilisateur, on part de ce que les gens aiment en général (traits, paires, plats) ;
@@ -112,22 +112,38 @@ function choisir(L,cands,recents,bonusPop){phaseCourante();if(!cands.length)retu
  return best}
 /* apprentissage : nouveaux plats gardés (+1) et refus (−0,7) */
 let vus=S.saved?S.saved.length:0;
-/* apprentissage par les plats VRAIMENT cuisinés (historique) : cuisiné = +1,2 ; puis la note compte : 😋 +1 · 🙂 +0,3 · 😕 −1,2.
-   M.hv garde ce qui a déjà été compté (synchronisé avec le compte, donc pas de double comptage d'un appareil à l'autre). */
-const VAL={2:1,1:0.3,'-1':-1.2};
+/* ---------- ÉPISODES (6.8.1) : un plat = UNE observation sur 10 jours ----------
+   Tous les gestes sur un même plat pendant 10 jours (gardé, refusé, cuisiné, noté) forment un seul épisode :
+   on garde l'issue la plus forte, on n'additionne pas. Avant, un plat gardé puis cuisiné comptait 2 fois (et 3 avec les zones).
+   Valeurs : refusé −0,6 · gardé +1 · cuisiné +2 · cuisiné 😋 +3 · cuisiné 🙂 +2,3 · cuisiné 😕 −1,2.
+   Une fois cuisiné, un swipe sur le même plat ne change plus l'épisode (refuser un plat qu'on vient de manger = lassitude, pas un goût). */
+const FEN=10*864e5;
+function distinctifs(r){return traits(r).filter(k=>!/^[dk]:|:aucun$/.test(k))}
+function episode(r,v,etape,swipe){if(!r||!r[1])return;M.ep=M.ep||{};const k=r[1],now=Date.now();let e=M.ep[k];
+ if(e&&now-e.t>FEN)e=null;
+ if(e&&e.etape==='cuisine'&&etape!=='cuisine')return;   /* déjà cuisiné : le swipe ne compte plus */
+ const prev=e?e.v:0,d=v-prev;apprendre.silencieux=!swipe;if(Math.abs(d)>1e-9)apprendre(r,d);apprendre.silencieux=false;
+ const f=distinctifs(r);if(f.length){const avant=e?(prev>0):null,apres=v>0;
+  if(avant===null)compterOuiNon(f,apres,1);else if(avant!==apres){compterOuiNon(f,avant,-1);compterOuiNon(f,apres,1)}}
+ M.ep[k]={t:e?e.t:now,v,etape};const K=Object.keys(M.ep);if(K.length>400){K.sort((a,b)=>M.ep[a].t-M.ep[b].t).slice(0,K.length-400).forEach(x=>delete M.ep[x])}sauver()}
+/* plats cuisinés (historique) : chaque ligne d'historique a sa valeur ; une note changée plus tard corrige l'épisode */
+const VCUIS={'0':2,'2':3,'1':2.3,'-1':-1.2};
 function apprendreHist(){const H=S.hist||[];if(!H.length)return;M.hv=M.hv||{};let ch=false;
  for(const x of H.slice(0,40)){const k=(x.t||'')+'|'+(x.d||'');const r=S.recipes[x.id]&&S.recipes[x.id][1]===x.t?S.recipes[x.id]:S.recipes.find(y=>y&&y[1]===x.t);if(!r)continue;
-  const n=x.note==null||x.note==='skip'||x.note===0?'0':String(x.note),av=M.hv[k];
-  if(av===undefined){apprendre(r,1.2);if(VAL[n])apprendre(r,VAL[n]);M.hv[k]=n;ch=true}
-  else if(av!==n){const d=(VAL[n]||0)-(VAL[av]||0);if(d)apprendre(r,d);M.hv[k]=n;ch=true}}
+  const n=x.note==null||x.note==='skip'||x.note===0?'0':String(x.note);if(M.hv[k]===n)continue;
+  const v=VCUIS[n]!==undefined?VCUIS[n]:2;const e=M.ep&&M.ep[r[1]];
+  if(M.hv[k]!==undefined&&!(e&&e.etape==='cuisine')){   /* note changée après la fin de l'épisode : on corrige seulement l'écart */
+   const d=v-(VCUIS[M.hv[k]]!==undefined?VCUIS[M.hv[k]]:2);apprendre.silencieux=true;if(d)apprendre(r,d);apprendre.silencieux=false}
+  else episode(r,v,'cuisine',false);
+  M.hv[k]=n;ch=true}
  if(ch){const K=Object.keys(M.hv);if(K.length>200)for(const k of K.slice(0,K.length-200))delete M.hv[k];sauver()}}
-const render0=root.render;root.render=function(){try{apprendreHist()}catch(e){}try{const L=S.saved||[];if(L.length<vus)vus=L.length;if(L.length>vus){for(const x of L.slice(vus)){const r=S.recipes[x.id];if(r&&x.type==='meal'){apprendre(r,1);M.gardes=(M.gardes||[]).concat([r[1]]).slice(-30);sauver()}}vus=L.length}}catch(e){}return render0.apply(this,arguments)};
-if(typeof root.refuseSimilar==='function'){const rf=root.refuseSimilar;root.refuseSimilar=function(r){try{const p=S.phases&&S.phases[S.phaseIndex];if(!p||p.type==='meal'){phaseCourante();apprendre(r,-0.6)}}catch(e){}return rf.apply(this,arguments)}}
+const render0=root.render;root.render=function(){try{apprendreHist()}catch(e){}try{const L=S.saved||[];if(L.length<vus)vus=L.length;if(L.length>vus){for(const x of L.slice(vus)){const r=S.recipes[x.id];if(r&&x.type==='meal'){episode(r,1,'swipe',true);M.gardes=(M.gardes||[]).concat([r[1]]).slice(-30);sauver()}}vus=L.length}}catch(e){}return render0.apply(this,arguments)};
+if(typeof root.refuseSimilar==='function'){const rf=root.refuseSimilar;root.refuseSimilar=function(r){try{const p=S.phases&&S.phases[S.phaseIndex];if(!p||p.type==='meal'){phaseCourante();episode(r,-0.6,'swipe',true)}}catch(e){}return rf.apply(this,arguments)}}
 if(typeof root.startWeek==='function'){const sw=root.startWeek;root.startWeek=function(){try{nouvelleSemaine();MS={w:{},serie:[],phase:-1}}catch(e){}return sw.apply(this,arguments)}}
 /* pré-sélection : sur un grand paquet, on ramène devant les ~150 plats les mieux notés + 50 dans l'ordre de base (découverte) */
 function preselection(L,garder){if(!Array.isArray(L)||L.length<=220)return [L,[]];const n=L.length,sc=L.map((r,i)=>[score(r)+1.2*(1-i/n),i]).sort((a,b)=>b[0]-a[0]);
  const pris=new Set(sc.slice(0,150).map(x=>x[1]));for(let i=0;i<n&&pris.size<200;i++)pris.add(i);
  const devant=[],derriere=[];L.forEach((r,i)=>(pris.has(i)?devant:derriere).push(r));return [devant,derriere]}
 function pousser(k,d){M.w[k]=borne((M.w[k]||0)+d,-6,8);MS.w[k]=borne((MS.w[k]||0)+d,-6,8);sauver()}   /* demande explicite à Daily : « plus de poisson » */
-root.SRGout={zones:()=>({co:M.co||{},pc:M.pc||{}}),zoneDe,correlation,taux,total,oublier:k=>{if(M.co)delete M.co[k];if(M.pc)for(const p in M.pc)if(p.split('&').includes(k))delete M.pc[p];if(M.pc)delete M.pc[k];delete M.w[k];sauver()},pousser,traits,score,choisir,preselection,ressemble,memoire:()=>M,moment:()=>MS,_apprendre:apprendre,_reset:()=>{M={w:{},n:{},semaine:''};MS={w:{},serie:[],phase:-1};sauver()}};
+root.SRGout={_instantane:()=>JSON.stringify({M,MS}),_restaurer:j=>{try{const o=JSON.parse(j);for(const k of Object.keys(M))delete M[k];Object.assign(M,o.M);for(const k of Object.keys(MS))delete MS[k];Object.assign(MS,o.MS);sauver()}catch(e){}},zones:()=>({co:M.co||{},pc:M.pc||{}}),zoneDe,correlation,taux,total,oublier:k=>{if(M.co)delete M.co[k];if(M.pc)for(const p in M.pc)if(p.split('&').includes(k))delete M.pc[p];if(M.pc)delete M.pc[k];delete M.w[k];sauver()},pousser,traits,score,choisir,preselection,ressemble,memoire:()=>M,moment:()=>MS,_apprendre:apprendre,_reset:()=>{M={w:{},n:{},semaine:''};MS={w:{},serie:[],phase:-1};sauver()}};
 })(window);

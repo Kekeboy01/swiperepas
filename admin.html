@@ -23,7 +23,7 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:8px 6px
 <header><h1>🛠️ DeliSwipe — Administration</h1><small id="qui"></small></header>
 <nav id="onglets" hidden></nav>
 <main id="page"><div class="carte">Chargement…</div></main>
-<script src="./js/compte.js?v=6466"></script>
+<script src="./js/compte.js?v=6467"></script>
 <script>
 /* Page d'administration : tout passe par le serveur (Supabase), avec TON compte. Le serveur vérifie à chaque demande
    que tu es administrateur : sans ce droit, rien n'est lisible ni modifiable, même si quelqu'un trouve cette page.
@@ -121,7 +121,7 @@ async function retours(){const L=await rest('/rest/v1/retours?select=cree_le,avi
  <p class="muted"><small>Les 👎 sont les choses à apprendre au moteur.</small></p></div>`}
 /* ---------- 📈 CE QUI PLAÎT : goût collectif anonyme (gardé / refusé / ouvert / cuisiné / modifié / retour) ---------- */
 let CAT=null;
-async function catalogue(){if(CAT)return CAT;try{const L=await (await fetch('data/recettes.json?v=6466')).json();CAT={};(L||[]).forEach(r=>{if(Array.isArray(r)&&r[1]&&!(r[11]&&r[11].quarantaine))CAT[r[1]]=r})}catch(e){CAT={}}return CAT}
+async function catalogue(){if(CAT)return CAT;try{const L=await (await fetch('data/recettes.json?v=6467')).json();CAT={};(L||[]).forEach(r=>{if(Array.isArray(r)&&r[1]&&!(r[11]&&r[11].quarantaine))CAT[r[1]]=r})}catch(e){CAT={}}return CAT}
 const NOMT={p:'',f:'',t:'',s:'sauce ',c:'cuisine '};
 const nomTrait=k=>k.split('&').map(x=>{const[g,v]=x.split(':');return (NOMT[g]||'')+String(v||'').replace(/_/g,' ')}).join(' + ');
 async function plait(){const [G,C]=await Promise.all([rpc('admin_gout'),catalogue()]);const R=(G&&G.recettes)||[],T=(G&&G.traits)||[];
