@@ -27,15 +27,21 @@ const G='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true" styl
 S.insc=S.insc||{email:'',msg:'',ok:false};
 const escH=x=>String(x||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function inscription(){const I=S.insc;
- return `<div class="daily-screen tuto6 insc6"><div class="daily-hero">${fig('saluer')}<div class="bubble"><b>On garde tout ça ? 🔒</b><br>Crée ton compte <b>gratuit</b> : tes goûts, ta semaine et tes réglages te suivent sur tous tes appareils. Tes allergies et ta fiche Santé restent dans ton téléphone.</div></div>
+ return `<div class="daily-screen tuto6 insc6"><div class="daily-hero">${fig('saluer')}<div class="bubble"><b>${I.titre?'Ta semaine est prête ! On la garde ? 🔒':'On garde tout ça ? 🔒'}</b><br>Crée ton compte <b>gratuit</b> : ta semaine, ta liste de courses et tes goûts te suivent sur tous tes appareils, et tu peux les partager avec ta famille. Tes allergies et ta fiche Santé restent dans ton téléphone.</div></div>
  <div class="daily-body"><button class="btn wide cp-google" data-inscgoogle>${G}Continuer avec Google</button>
  <p class="center muted insc-ou"><small>ou</small></p>
  <div class="field"><label>Avec ton e-mail <small class="muted">(pas de mot de passe, on t’envoie un lien)</small></label><input type="email" data-inscemail value="${escH(I.email)}" placeholder="ton@email.be" autocomplete="email"></div>
  <button class="btn secondary wide" data-insclien>📧 Recevoir le lien</button>
  ${I.msg?`<p class="${I.ok?'bgain':'bwarn'}">${escH(I.msg)}</p>`:''}
- <p class="center"><button class="linkbtn" data-inscinvite>Continuer en invité →</button></p>
+ <p class="center"><button class="linkbtn" data-inscinvite>${I.titre?'Plus tard, voir ma liste de courses →':'Continuer en invité →'}</button></p>
  <p class="center muted"><small>En continuant, tu acceptes les <a href="./conditions.html">conditions d’utilisation</a> · <a href="./confidentialite.html">vie privée</a></small></p></div></div>`}
 const connecte=()=>!!(root.SRAuth&&root.SRAuth.connecte&&root.SRAuth.connecte());
+/* 6.5.6 : on teste sans compte. Le compte est proposé une seule fois, quand la première semaine est validée (« Tu veux garder ta semaine ? »). */
+const KPROP='deliswipe_compte_propose';
+app.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||b.dataset.validateplanning===undefined)return;
+ try{if(connecte()||!root.SRAuth||localStorage.getItem(KPROP))return;localStorage.setItem(KPROP,String(Date.now()))}catch(x){return}
+ setTimeout(()=>{S.apresInsc='shopping';S.insc.titre=true;S.view='inscription';root.render();root.scrollTo&&root.scrollTo(0,0)},250)},false);
+
 S.tuto=S.tuto||{i:0};
 function ecran(){const i=Math.max(0,Math.min(PAGES.length-1,S.tuto.i)),[pose,titre,txt0,go,special]=PAGES[i],der=i===PAGES.length-1;
  const dejaInst=special==='install'&&root.SRInstall&&root.SRInstall.installe(),txt=dejaInst?'Bonne nouvelle : tu m’as <b>déjà installé</b> sur ton téléphone 👍 Tu m’ouvres directement depuis mon icône, comme une vraie app.':txt0,instBloc=special==='install'&&!dejaInst&&root.SRInstall?root.SRInstall.bloc(true):'';
@@ -53,12 +59,12 @@ const render0=root.render;root.render=function(){
 const profile0=root.profile;if(typeof profile0==='function')root.profile=function(){const out=profile0.apply(this,arguments);const b=`<button class="act6" data-tuto><span>📘</span><b>Tutoriel</b><small>Le tour de l’app avec Daily</small></button>`;const k='<div class="actions"><button class="btn secondary" data-dailyagain>';return out.includes(k)?out.replace(k,b+k):out+b};
 app.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset,stop=()=>{e.stopPropagation();e.preventDefault()};
  if(D.tuto!==undefined){stop();S.tuto={i:0};S.modal=null;S.view='tuto';root.render();root.scrollTo&&root.scrollTo(0,0);return}
- if(D.tutonext!==undefined){stop();if(S.tuto.i>=PAGES.length-1){marquer();S.view=connecte()||!root.SRAuth?'home':'inscription';root.render();root.scrollTo&&root.scrollTo(0,0);return}S.tuto.i++;root.render();root.scrollTo&&root.scrollTo(0,0);return}
+ if(D.tutonext!==undefined){stop();if(S.tuto.i>=PAGES.length-1){marquer();S.view='home';root.render();root.scrollTo&&root.scrollTo(0,0);return}S.tuto.i++;root.render();root.scrollTo&&root.scrollTo(0,0);return}
  if(D.tutoprev!==undefined){stop();S.tuto.i=Math.max(0,S.tuto.i-1);root.render();return}
  if(D.tutoquit!==undefined){stop();marquer();if(S.view==='tuto')S.view='home';root.render();return}
  if(D.inscgoogle!==undefined){stop();root.SRAuth.google();return}
  if(D.insclien!==undefined){stop();const I=S.insc;I.msg='Envoi…';I.ok=false;root.render();const r=await root.SRAuth.lienMagique(I.email);I.ok=r.ok;I.msg=r.ok?'📧 C’est envoyé ! Ouvre l’e-mail sur ce téléphone et touche le lien (regarde aussi dans les indésirables).':r.erreur;root.render();return}
- if(D.inscinvite!==undefined){stop();try{localStorage.setItem('deliswipe_invite','1')}catch(x){}S.view='home';root.render();return}
+ if(D.inscinvite!==undefined){stop();try{localStorage.setItem('deliswipe_invite','1')}catch(x){}S.view=S.apresInsc||'home';S.apresInsc=null;root.render();root.scrollTo&&root.scrollTo(0,0);return}
  if(D.tutogo){stop();marquer();S.view=D.tutogo;root.render();root.scrollTo&&root.scrollTo(0,0);return}
 },true);
 app.addEventListener('input',e=>{if(e.target&&e.target.dataset&&e.target.dataset.inscemail!==undefined)S.insc.email=e.target.value},true);

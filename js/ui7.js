@@ -99,9 +99,24 @@ function swipe7(){if(S.view!=='swipe'||S.modal!=null||app.querySelector('.swh7')
  if(ex){if(vr)vr.remove();ex.classList.add('swx7');ex.querySelectorAll('.chip').forEach(c=>{c.className='lien7';c.textContent=NETTOIE(c.textContent)})}
  const rep=app.querySelector('.rep-row');if(rep)rep.classList.add('rep7')}
 
+
+/* ---------- Préparer ma semaine (6.5.6) : les soirs par défaut ; midis, desserts et soupes en option, juste avant de swiper ---------- */
+function options7(){if(S.view!=='weekSetup'||app.querySelector('.opt7'))return;const ok=app.querySelector('[data-envok]');if(!ok)return;const w=S.week||{};
+ const c=(k,l,on)=>`<button class="chip ${on?'on':''}" data-u7opt="${k}" aria-pressed="${on}">${on?'✓ ':'+ '}${l}</button>`;
+ const d=root.document.createElement('div');d.className='opt7 panel';
+ d.innerHTML=`<p class="eyebrow7" style="margin:0 0 8px">Cette semaine, je prépare</p><div class="chips">${c('eve','Les soirs',(w.eveMeals||0)>0)}${c('mid','Les midis',(w.midMeals||0)>0)}${c('des','Des desserts',(w.desserts||0)>0)}${c('pot','Des soupes',(w.potage||0)>0)}</div>`;
+ const h=app.querySelector('h1,h2');(h&&h.parentNode===ok.closest('section,div')?h:ok.closest('section')||ok.parentNode).before(d)}
+app.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-u7opt]');if(!b)return;e.stopPropagation();const w=S.week,k=b.dataset.u7opt,p=(S.profile&&S.profile.people)||2;
+ if(k==='eve'){w.eveMeals=w.eveMeals>0?0:5;w.eveOn=w.eveMeals>0;w.evePeople=w.evePeople||p}
+ if(k==='mid'){w.midMeals=w.midMeals>0?0:5;w.midOn=w.midMeals>0;w.midPeople=w.midPeople||p}
+ if(k==='des')w.desserts=w.desserts>0?0:3;
+ if(k==='pot')w.potage=w.potage>0?0:2;
+ if(!(w.eveMeals>0)&&!(w.midMeals>0)){w.eveMeals=5;w.eveOn=true}
+ const o=app.querySelector('.opt7');if(o)o.remove();options7()},true);
+
 /* ---------- après chaque affichage ---------- */
 const TITRES={search:'Découvrir',shopping:'Courses',planning:'Ta semaine'};
-const render0=root.render;root.render=function(){render0.apply(this,arguments);try{rangerProfil()}catch(e){console.warn('profil7',e)}try{swipe7()}catch(e){console.warn('swipe7',e)}
+const render0=root.render;root.render=function(){render0.apply(this,arguments);try{rangerProfil()}catch(e){console.warn('profil7',e)}try{swipe7()}catch(e){console.warn('swipe7',e)}try{options7()}catch(e){}
  try{const h=app.querySelector('h1');if(h&&S.modal==null&&S.cook==null){if(TITRES[S.view])h.textContent=TITRES[S.view];else if(!h.closest('.home7'))h.textContent=NETTOIE(h.textContent)}}catch(e){}
  try{if(S.view==='shopping'&&!app.querySelector('.prog7')){const tot=app.querySelectorAll('.shop-row input[type=checkbox]').length,ok=app.querySelectorAll('.shop-row input[type=checkbox]:checked').length;const h=app.querySelector('h1');
   app.querySelectorAll('#app > p.muted').forEach(x=>{if(/Quantités regroupées/.test(x.textContent))x.remove()});app.querySelectorAll('.shop-rayon h2').forEach(x=>{x.textContent=NETTOIE(x.textContent)});if(h&&tot&&!app.querySelector('.partage6 .shop-row')){const p=root.document.createElement('div');p.className='prog7';p.innerHTML=`<p class="muted">${ok} sur ${tot} dans le caddie</p><div class="bar7"><i style="width:${Math.round(ok/tot*100)}%"></i></div>`;(app.querySelector('.partage-onglets')||h).after(p)}}}catch(e){}};

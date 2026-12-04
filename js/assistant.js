@@ -134,13 +134,22 @@ function proposerMenu(){const n=C.menu.n||S.profile.people||4,M=composerMenu(C.m
   M.map(carte).concat([{label:'🛒 Tout ajouter aux courses',act:'menucourses',v:''},{label:'🔁 Un autre menu',act:'dire',v:'autre menu'}]))}
 /* --- IA de Daily : questions libres. Gratuit : 5/jour, IA du PC. Premium : 30/jour, IA OVH (fonction daily-premium). */
 const CLIENT=(()=>{try{let c=root.localStorage.getItem('swiperepas_client');if(!c){c=Math.random().toString(36).slice(2)+Date.now().toString(36);root.localStorage.setItem('swiperepas_client',c)}return c}catch(e){return 'anonyme-'+Date.now()}})();
+/* 6.5.6 : filet de sécurité allergènes sur TOUTES les réponses de l'IA (PC ou OVH) : « l'IA propose, la sécurité décide ».
+   Si la réponse cite un aliment lié à une allergie du profil, un avertissement bien visible est ajouté en tête. */
+const MOTS_ALLERG={gluten:/farine|\bpains?\b|p[aâ]tes\b|spaghetti|penne|tagliatelle|lasagne|chapelure|semoule|couscous|boulgour|\bbl[ée]\b|seigle|orge|biscuit|brioche|cro[uû]tons?|gnocchi|wrap|tortilla|pain d.[ée]pices|bi[eè]re/i,
+ lait:/\blait\b|cr[eè]me|beurre|fromage|mozzarella|parmesan|emmental|gruy[eè]re|comt[ée]|cheddar|yaourt|mascarpone|ricotta|feta|ch[eè]vre|raclette|b[ée]chamel/i,
+ 'œufs':/(?<![bB])(oeufs?|œufs?)\b|mayonnaise|jaunes? d|blancs? d/i,arachides:/arachide|cacahu/i,'fruits à coque':/noix(?! de coco| de muscade)|noisette|amande|pistache|cajou|p[ée]can|macadamia|pralin/i,
+ poisson:/saumon|thon|cabillaud|colin|merlu|truite|sardine|maquereau|poisson|anchois|surimi/i,'crustacés':/crevette|scampi|crabe|homard|langoustine|[ée]crevisse/i,mollusques:/moule|calamar|seiche|poulpe|hu[iî]tre|coquille saint|bulot/i,
+ soja:/\bsoja\b|tofu|edamame|tempeh|miso/i,'sésame':/s[ée]same|tahin/i,moutarde:/moutarde/i,'céleri':/c[ée]leri/i,lupin:/lupin/i,sulfites:/\bvin\b|vinaigre|sulfite/i};
+function alerteAllergie(rep){const N2=t=>String(t||'').toLowerCase();const hits=[];for(const a of (S.profile.allergies||[])){const re=MOTS_ALLERG[a]||MOTS_ALLERG[N2(a)]||new RegExp(N2(a).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');try{if(re.test(rep))hits.push(a)}catch(e){}}
+ return hits.length?`<div class="bwarn"><b>⚠️ Attention allergie (${hits.map(esc).join(', ')})</b> : cette réponse cite un aliment qui peut en contenir. Ne l’utilise pas tel quel, remplace-le, et vérifie toujours les étiquettes.</div>`:''}
 function demanderIA(texte){const sv=root.SRServeur;if(!sv||!sv.rpc)return false;const r=recette();
  const ctx={recette:r?{titre:r[1],temps:r[2],ingredients:String(r[4]).split('|').map(x=>x.split(';')[0]).slice(0,25),etapes:steps(r).map(x=>x.text).slice(0,12)}:null,
   aime:(S.profile.loved||[]).slice(0,8),naime:(S.profile.disliked||[]).slice(0,8),allergies:(S.profile.allergies||[]).slice(0,8),personnes:S.profile.people||4};
  const m={de:'daily',html:'Je réfléchis… 🤔',pose:'reflechir',actions:[]};C.msgs.push(m);
  const SAIT=`Je sais déjà : proposer une recette, cuisiner avec ce que tu as, orienter tes swipes, faire un menu 3 services, et dans une recette : remplacer un ingrédient, les temps, la conservation.`;
  const fin=(rep,x)=>{const reste=x&&x.reste!=null?(x.reste===0?`<br><small>C’était ta dernière question à l’IA pour aujourd’hui${x.premium?'':' (5 par jour en gratuit, 30 en premium)'}.</small>`:x.reste===1?'<br><small>Il te reste 1 question à l’IA aujourd’hui.</small>':''):'';
-  m.html=esc(rep).replace(/\n/g,'<br>')+'<br><small>✨ réponse de l’IA de Daily — vérifie toujours les allergies sur l’étiquette.</small>'+reste;m.pose='saluer';afficher()};
+  m.html=alerteAllergie(rep)+esc(rep).replace(/\n/g,'<br>')+'<br><small>✨ réponse de l’IA de Daily — vérifie toujours les allergies sur l’étiquette.</small>'+reste;m.pose='saluer';afficher()};
  sv.rpc('daily_poser2',{client_id:CLIENT,texte:texte.slice(0,300),ctx}).then(x=>{
   if(!x||x.erreur==='limite'){m.html=x&&x.erreur==='limite'?`Tu as utilisé tes ${x.limite||5} questions à l’IA pour aujourd’hui 🙂 Reviens demain${x.premium?'':', ou passe en premium pour en avoir 30 par jour'}. ${SAIT}`:`Je n'ai pas compris 🙈 ${SAIT}`;afficher();return}
   if(!x.id)throw 0;const id=x.id;let n=0,max=x.cible==='ovh'?30:25;
