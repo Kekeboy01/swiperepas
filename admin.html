@@ -23,7 +23,7 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:8px 6px
 <header><h1>🛠️ DeliSwipe — Administration</h1><small id="qui"></small></header>
 <nav id="onglets" hidden></nav>
 <main id="page"><div class="carte">Chargement…</div></main>
-<script src="./js/compte.js?v=6460"></script>
+<script src="./js/compte.js?v=6461"></script>
 <script>
 /* Page d'administration : tout passe par le serveur (Supabase), avec TON compte. Le serveur vérifie à chaque demande
    que tu es administrateur : sans ce droit, rien n'est lisible ni modifiable, même si quelqu'un trouve cette page.
@@ -32,7 +32,23 @@ const A=window.SRAuth,$=s=>document.querySelector(s),page=$('#page');
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const date=d=>d?new Date(d).toLocaleString('fr-BE',{dateStyle:'short',timeStyle:'short'}):'—';
 const FETES=[['auto','Automatique (selon la date)'],['aucune','Aucune fête'],['saint_nicolas','🎁 Saint-Nicolas'],['noel','🎄 Noël'],['nouvel_an','🥂 Nouvel An'],['epiphanie','👑 Épiphanie'],['chandeleur','🥞 Chandeleur'],['carnaval','🎭 Carnaval'],['paques','🐣 Pâques'],['halloween','🎃 Halloween'],['fete_nationale_fr','🇫🇷 Fête nationale française'],['fete_nationale_be','🇧🇪 Fête nationale belge']];
-const FONCTIONS=[['assistant','💬 Discuter avec Daily'],['devine','🔮 Daily devine (aide à choisir)'],['partage','👨‍👩‍👧 Famille partagée (liste, notes, planning)'],['foyer','👥 Profils du foyer (qui mange quoi)'],['adapt','🩺 Adaptations santé'],['remplacements','🔄 Remplacer un ingrédient'],['cuisine','🍳 Mode cuisine pas à pas'],['lire','🔊 Lecture de la recette à voix haute'],['frigo','🧊 Je cuisine avec ce que j’ai'],['pantry','🥫 Garde-manger'],['photo','📷 Mes photos de plats'],['notifs','🔔 Rappels (notifications)'],['liens','🔗 Partager par lien'],['tutoriel','📘 Tutoriel']];
+const FONCTIONS=[
+ ['prep','🍱 Prep meal (préparer à l’avance)','Conseil : Premium'],
+ ['deuxsemaines','🗓️ Planifier 2 semaines','Conseil : Premium'],
+ ['partage_creer','👨‍👩‍👧 Interconnexion des comptes : CRÉER une famille','Celui qui crée la famille'],
+ ['partage_rejoindre','🔑 Interconnexion des comptes : REJOINDRE une famille','Conseil : laisser gratuit (fait venir du monde)'],
+ ['sante','🩺 Santé : maladies et tolérances (pas les allergies)','Les allergies restent toujours gratuites'],
+ ['foyer','👥 Ma famille : les goûts de chacun',''],
+ ['kcal','🔥 Maximum de kcal par repas',''],
+ ['pantry','🥫 Garde-manger',''],
+ ['notes','📝 Notes dans la liste de courses',''],
+ ['devine','🔮 Daily devine (aide à choisir)','Limite par jour réglable plus bas'],
+ ['frigo','🧊 Ce que j’ai dans le frigo',''],
+ ['semaine_vue','📅 Vue complète de la semaine','⚠️ C’est l’onglet « Semaine » : le bloquer gêne beaucoup'],
+ ['assistant','💬 Discuter avec Daily',''],['adapt','⚖️ Adaptations (équilibré, allégé)',''],['remplacements','🔄 Remplacer un ingrédient',''],
+ ['cuisine','🍳 Mode cuisine pas à pas',''],['lire','🔊 Lecture de la recette à voix haute',''],['photo','📷 Mes photos de plats',''],
+ ['notifs','🔔 Rappels (notifications)',''],['liens','🔗 Partager par lien',''],['inviter','🎁 Inviter un proche',''],['tutoriel','📘 Tutoriel','']];
+let ROLE='admin';
 const EVT={visite:'Visites',recette_vue:'Recettes ouvertes',swipe:'Swipes',semaine_generee:'Semaines générées',courses_ouvertes:'Courses ouvertes',mode_cuisine:'Mode cuisine',remplacement_ouvert:'Remplacements ouverts',tuto_termine:'Tutos terminés',inscription:'Inscriptions'};
 let onglet='bord',msg='',E={};
 async function rest(chemin,o){o=o||{};const t=await A.jeton();const r=await A.api(chemin,Object.assign({},o,{headers:Object.assign({'Authorization':'Bearer '+t},o.headers||{})}));
@@ -47,9 +63,9 @@ function connexion(){$('#onglets').hidden=true;$('#qui').textContent='';const er
 async function demarrer(){
  if(!A.connecte())return connexion();
  const u=await A.charger();if(!u)return connexion();
- $('#qui').textContent=u.email;let admin=false;try{admin=await rpc('est_admin')}catch(e){}
+ $('#qui').textContent=u.email;let admin=false;try{admin=await rpc('est_staff')}catch(e){}try{ROLE=(await rpc('mon_role'))||'admin'}catch(e){}
  if(admin!==true){page.innerHTML=`<div class="carte"><h2>Accès refusé</h2><p>Le compte <b>${esc(u.email)}</b> n’est pas administrateur.</p><p class="muted"><small>Identifiant à donner à Claude pour t’ajouter : <code>${esc(u.id)}</code></small></p><button class="btn sec" id="out">Se déconnecter</button></div>`;$('#out').onclick=async()=>{await A.deconnecter();connexion()};return}
- $('#onglets').hidden=false;$('#onglets').innerHTML=[['bord','📊 Tableau de bord'],['comptes','👤 Comptes'],['reglages','🎉 Réglages & fêtes'],['soucis','🐞 Soucis signalés'],['retours','👍 Retours'],['valider','📥 À valider'],['recettes','📖 Recettes']].map(([k,l])=>`<button data-o="${k}">${l}</button>`).join('')+'<button data-o="out">Se déconnecter</button>';
+ $('#onglets').hidden=false;$('#onglets').innerHTML=[['bord','📊 Tableau de bord'],['comptes','👤 Comptes'],['reglages','🎉 Réglages & fêtes'],['soucis','🐞 Soucis signalés'],['retours','👍 Retours'],['valider','📥 À valider'],['recettes','📖 Recettes']].filter(([k])=>ROLE==='admin'||!['comptes','reglages'].includes(k)).map(([k,l])=>`<button data-o="${k}">${l}</button>`).join('')+(ROLE==='moderateur'?'<span class="tag">🛡️ Modérateur</span>':'')+'<button data-o="out">Se déconnecter</button>';
  $('#onglets').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o==='out'){await A.deconnecter();return connexion()}onglet=b.dataset.o;msg='';afficher()};afficher()}
 async function afficher(){document.querySelectorAll('#onglets button').forEach(b=>b.classList.toggle('on',b.dataset.o===onglet));page.innerHTML='<div class="carte">Chargement…</div>';
  try{await ({bord,comptes,reglages,soucis,retours,valider,recettes})[onglet]()}catch(e){page.innerHTML=`<div class="carte msg err">Erreur : ${esc(e.message)}</div>`}}
@@ -64,13 +80,17 @@ async function bord(){const depuis=new Date(Date.now()-30*864e5).toISOString().s
 function entonnoir(s7,s30){const E=[['f1_premier_swipe','1. Premier swipe'],['f2_plat_garde','2. Premier plat gardé'],['f3_semaine_creee','3. Semaine créée'],['f4_courses','4. Courses ouvertes'],['f5_plat_cuisine','5. Plat cuisiné'],['f6_retour_semaine','6. Revient la semaine suivante']];
  const col=o=>{const b=Math.max(1,o[E[0][0]]||0);return E.map(([k])=>({n:o[k]||0,p:Math.round(100*(o[k]||0)/b)}))},a=col(s7),c=col(s30);
  return `<div class="carte"><h3>Entonnoir testeurs</h3><p class="muted"><small>Chaque appareil compte une seule fois par étape. Le % est calculé par rapport à l’étape 1. La plus grosse chute montre où les gens décrochent.</small></p><table><tr><th>Étape</th><th>7 jours</th><th>30 jours</th></tr>${E.map(([k,l],i)=>`<tr><td>${l}</td><td>${a[i].n} <small class="muted">(${a[i].p} %)</small></td><td><div style="display:flex;align-items:center;gap:6px"><div style="height:10px;width:${Math.max(2,c[i].p)}px;max-width:100px;background:var(--t);border-radius:5px"></div>${c[i].n} <small class="muted">(${c[i].p} %)</small></div></td></tr>`).join('')}</table></div>`}
-async function comptes(){const [cp,rg]=await Promise.all([rpc('admin_comptes'),rest('/rest/v1/reglages?select=cle,valeur&cle=eq.premium_actif')]);const pa=rg&&rg[0]&&rg[0].valeur===true;
+async function comptes(){const [cp,rg,md]=await Promise.all([rpc('admin_comptes'),rest('/rest/v1/reglages?select=cle,valeur&cle=eq.premium_actif'),rpc('admin_moderateurs').catch(()=>[])]);const pa=rg&&rg[0]&&rg[0].valeur===true;
  page.innerHTML=bandeau()+`<div class="carte"><h3>${(cp||[]).length} compte(s)</h3>${pa?'':'<p class="muted"><small>💎 Le premium est <b>éteint</b> dans l’app (Réglages) : tu peux déjà l’attribuer, il prendra effet quand tu l’allumeras.</small></p>'}
  <input id="cherche" placeholder="Chercher un e-mail…">${(cp||[]).map(c=>`<div class="carte" style="margin:8px 0" data-mail="${esc((c.email||'').toLowerCase())}"><b>${esc(c.email)}</b> <span class="tag ${c.statut==='suspendu'?'ko':'ok'}">${esc(c.statut||'actif')}</span> <span class="tag ${c.formule==='premium'?'p':''}">${esc(c.formule)}</span>${c.fin?` <small class="muted">jusqu’au ${date(c.fin)}</small>`:''}
  <br><small class="muted">inscrit ${date(c.inscrit_le)} · vu ${date(c.derniere_connexion)}</small>
  <div class="ligne" style="margin-top:8px">${c.statut==='suspendu'?`<button class="btn sec mini" data-a="actif" data-u="${c.id}">Réactiver</button>`:`<button class="btn sec mini" data-a="suspendu" data-u="${c.id}">Suspendre</button>`}
  <button class="btn mini" data-p="1" data-u="${c.id}">💎 +1 mois</button><button class="btn mini" data-p="12" data-u="${c.id}">💎 +1 an</button>${c.formule==='premium'?`<button class="btn sec mini" data-p="0" data-u="${c.id}">Retirer</button>`:''}</div></div>`).join('')}
+ <div class="carte" style="margin:8px 0"><h3>🛡️ Modérateurs</h3><p class="muted"><small>Un modérateur peut regarder le tableau de bord, les soucis, les retours et valider les recettes. Il ne voit pas les comptes et ne touche pas aux réglages ni au premium. La personne doit d’abord avoir un compte DeliSwipe.</small></p>${(md||[]).map(m=>`<div class="ligne"><b>${esc(m.email)}</b> <span class="tag">${m.role==='admin'?'admin':'modérateur'}</span>${m.role==='moderateur'?` <button class="btn sec mini" data-retmod="${m.id}">Retirer</button>`:''}</div>`).join('')}
+ <div class="ligne" style="margin-top:8px"><input id="modmail" placeholder="E-mail de son compte DeliSwipe"><button class="btn mini" id="modok">Nommer modérateur</button></div></div>
  <p class="muted"><small>Supprimer un compte : pour l’instant depuis Supabase (Authentication → Users). Un bouton « supprimer mon compte » pour les utilisateurs viendra avant l’ouverture au public.</small></p></div>`;
+ $('#modok').onclick=async()=>{const r=await rpc('admin_nommer_moderateur',{email:$('#modmail').value});msg=r==='ok'?'✅ Modérateur nommé':r==='deja'?'ℹ️ Cette personne a déjà un rôle':'❌ Aucun compte avec cet e-mail';comptes()};
+ page.querySelectorAll('[data-retmod]').forEach(b=>b.onclick=async()=>{if(!confirm('Retirer ce modérateur ?'))return;await rpc('admin_retirer_moderateur',{uid:b.dataset.retmod});msg='✅ Modérateur retiré';comptes()});
  $('#cherche').oninput=e=>{const q=e.target.value.toLowerCase();page.querySelectorAll('[data-mail]').forEach(d=>d.style.display=d.dataset.mail.includes(q)?'':'none')};
  page.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{if(b.dataset.a==='suspendu'&&!confirm('Suspendre ce compte ?'))return;await rest('/rest/v1/profils?id=eq.'+b.dataset.u,{method:'PATCH',headers:{'Prefer':'return=minimal'},body:JSON.stringify({statut:b.dataset.a})});msg='✅ Statut modifié';comptes()});
  page.querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>{const m=Number(b.dataset.p);const fin=m?new Date(Date.now()+m*30.44*864e5).toISOString():null;
@@ -79,8 +99,9 @@ async function reglages(){const L=await rest('/rest/v1/reglages?select=cle,valeu
  page.innerHTML=bandeau()+`<div class="carte"><h3>🎉 Fête</h3><p class="muted"><small>« Automatique » : l’app choisit selon la date (ex. Saint-Nicolas 10 jours avant le 6 décembre). Forcer une fête change Daily, les recettes mises en avant et la vitrine, pour tout le monde, au prochain démarrage de l’app.</small></p>
  <select id="fete">${FETES.map(([k,l])=>`<option value="${k}" ${R.fete_forcee===k?'selected':''}>${l}</option>`).join('')}</select><button class="btn" data-s="fete_forcee">Enregistrer la fête</button></div>
  <div class="carte"><h3>💬 Message d’accueil</h3><p class="muted"><small>Affiché une fois aux utilisateurs à l’ouverture de l’app (laisser vide pour rien afficher).</small></p><textarea id="msgacc" rows="2" maxlength="200">${esc(typeof R.message_accueil==='string'?R.message_accueil:'')}</textarea><button class="btn" data-s="message_accueil">Enregistrer le message</button></div>
- <div class="carte"><h3>🎛️ Fonctions de l’app</h3><p class="muted"><small><b>Gratuit</b> : tout le monde l’a. <b>💎 Premium</b> : réservé aux comptes Premium, mais <b>seulement si « Premium actif » est allumé</b> plus bas (sinon c’est gratuit pour tous). <b>Éteint</b> : le bouton disparaît de l’app. Effet au prochain démarrage de l’app.</small></p>
- <table>${FONCTIONS.map(([k,l])=>{const v=mb[k]===false?'off':(mb[k]==='premium'||mb[k]==='off'?mb[k]:'on');return `<tr><td>${l}</td><td><select data-m="${k}" style="width:auto">${[['on','✅ Gratuit'],['premium','💎 Premium'],['off','⛔ Éteint']].map(([o,t])=>`<option value="${o}" ${v===o?'selected':''}>${t}</option>`).join('')}</select></td></tr>`}).join('')}</table>
+ <div class="carte"><h3>🎛️ Fonctions de l’app</h3><p class="muted"><small><b>Gratuit</b> : tout le monde l’a. <b>Gratuit avec pub</b> : une pub de 5 s avant (seulement si « Pubs actives » est allumé ; jamais pour les Premium). <b>💎 Premium</b> : réservé aux comptes Premium (seulement si « Premium actif » est allumé ; sinon gratuit pour tous). <b>Éteint</b> : le bouton disparaît. Effet au prochain démarrage de l’app.</small></p>
+ <table>${FONCTIONS.map(([k,l,c])=>{const v=mb[k]===false?'off':(['premium','off','pub'].includes(mb[k])?mb[k]:'on');return `<tr><td>${l}${c?`<br><small class="muted">${c}</small>`:''}</td><td><select data-m="${k}" style="width:auto">${[['on','✅ Gratuit'],['pub','📺 Gratuit avec pub'],['premium','💎 Premium'],['off','⛔ Éteint']].map(([o,t])=>`<option value="${o}" ${v===o?'selected':''}>${t}</option>`).join('')}</select></td></tr>`}).join('')}</table>
+ <label class="ligne">🔮 Daily devine : essais gratuits par 24 h (0 = illimité) <input type="number" id="dvq" min="0" max="50" style="width:5rem" value="${Number(mb._devine_jour||0)}"></label><p class="muted"><small>Après la limite : une pub si « Pubs actives » est allumé, sinon « reviens demain ». Pas de limite pour les Premium, ni tant que « Premium actif » est éteint.</small></p>
  <button class="btn" data-s="modules_beta">Enregistrer les fonctions</button></div>
  <div class="carte"><h3>💎 Premium et pubs (prévus, éteints)</h3><p class="muted"><small>Tant que c’est éteint, tout est gratuit et sans pub. À n’allumer que quand le paiement et la page de confidentialité seront prêts.</small></p>
  <label class="ligne"><input type="checkbox" style="width:auto" id="prem" ${R.premium_actif===true?'checked':''}> Premium actif</label><label class="ligne"><input type="checkbox" style="width:auto" id="pubs" ${R.pubs_actives===true?'checked':''}> Pubs actives</label><button class="btn sec" data-s="premium">Enregistrer</button></div>`;
@@ -88,7 +109,7 @@ async function reglages(){const L=await rest('/rest/v1/reglages?select=cle,valeu
  page.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const s=b.dataset.s;
   if(s==='fete_forcee')await sauver(s,$('#fete').value);
   if(s==='message_accueil')await sauver(s,$('#msgacc').value.trim());
-  if(s==='modules_beta'){const o={};page.querySelectorAll('[data-m]').forEach(c=>o[c.dataset.m]=c.value);await sauver(s,o)}
+  if(s==='modules_beta'){const o={};page.querySelectorAll('[data-m]').forEach(c=>o[c.dataset.m]=c.value);o._devine_jour=Math.max(0,Number($('#dvq').value)||0);await sauver(s,o)}
   if(s==='premium'){if(($('#prem').checked||$('#pubs').checked)&&!confirm('Allumer le premium ou les pubs pour tous les utilisateurs ?'))return;await sauver('premium_actif',$('#prem').checked);await sauver('pubs_actives',$('#pubs').checked)}
   msg='✅ Enregistré';reglages()})}
 async function soucis(){const L=await rpc('admin_signalements')||[];const a=L.filter(x=>!x.traite);

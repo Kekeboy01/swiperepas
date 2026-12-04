@@ -29,8 +29,9 @@ function accueil(){const m=typeof REG.message_accueil==='string'?REG.message_acc
 /* état d'une fonction (réglé dans l'admin) : 'on' = ouverte, 'off' = éteinte, 'verrou' = premium et la personne n'a pas le premium.
    Anciennes valeurs acceptées : true = gratuit, false = éteint. Premium éteint dans l'admin = tout le monde y a accès. */
 function etat(k){const v=(REG.modules_beta||{})[k];if(v===false||v==='off')return 'off';
- if(v==='premium'&&REG.premium_actif&&!(S.compte&&S.compte.premium))return 'verrou';return 'on'}
-const module_actif=k=>etat(k)==='on';
+ const prem=!!(S.compte&&S.compte.premium);
+ if(v==='premium'&&REG.premium_actif&&!prem)return 'verrou';if(v==='pub'&&REG.pubs_actives&&!prem)return 'pub';return 'on'}
+const module_actif=k=>{const e=etat(k);return e==='on'||e==='pub'};
 /* Droits : préparés pour le premium, mais tout est ouvert tant que premium_actif = false */
 function droits(){return{formule:'gratuit',premium_actif:!!REG.premium_actif,pubs:!!REG.pubs_actives,acces:fonction=>true}}   /* tant que le premium n'existe pas, toutes les fonctions sont ouvertes */
 function emplacementPub(){return REG.pubs_actives?'<div class="pub6 muted"><small>Espace partenaire</small></div>':''}
