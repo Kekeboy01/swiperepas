@@ -8,7 +8,7 @@
 (function(root){
 if(typeof state==='undefined')return;
 const S=state,doc=root.document,app=doc.getElementById('app');if(!app)return;
-const MOTEUR='gout-6.8.2',KA='deliswipe_appareil',KQ='deliswipe_journal_file',KOFF='deliswipe_stats_off';
+const MOTEUR='gout-6.8.3',KA='deliswipe_appareil',KQ='deliswipe_journal_file',KOFF='deliswipe_stats_off';
 const lire=k=>{try{return root.localStorage.getItem(k)}catch(e){return null}};
 const ecrire=(k,v)=>{try{root.localStorage.setItem(k,v)}catch(e){}};
 const coupe=()=>lire(KOFF)==='1';
@@ -28,8 +28,8 @@ async function envoyer(){if(envoi||coupe()||!root.SRServeur||!root.navigator.onL
  try{await root.SRServeur.rpc('journaliser',{appareil:appareil(),lignes:lot});let R=[];try{R=JSON.parse(lire(KQ)||'[]')}catch(e){}ecrire(KQ,JSON.stringify(R.slice(lot.length)))}catch(e){}envoi=false}
 const R=i=>S.recipes[Number(i)];
 /* cartes montrées : une ligne par carte et par session */
-let vue='';
-function impression(){if(S.view!=='swipe'||!Array.isArray(S.deck))return;const r=S.deck[S.deckIndex];if(!r)return;const k=sess+'|'+r[1];if(k===vue)return;vue=k;
+let vue='',tCarte=0,cCarte='';
+function impression(){if(S.view!=='swipe'||!Array.isArray(S.deck))return;const r=S.deck[S.deckIndex];if(!r)return;if(cCarte!==r[1]){cCarte=r[1];tCarte=Date.now()}const k=sess+'|'+r[1];if(k===vue)return;vue=k;
  const p=S.phases&&S.phases[S.phaseIndex];noter('impression',r,p?{phase:p.type}:null,S.deckIndex)}
 /* recherches : mots normalisés et triés, une fois par session et par requête */
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe').replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>1).map(w=>w.replace(/s$/,'')).sort().join(' ').slice(0,40);
@@ -39,12 +39,17 @@ function recherche(){const q=norm(S.search&&S.search.q);if(!q)return;derniereQ=q
 app.addEventListener('input',e=>{if(e.target&&e.target.matches&&e.target.matches('[data-searchq]')){clearTimeout(minuteur);minuteur=setTimeout(recherche,1500)}},true);
 app.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!b.dataset)return;const D=b.dataset;
  try{
-  if(D.swipe!==undefined){const r=S.deck&&S.deck[S.deckIndex];if(r)noter(D.swipe==='yes'?'oui':'non',r,null,S.deckIndex);return}
+  if(D.swipe!==undefined){const r=S.deck&&S.deck[S.deckIndex];if(r){/* temps de décision : au-delà de 60 s, l'app a sans doute été laissée ouverte → pas de mesure */
+    const ms=cCarte===r[1]&&tCarte?Date.now()-tCarte:null;noter(D.swipe==='yes'?'oui':'non',r,ms!=null&&ms<=60000?{ms}:{long:1},S.deckIndex);cCarte='';tCarte=0}return}
   if(D.swipeback!==undefined){const r=S.deck&&S.deck[S.deckIndex-1];if(r)noter('retour',r,null,S.deckIndex-1);return}
   if(D.recipe!==undefined){const r=R(D.recipe);if(r)noter('vue',r,S.view==='search'&&derniereQ?{depuis:'recherche',q:derniereQ}:{depuis:S.view});return}
   if(D.cook!==undefined||D.cooked!==undefined){const r=R(D.cook!==undefined?D.cook:D.cooked);if(r)noter('cuisine',r,{mode:D.cook!==undefined?'pas_a_pas':'declare'});return}
   if(D.hnote!==undefined){const[k,v]=D.hnote.split('|');const h=(S.hist||[])[Number(k)];if(h)noter('note',h.t,{v});return}
-  if(D.ingswap!==undefined||D.sauce!==undefined||D.adapton!==undefined){const r=S.modal!=null?R(S.modal):null;if(r)noter('modif',r,{quoi:D.ingswap!==undefined?'ingredient':D.sauce!==undefined?'sauce':'adaptation'});return}
+  if(D.ingswap!==undefined){const[i,de,vers]=D.ingswap.split('|');const r=R(i);if(r)noter('modif',r,{quoi:'ingredient',de:String(de||'').slice(0,50),vers:String(vers||'').slice(0,50)});return}
+  if(D.ingpref!==undefined){const[i,nom,k]=D.ingpref.split('|');const r=R(i);if(r)noter('modif',r,{quoi:k==='disliked'?'naime_pas':'adore',de:String(nom||'').slice(0,50)});return}
+  if(D.sauce!==undefined){const[t,k]=D.sauce.split('|');let p='';try{p=decodeURIComponent(t)}catch(er){}noter('modif',p||null,{quoi:'sauce',vers:String(k||'').slice(0,40)});return}
+  if(D.ingreset!==undefined){const r=R(D.ingreset);if(r)noter('modif',r,{quoi:'annule'});return}
+  if(D.adapton!==undefined){const r=S.modal!=null?R(S.modal):null;if(r)noter('modif',r,{quoi:'adaptation'});return}
   if(D.validateplanning!==undefined){noter('semaine',null,{n:Object.keys(S.planner||{}).length});return}
  }catch(er){}},true);
 new MutationObserver(impression).observe(app,{childList:true});setInterval(impression,1000);
