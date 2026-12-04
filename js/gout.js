@@ -80,7 +80,16 @@ function choisir(L,cands,recents,bonusPop){phaseCourante();if(!cands.length)retu
  return best}
 /* apprentissage : nouveaux plats gardés (+1) et refus (−0,7) */
 let vus=S.saved?S.saved.length:0;
-const render0=root.render;root.render=function(){try{const L=S.saved||[];if(L.length<vus)vus=L.length;if(L.length>vus){for(const x of L.slice(vus)){const r=S.recipes[x.id];if(r&&x.type==='meal'){apprendre(r,1);M.gardes=(M.gardes||[]).concat([r[1]]).slice(-30);sauver()}}vus=L.length}}catch(e){}return render0.apply(this,arguments)};
+/* apprentissage par les plats VRAIMENT cuisinés (historique) : cuisiné = +1,2 ; puis la note compte : 😋 +1 · 🙂 +0,3 · 😕 −1,2.
+   M.hv garde ce qui a déjà été compté (synchronisé avec le compte, donc pas de double comptage d'un appareil à l'autre). */
+const VAL={2:1,1:0.3,'-1':-1.2};
+function apprendreHist(){const H=S.hist||[];if(!H.length)return;M.hv=M.hv||{};let ch=false;
+ for(const x of H.slice(0,40)){const k=(x.t||'')+'|'+(x.d||'');const r=S.recipes[x.id]&&S.recipes[x.id][1]===x.t?S.recipes[x.id]:S.recipes.find(y=>y&&y[1]===x.t);if(!r)continue;
+  const n=x.note==null||x.note==='skip'||x.note===0?'0':String(x.note),av=M.hv[k];
+  if(av===undefined){apprendre(r,1.2);if(VAL[n])apprendre(r,VAL[n]);M.hv[k]=n;ch=true}
+  else if(av!==n){const d=(VAL[n]||0)-(VAL[av]||0);if(d)apprendre(r,d);M.hv[k]=n;ch=true}}
+ if(ch){const K=Object.keys(M.hv);if(K.length>200)for(const k of K.slice(0,K.length-200))delete M.hv[k];sauver()}}
+const render0=root.render;root.render=function(){try{apprendreHist()}catch(e){}try{const L=S.saved||[];if(L.length<vus)vus=L.length;if(L.length>vus){for(const x of L.slice(vus)){const r=S.recipes[x.id];if(r&&x.type==='meal'){apprendre(r,1);M.gardes=(M.gardes||[]).concat([r[1]]).slice(-30);sauver()}}vus=L.length}}catch(e){}return render0.apply(this,arguments)};
 if(typeof root.refuseSimilar==='function'){const rf=root.refuseSimilar;root.refuseSimilar=function(r){try{const p=S.phases&&S.phases[S.phaseIndex];if(!p||p.type==='meal'){phaseCourante();apprendre(r,-0.6)}}catch(e){}return rf.apply(this,arguments)}}
 if(typeof root.startWeek==='function'){const sw=root.startWeek;root.startWeek=function(){try{nouvelleSemaine();MS={w:{},serie:[],phase:-1}}catch(e){}return sw.apply(this,arguments)}}
 /* pré-sélection : sur un grand paquet, on ramène devant les ~150 plats les mieux notés + 50 dans l'ordre de base (découverte) */
