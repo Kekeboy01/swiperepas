@@ -68,13 +68,24 @@ function bonusZones(r){const f=traits(r),co=M.co||{};let z=0;
  const g=f.filter(k=>PRINC.test(k)).sort();for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++){const k=g[i]+'&'+g[j],d=correlation(k);if(!d)continue;const conf=Math.min(1,total(M.pc[k])/6),zp=zoneDe(M.pc[k]);
   z+=3*d*conf+(d<0&&zp==='rouge'?-2*conf:d>0&&zp==='vert'?0.8*conf:0)}   /* une combinaison clairement refusée passe avant le goût de chaque ingrédient seul */
  return borne(z,-3.5,1.8)}
+/* ---------- PROFIL TYPE (goût collectif anonyme, servi par le serveur) ----------
+   Pour un nouvel utilisateur, on part de ce que les gens aiment en général (traits, paires, plats) ;
+   plus la personne swipe, plus SES goûts prennent le dessus (le profil type s'efface trait par trait). */
+let PT=null,PTlu=0;
+function profilType(){if(Date.now()-PTlu>60000){PTlu=Date.now();try{PT=root.SRCollectif?root.SRCollectif.profil():null}catch(e){PT=null}}return PT}
+function bonusProfilType(r){const P=profilType();if(!P||!P.traits)return 0;const T=P.traits,f=traits(r).filter(k=>PRINC.test(k)&&!/:aucun$/.test(k)).sort();let z=0;
+ const val=(k,mien)=>{const x=T[k];if(!x)return 0;const o=x[0],n=x[1],tot=o+n,rate=(o+2)/(tot+4);return (rate-0.5)*3*Math.min(1,tot/30)/(1+mien/4)};
+ for(const k of f)z+=val(k,(M.n[k]||0));
+ for(let i=0;i<f.length;i++)for(let j=i+1;j<f.length;j++){const k=f[i]+'&'+f[j];if(T[k])z+=1.5*val(k,total((M.pc||{})[k]))}
+ const R=P.recettes&&P.recettes[r[1]];if(R){const o=R[0]+R[3],n=R[1],tot=o+n;if(tot>=3)z+=(((o+1)/(tot+2))-0.5)*1.6*Math.min(1,tot/20)}
+ return borne(z,-1.5,1.5)}
 /* score de plaisir */
 function score(r,bonusPop){const f=traits(r);if(!f.length)return 0;const tot=Object.values(M.n).reduce((a,b)=>a+b,0);
  let s=0,ex=0;for(const k of f){s+=(M.w[k]||0)+1.5*(MS.w[k]||0);ex+=1/Math.sqrt(1+(M.n[k]||0))}
  s=3*Math.tanh(s/3);   /* plafonné : un goût appris ne doit pas tout écraser */const pop=Number(r[11]&&r[11].populaire||0);s+=0.6*pop/100+(bonusPop&&pop>=70?1:0);
  s+=(tot<40?0.35:tot<150?0.2:0.08)*ex/f.length;
  try{if(S.lovedHit&&S.lovedHit.has(r))s+=0.8}catch(e){}
- s+=bonusZones(r);
+ s+=bonusZones(r)+bonusProfilType(r);
  return s}
 /* ressemblance entre deux plats (0 à 1+) */
 const POIDS={p:0.4,f:0.25,t:0.2,c:0.15,s:0.1};
