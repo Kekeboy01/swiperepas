@@ -69,9 +69,9 @@ function reglages(){const L=R.on?calculer():[],prochain=L[0];
 function injecter(){if(S.view!=='profile')return;const lst=app.querySelector('.prof7 .grp7 .lst7');if(!lst||lst.querySelector('[data-sec="notifs"]'))return;
  const d=root.document.createElement('details');d.className='sec6 sec7';d.dataset.sec='notifs';if(S.secOpen==='notifs')d.open=true;d.innerHTML=reglages();lst.appendChild(d)}
 /* petite invitation sur l'Accueil, une fois la semaine prête */
-function invitation(){if(S.view!=='home'||R.on||R.refus||!possible()||Date.now()-R.vu<3*864e5)return;const z=app.querySelector('.home7 .plus7z')||app.querySelector('.home7');if(!z||z.querySelector('.ntinv'))return;
+function invitation(){if(S.view!=='home'||R.on||R.refus||!possible()||Date.now()-R.vu<3*864e5)return;const h7=app.querySelector('.home7'),ap=h7&&h7.querySelector('.sem7');if(!h7||!ap||h7.querySelector('.ntinv'))return;
  if(!Object.keys(S.planner||{}).length)return;
- const div=root.document.createElement('div');div.className='panel ntinv';div.innerHTML=`<p><b>Je te préviens ?</b> L’heure de cuisiner, sortir la viande du congélateur la veille, préparer la semaine…</p><div class="actions"><button class="btn" data-nton>🔔 Oui, préviens-moi</button><button class="btn secondary" data-ntplus>Plus tard</button></div>`;z.prepend(div);z.style.display='flex'}
+ const div=root.document.createElement('div');div.className='panel ntinv';div.innerHTML=`<p><b>Je te préviens ?</b> L’heure de cuisiner, sortir la viande du congélateur la veille, préparer la semaine…</p><div class="actions"><button class="btn" data-nton>🔔 Oui, préviens-moi</button><button class="btn secondary" data-ntplus>Plus tard</button></div>`;ap.after(div)}
 const render0=root.render;root.render=function(){render0.apply(this,arguments);try{injecter();invitation()}catch(e){}clearTimeout(root.__ntT);root.__ntT=setTimeout(()=>planifier(false),4000)};
 const rafraichir=()=>{const d=app.querySelector('[data-sec="notifs"]');if(d){const o=d.open;d.innerHTML=reglages();d.open=o}};
 app.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;const D=b.dataset;

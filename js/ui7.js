@@ -27,9 +27,11 @@ const plan=()=>S.wk===0||S.wk==null?S.planner||{}:(S.plans&&S.plans[0])||{};
 function platDu(d,slot){const id=plan()[d+'-'+slot];return id!=null&&S.recipes[id]?{id,r:S.recipes[id]}:null}
 const imgDe=r=>{try{return typeof img==='function'?img(r):''}catch(e){return ''}};
 const dur=m=>{m=Number(m)||0;return m>=60?Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):''):m+' min'};
-function ceSoir(){const t=aujourdIdx(),h=new Date().getHours();
- const cands=t>=0&&t<7?(h<14?[[t,0,'Ce midi'],[t,1,'Ce soir']]:[[t,1,'Ce soir'],[t+1,0,'Demain midi'],[t+1,1,'Demain soir']]):[];
- for(const[d,s,l]of cands){if(d>6)continue;const p=platDu(d,s);if(p)return Object.assign(p,{label:l})}return null}
+function ceSoir(){const t=aujourdIdx(),h=new Date().getHours(),NOMS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+ /* le prochain repas prévu, à partir de maintenant (la semaine préparée peut commencer lundi prochain) */
+ for(let d=Math.max(0,t);d<7;d++)for(const s of [0,1]){if(d===t&&s===0&&h>=14)continue;if(d===t&&s===1&&h>=22)continue;const p=platDu(d,s);if(!p)continue;
+  const lab=d===t?(s===0?'Ce midi':'Ce soir'):d===t+1?(s===0?'Demain midi':'Demain soir'):NOMS[d]+(s===0?' midi':' soir');return Object.assign(p,{label:lab})}
+ return null}
 function home7(){const now=new Date(),h=now.getHours();
  const date=now.toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'});
  const salut=h<5||h>=18?'Bonsoir':'Bonjour';
@@ -55,7 +57,7 @@ root.home=function(){let extra='';try{const tmp=root.document.createElement('div
  return home7().replace('<div class="plus7z"></div>',extra?`<div class="plus7z">${extra}</div>`:'')};
 
 /* ---------- Profil rangé en groupes ---------- */
-const NETTOIE=t=>String(t||'').replace(/^[\s\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]+/u,'').trim();
+const NETTOIE=t=>String(t||'').replace(/^[\s\u{1F300}-\u{1FAFF}\u{2300}-\u{23FF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]+/u,'').trim();
 function rangerProfil(){if(S.view!=='profile'||app.querySelector('.prof7'))return;
  const kids=[...app.children];const h1=kids.find(e=>e.matches('h1.h6'));if(!h1)return;
  const box=root.document.createElement('div');box.className='prof7';
@@ -79,12 +81,30 @@ function rangerProfil(){if(S.view!=='profile'||app.querySelector('.prof7'))retur
  for(const k in G)if(!G[k].children.length)G[k].parentNode.remove();
  h1.textContent='Profil';h1.after(box)}
 
+
+/* ---------- Swipe (6.5.2) : en-tête compact + barre de progression, carte photo, 3 boutons ✕ · ⓘ · ♥ ---------- */
+function swipe7(){if(S.view!=='swipe'||S.modal!=null||app.querySelector('.swh7'))return;const card=app.querySelector('.swipe-card');if(!card)return;
+ const back=app.querySelector('.swipe-backbar'),ph=app.querySelector('.phase');const p=(S.phases||[])[S.phaseIndex]||{};
+ const fait=Number(S.phasePicked)||0,tot=Number(p.count)||0;
+ const h=root.document.createElement('div');h.className='swh7';
+ h.innerHTML=`<button class="swb7" data-swipeback aria-label="Retour">${sv('<path d="M15 5l-7 7 7 7"/>',20)}</button><div class="swt7"><h1>${esc(NETTOIE(p.label||'Tes repas'))}</h1><p class="muted">${tot?`${fait} sur ${tot} gardé${fait>1?'s':''}`:''}</p></div>`;
+ const bar=root.document.createElement('div');bar.className='bar7 swbar7';bar.innerHTML=`<i style="width:${tot?Math.min(100,Math.round(fait/tot*100)):0}%"></i>`;
+ (back||ph||card).before(h);h.after(bar);if(back)back.remove();if(ph)ph.remove();
+ card.classList.add('sw7');
+ card.querySelectorAll('.meta6 span').forEach(x=>{x.textContent=NETTOIE(x.textContent)});
+ const act=app.querySelector('.swipe-actions'),ex=app.querySelector('.swipe-extra');const vr=ex&&ex.querySelector('[data-recipe]');
+ if(act){act.classList.add('swa7');act.innerHTML=`<button class="swr7 non" data-swipe="no" aria-label="Pas pour moi">${sv('<path d="M6 6l12 12M18 6L6 18"/>',26)}</button>`+
+  (vr?`<button class="swr7 info" data-recipe="${vr.dataset.recipe}" aria-label="Voir la recette">${sv('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',22)}</button>`:'')+
+  `<button class="swr7 oui" data-swipe="yes" aria-label="Je garde">${sv('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',28)}</button>`}
+ if(ex){if(vr)vr.remove();ex.classList.add('swx7');ex.querySelectorAll('.chip').forEach(c=>{c.className='lien7';c.textContent=NETTOIE(c.textContent)})}
+ const rep=app.querySelector('.rep-row');if(rep)rep.classList.add('rep7')}
+
 /* ---------- après chaque affichage ---------- */
 const TITRES={search:'Découvrir',shopping:'Courses',planning:'Ta semaine'};
-const render0=root.render;root.render=function(){render0.apply(this,arguments);try{rangerProfil()}catch(e){console.warn('profil7',e)}
+const render0=root.render;root.render=function(){render0.apply(this,arguments);try{rangerProfil()}catch(e){console.warn('profil7',e)}try{swipe7()}catch(e){console.warn('swipe7',e)}
  try{const h=app.querySelector('h1');if(h&&S.modal==null&&S.cook==null){if(TITRES[S.view])h.textContent=TITRES[S.view];else if(!h.closest('.home7'))h.textContent=NETTOIE(h.textContent)}}catch(e){}
  try{if(S.view==='shopping'&&!app.querySelector('.prog7')){const tot=app.querySelectorAll('.shop-row input[type=checkbox]').length,ok=app.querySelectorAll('.shop-row input[type=checkbox]:checked').length;const h=app.querySelector('h1');
-  if(h&&tot&&!app.querySelector('.partage6 .shop-row')){const p=root.document.createElement('div');p.className='prog7';p.innerHTML=`<p class="muted">${ok} sur ${tot} dans le caddie</p><div class="bar7"><i style="width:${Math.round(ok/tot*100)}%"></i></div>`;(app.querySelector('.partage-onglets')||h).after(p)}}}catch(e){}};
+  app.querySelectorAll('#app > p.muted').forEach(x=>{if(/Quantités regroupées/.test(x.textContent))x.remove()});app.querySelectorAll('.shop-rayon h2').forEach(x=>{x.textContent=NETTOIE(x.textContent)});if(h&&tot&&!app.querySelector('.partage6 .shop-row')){const p=root.document.createElement('div');p.className='prog7';p.innerHTML=`<p class="muted">${ok} sur ${tot} dans le caddie</p><div class="bar7"><i style="width:${Math.round(ok/tot*100)}%"></i></div>`;(app.querySelector('.partage-onglets')||h).after(p)}}}catch(e){}};
 /* actions */
 app.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;
  if(b.dataset.u7rapide!==undefined){e.stopPropagation();S.view='search';S.search=S.search||{};S.search.time=25;S.search.type='meal';S.search.q='';root.render();root.scrollTo&&root.scrollTo(0,0);return}
