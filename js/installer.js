@@ -1,4 +1,5 @@
-/* DeliSwipe — INSTALLER L'APPLICATION (6.4.1).
+/* DeliSwipe — INSTALLER L'APPLICATION (6.4.1 ; 6.5.4 : plus de bouton « Installer maintenant » : sur plusieurs tablettes et téléphones
+   (Lenovo, Samsung), il affichait « application installée » sans rien installer. Seul le menu ⋮ de Chrome marche partout → on guide vers lui).
    Tant que DeliSwipe n'est pas sur le Play Store, on l'installe depuis le site (application web).
    - En haut du Profil : un encadré « 📲 Installer l'application » avec un bouton direct quand le téléphone le permet,
      sinon les gestes exacts selon le téléphone (Chrome Android, Samsung Internet, iPhone/Safari, ordinateur).
@@ -17,21 +18,20 @@ const ua=String(nav.userAgent||'');
 const iphone=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&nav.maxTouchPoints>1);
 const samsung=/SamsungBrowser/i.test(ua),android=/Android/i.test(ua),safariIos=iphone&&!/CriOS|FxiOS|EdgiOS/i.test(ua);
 const ETAPES={
- chrome:['📱 <b>Android (Chrome)</b>','Touche les <b>⋮</b> en haut à droite de Chrome.','Choisis <b>« Installer l’application »</b> (ou <b>« Ajouter à l’écran d’accueil »</b>).','Confirme avec <b>Installer</b>. L’icône arrive parfois seulement dans la <b>liste de toutes tes applis</b> : appui long dessus → « Ajouter à l’écran d’accueil ».','Chrome dit « déjà installée » mais tu ne la vois pas ? Cherche DeliSwipe dans toutes tes applis, ou désinstalle-la (Réglages → Applications) et recommence.'],
+ chrome:['📱 <b>Android, téléphone ou tablette : avec Chrome</b>','Ouvre <b>deliswipe.com dans Chrome</b> (l’appli Chrome, pas Samsung Internet).','Touche les <b>⋮</b> en haut à droite de Chrome.','Choisis <b>« Installer l’application »</b> (ou <b>« Ajouter à l’écran d’accueil »</b> puis <b>« Installer »</b>, pas « Créer un raccourci »).','Confirme avec <b>Installer</b>. L’icône arrive parfois seulement dans la <b>liste de toutes tes applis</b> : appui long dessus → « Ajouter à l’écran d’accueil ».','Chrome dit « déjà installée » mais tu ne la vois pas ? Cherche DeliSwipe dans toutes tes applis, ou désinstalle-la (Réglages → Applications) et recommence.'],
  samsung:['📱 <b>Samsung Internet</b>','Touche le menu <b>≡</b> en bas à droite.','Choisis <b>« Ajouter page à »</b> puis <b>« Écran d’accueil »</b> (pas « Favoris » ni « Applications »).','Confirme : l’icône DeliSwipe apparaît sur ton écran.','Il dit « déjà installée » ? Cherche DeliSwipe dans la liste de tes applis. Le plus fiable : ouvre deliswipe.com dans <b>Chrome</b> et installe-la depuis Chrome.'],
  iphone:['🍏 <b>iPhone / iPad</b>','Ouvre deliswipe.com dans <b>Safari</b> (obligatoire sur iPhone).','Touche le bouton <b>Partager</b> (le carré avec une flèche vers le haut).','Choisis <b>« Sur l’écran d’accueil »</b> puis <b>Ajouter</b>.'],
  pc:['💻 <b>Ordinateur (Chrome ou Edge)</b>','Clique sur la petite icône d’installation à droite de la barre d’adresse (un écran avec une flèche).','Ou menu <b>⋮</b> → <b>« Installer DeliSwipe »</b>.','DeliSwipe s’ouvre ensuite dans sa propre fenêtre.']};
 const liste=k=>{const [t,...e]=ETAPES[k];return `<div class="inst-e"><p>${t}</p><ol>${e.map(x=>`<li>${x}</li>`).join('')}</ol></div>`};
 function bloc(court){
  if(installe())return '';
- if(court)return invite?'<button class="btn wide" data-instnow>📲 Installer maintenant</button>':'';  /* visite guidée : le texte est déjà dans la bulle de Daily */
- const moi=iphone?'iphone':samsung?'samsung':android?'chrome':'pc',autres=['chrome','samsung','iphone','pc'].filter(k=>k!==moi);
+ if(court)return '';  /* visite guidée : le texte est déjà dans la bulle de Daily */
+ const moi=iphone?'iphone':android?'chrome':'pc',autres=['chrome','samsung','iphone','pc'].filter(k=>k!==moi);
  return `<div class="panel inst6"><h3>📲 Installer l’application</h3>
   <p>DeliSwipe n’est <b>pas encore sur le Play Store</b> : installe-la directement depuis ce site. C’est <b>gratuit</b>, ça prend 10 secondes, et elle s’ouvre comme une vraie app : icône sur ton écran, plein écran, et ta liste de courses marche même sans connexion.</p>
-  ${dejaLa&&!invite?`<div class="bgain"><p><b>Elle est déjà installée sur ce téléphone</b>, mais tu es dans le navigateur. Ouvre-la depuis son icône :</p><ol><li>Va dans la liste de <b>toutes tes applis</b> (glisse vers le haut sur l’écran d’accueil) et cherche <b>DeliSwipe</b>.</li><li>Pour remettre l’icône sur l’écran : appui long sur DeliSwipe → <b>Ajouter à l’écran d’accueil</b>.</li><li>Tu ne la trouves pas ? Réglages du téléphone → Applications → DeliSwipe → <b>Désinstaller</b>, puis reviens ici et installe-la à nouveau.</li></ol></div>`:''}
-  ${invite?'<button class="btn wide" data-instnow>📲 Installer maintenant</button>':''}
+  ${dejaLa?`<div class="bgain"><p><b>Elle est déjà installée sur ce téléphone</b>, mais tu es dans le navigateur. Ouvre-la depuis son icône :</p><ol><li>Va dans la liste de <b>toutes tes applis</b> (glisse vers le haut sur l’écran d’accueil) et cherche <b>DeliSwipe</b>.</li><li>Pour remettre l’icône sur l’écran : appui long sur DeliSwipe → <b>Ajouter à l’écran d’accueil</b>.</li><li>Tu ne la trouves pas ? Réglages du téléphone → Applications → DeliSwipe → <b>Désinstaller</b>, puis reviens ici et installe-la à nouveau.</li></ol></div>`:''}
   ${iphone&&!safariIos?'<p class="bwarn">Sur iPhone, l’installation se fait seulement depuis <b>Safari</b> : ouvre deliswipe.com dans Safari.</p>':''}
-  ${court?'':`${invite?'<p class="muted"><small>Le bouton ne marche pas ? Fais-le à la main :</small></p>':''}${liste(moi)}
+  ${court?'':`${liste(moi)}
   <details class="inst-autres"><summary>Autre téléphone ou ordinateur ?</summary>${autres.map(liste).join('')}</details>`}</div>`}
 root.SRInstall={bloc,installe};
 /* en haut du Profil */
