@@ -1,0 +1,63 @@
+/* DeliSwipe — JOURNAL D'ÉVÉNEMENTS PSEUDONYME (6.8.2).
+   Ce qui est noté : chaque carte montrée (et sa position), gardé, refusé, retour, fiche ouverte, programmé, cuisiné, note,
+   favori, ingrédient changé, recherche (mots normalisés + nombre de résultats), semaine validée.
+   Avec : un identifiant d'appareil tiré au hasard (renouvelé tous les 90 jours, jamais relié au compte ni à l'e-mail),
+   une session, le jour, la version du moteur. Jamais d'allergies, de santé, de nom ni de texte libre.
+   Le serveur garde ces lignes 90 jours (effacement automatique), puis seulement des totaux.
+   Profil → Aide → « Statistiques anonymes » permet de tout couper (journal + goût collectif). */
+(function(root){
+if(typeof state==='undefined')return;
+const S=state,doc=root.document,app=doc.getElementById('app');if(!app)return;
+const MOTEUR='gout-6.8.2',KA='deliswipe_appareil',KQ='deliswipe_journal_file',KOFF='deliswipe_stats_off';
+const lire=k=>{try{return root.localStorage.getItem(k)}catch(e){return null}};
+const ecrire=(k,v)=>{try{root.localStorage.setItem(k,v)}catch(e){}};
+const coupe=()=>lire(KOFF)==='1';
+const uuid=()=>{try{if(root.crypto&&root.crypto.randomUUID)return root.crypto.randomUUID()}catch(e){}return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16))};
+function appareil(){let a=null;try{a=JSON.parse(lire(KA)||'null')}catch(e){}
+ if(!a||!a.id||Date.now()-(a.depuis||0)>90*864e5){a={id:uuid(),depuis:Date.now()};ecrire(KA,JSON.stringify(a))}return a.id}
+let sess=null,derniere=0;
+function session(){const n=Date.now();if(!sess||n-derniere>30*60000)sess=uuid().slice(0,8);derniere=n;return sess}
+const jour=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const titre=r=>Array.isArray(r)?String(r[1]||'').slice(0,140):r?String(r).slice(0,140):null;
+function noter(t,r,x,pos){if(coupe())return;let L=[];try{L=JSON.parse(lire(KQ)||'[]')}catch(e){}
+ const o={t,s:session(),j:jour(),m:MOTEUR};const p=titre(r);if(p)o.p=p;if(pos!=null)o.pos=pos;if(x)o.x=x;
+ L.push(o);ecrire(KQ,JSON.stringify(L.slice(-1000)))}
+let envoi=false;
+async function envoyer(){if(envoi||coupe()||!root.SRServeur||!root.navigator.onLine)return;let L=[];try{L=JSON.parse(lire(KQ)||'[]')}catch(e){}if(!L.length)return;
+ envoi=true;const lot=L.slice(0,100);
+ try{await root.SRServeur.rpc('journaliser',{appareil:appareil(),lignes:lot});let R=[];try{R=JSON.parse(lire(KQ)||'[]')}catch(e){}ecrire(KQ,JSON.stringify(R.slice(lot.length)))}catch(e){}envoi=false}
+const R=i=>S.recipes[Number(i)];
+/* cartes montrées : une ligne par carte et par session */
+let vue='';
+function impression(){if(S.view!=='swipe'||!Array.isArray(S.deck))return;const r=S.deck[S.deckIndex];if(!r)return;const k=sess+'|'+r[1];if(k===vue)return;vue=k;
+ const p=S.phases&&S.phases[S.phaseIndex];noter('impression',r,p?{phase:p.type}:null,S.deckIndex)}
+/* recherches : mots normalisés et triés, une fois par session et par requête */
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe').replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>1).map(w=>w.replace(/s$/,'')).sort().join(' ').slice(0,40);
+const deja=new Set();let minuteur=null,derniereQ='';
+function recherche(){const q=norm(S.search&&S.search.q);if(!q)return;derniereQ=q;const k=sess+'|'+q;if(deja.has(k))return;deja.add(k);
+ let n=null;try{n=(typeof root.searchRows==='function'?root.searchRows():[]).length}catch(e){}noter('recherche',null,{q,n})}
+app.addEventListener('input',e=>{if(e.target&&e.target.matches&&e.target.matches('[data-searchq]')){clearTimeout(minuteur);minuteur=setTimeout(recherche,1500)}},true);
+app.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!b.dataset)return;const D=b.dataset;
+ try{
+  if(D.swipe!==undefined){const r=S.deck&&S.deck[S.deckIndex];if(r)noter(D.swipe==='yes'?'oui':'non',r,null,S.deckIndex);return}
+  if(D.swipeback!==undefined){const r=S.deck&&S.deck[S.deckIndex-1];if(r)noter('retour',r,null,S.deckIndex-1);return}
+  if(D.recipe!==undefined){const r=R(D.recipe);if(r)noter('vue',r,S.view==='search'&&derniereQ?{depuis:'recherche',q:derniereQ}:{depuis:S.view});return}
+  if(D.cook!==undefined||D.cooked!==undefined){const r=R(D.cook!==undefined?D.cook:D.cooked);if(r)noter('cuisine',r,{mode:D.cook!==undefined?'pas_a_pas':'declare'});return}
+  if(D.hnote!==undefined){const[k,v]=D.hnote.split('|');const h=(S.hist||[])[Number(k)];if(h)noter('note',h.t,{v});return}
+  if(D.ingswap!==undefined||D.sauce!==undefined||D.adapton!==undefined){const r=S.modal!=null?R(S.modal):null;if(r)noter('modif',r,{quoi:D.ingswap!==undefined?'ingredient':D.sauce!==undefined?'sauce':'adaptation'});return}
+  if(D.validateplanning!==undefined){noter('semaine',null,{n:Object.keys(S.planner||{}).length});return}
+ }catch(er){}},true);
+new MutationObserver(impression).observe(app,{childList:true});setInterval(impression,1000);
+setInterval(envoyer,60000);setTimeout(envoyer,10000);
+doc.addEventListener('visibilitychange',()=>{if(doc.visibilityState==='hidden')envoyer()});
+
+/* ---------- interrupteur dans Profil → Aide ---------- */
+function interrupteur(){if(S.view!=='profile'||app.querySelector('[data-statsoff]'))return;
+ const grp=[...app.querySelectorAll('.prof7 .grp7')].pop();const lst=grp&&grp.querySelector('.lst7');if(!lst)return;
+ const d=doc.createElement('details');d.className='sec6 sec7';d.innerHTML=`<summary>Statistiques anonymes</summary><div class="panel" style="margin:.4rem 0"><p class="muted"><small>Pour améliorer les propositions de tout le monde, l’app note ce que tu gardes, refuses, cuisines et cherches, avec un identifiant tiré au hasard qui n’est relié ni à ton compte ni à ton e-mail, et jamais tes allergies ni ta santé. Effacé du serveur après 90 jours.</small></p><label style="display:flex;gap:.6rem;align-items:center"><input type="checkbox" data-statsoff ${coupe()?'':'checked'} style="width:1.2rem;height:1.2rem"> Partager mes statistiques anonymes</label></div>`;
+ lst.appendChild(d)}
+app.addEventListener('change',e=>{if(e.target&&e.target.matches&&e.target.matches('[data-statsoff]')){if(e.target.checked){ecrire(KOFF,'')}else{ecrire(KOFF,'1');ecrire(KQ,'[]');ecrire('deliswipe_gout_file','[]')}
+ if(typeof root.toast==='function')root.toast(e.target.checked?'Merci, ça aide à améliorer DeliSwipe 🙏':'C’est coupé : plus rien n’est envoyé')}},true);
+new MutationObserver(interrupteur).observe(app,{childList:true});setInterval(interrupteur,1200);
+root.SRJournal={noter,envoyer,coupe,moteur:MOTEUR};
+})(typeof window!=='undefined'?window:globalThis);

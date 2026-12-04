@@ -27,6 +27,7 @@ function ouvrir(i){const r=S.recipes[i];if(!r)return;const p=S.profile||{};
 function fermer(){F=null;const el=doc.querySelector('.prog7m');if(el)el.remove()}
 function valider(){const k=F.d+'-'+F.s,i=F.i,p=F.p;S.planner=S.planner||{};S.planner[k]=i;S.plannerPeople=S.plannerPeople||{};S.plannerPeople[k]=p;
  if(typeof save==='function')save();fermer();
+ try{if(root.SRJournal)root.SRJournal.noter('programme',S.recipes[i],{repas:k.split('-')[1],pers:p})}catch(e){}
  const d=debut();d.setDate(d.getDate()+Number(k.split('-')[0]));
  if(typeof root.toast==='function')root.toast(`📅 Programmé ${['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][d.getDay()]} ${k.endsWith('-0')?'midi':k.endsWith('-1')?'soir':'(dessert)'} pour ${p} · ajouté aux courses`);
  if(typeof root.render==='function')root.render()}

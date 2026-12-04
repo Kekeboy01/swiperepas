@@ -23,7 +23,7 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:8px 6px
 <header><h1>🛠️ DeliSwipe — Administration</h1><small id="qui"></small></header>
 <nav id="onglets" hidden></nav>
 <main id="page"><div class="carte">Chargement…</div></main>
-<script src="./js/compte.js?v=6467"></script>
+<script src="./js/compte.js?v=6468"></script>
 <script>
 /* Page d'administration : tout passe par le serveur (Supabase), avec TON compte. Le serveur vérifie à chaque demande
    que tu es administrateur : sans ce droit, rien n'est lisible ni modifiable, même si quelqu'un trouve cette page.
@@ -47,7 +47,7 @@ const FONCTIONS=[
  ['semaine_vue','📅 Vue complète de la semaine','⚠️ C’est l’onglet « Semaine » : le bloquer gêne beaucoup'],
  ['assistant','💬 Discuter avec Daily',''],['adapt','⚖️ Adaptations (équilibré, allégé)',''],['remplacements','🔄 Remplacer un ingrédient',''],
  ['cuisine','🍳 Mode cuisine pas à pas',''],['lire','🔊 Lecture de la recette à voix haute',''],['photo','📷 Mes photos de plats',''],
- ['notifs','🔔 Rappels (notifications)',''],['liens','🔗 Partager par lien',''],['inviter','🎁 Inviter un proche',''],['tutoriel','📘 Tutoriel','']];
+ ['notifs','🔔 Rappels (notifications)',''],['liens','🔗 Partager par lien',''],['inviter','🎁 Inviter un proche',''],['favoris','❤️ Favoris',''],['tutoriel','📘 Tutoriel','']];
 let ROLE='admin';
 const EVT={visite:'Visites',recette_vue:'Recettes ouvertes',swipe:'Swipes',semaine_generee:'Semaines générées',courses_ouvertes:'Courses ouvertes',mode_cuisine:'Mode cuisine',remplacement_ouvert:'Remplacements ouverts',tuto_termine:'Tutos terminés',inscription:'Inscriptions'};
 let onglet='bord',msg='',E={};
@@ -121,10 +121,10 @@ async function retours(){const L=await rest('/rest/v1/retours?select=cree_le,avi
  <p class="muted"><small>Les 👎 sont les choses à apprendre au moteur.</small></p></div>`}
 /* ---------- 📈 CE QUI PLAÎT : goût collectif anonyme (gardé / refusé / ouvert / cuisiné / modifié / retour) ---------- */
 let CAT=null;
-async function catalogue(){if(CAT)return CAT;try{const L=await (await fetch('data/recettes.json?v=6467')).json();CAT={};(L||[]).forEach(r=>{if(Array.isArray(r)&&r[1]&&!(r[11]&&r[11].quarantaine))CAT[r[1]]=r})}catch(e){CAT={}}return CAT}
+async function catalogue(){if(CAT)return CAT;try{const L=await (await fetch('data/recettes.json?v=6468')).json();CAT={};(L||[]).forEach(r=>{if(Array.isArray(r)&&r[1]&&!(r[11]&&r[11].quarantaine))CAT[r[1]]=r})}catch(e){CAT={}}return CAT}
 const NOMT={p:'',f:'',t:'',s:'sauce ',c:'cuisine '};
 const nomTrait=k=>k.split('&').map(x=>{const[g,v]=x.split(':');return (NOMT[g]||'')+String(v||'').replace(/_/g,' ')}).join(' + ');
-async function plait(){const [G,C]=await Promise.all([rpc('admin_gout'),catalogue()]);const R=(G&&G.recettes)||[],T=(G&&G.traits)||[];
+async function plait(){const [G,C,JN]=await Promise.all([rpc('admin_gout'),catalogue(),rpc('admin_journal',{jours:28}).catch(()=>null)]);const R=(G&&G.recettes)||[],T=(G&&G.traits)||[];
  const taux=x=>(x.oui+1)/(x.oui+x.non+2),pc=v=>Math.round(100*v)+' %';
  const pistes=x=>{const r=C[x.cle],m=(r&&r[11])||{},P=[],dec=x.oui+x.non,t=taux(x);
   if(dec>=5&&t>=0.65){if(!m.allege&&Number(r&&r[7])>=600)P.push('🥗 plaît beaucoup : créer une version allégée');if(m.famille!=='salade'&&!/^salade/i.test(x.cle))P.push('🍱 à proposer en prep meal');}
@@ -137,10 +137,14 @@ async function plait(){const [G,C]=await Promise.all([rpc('admin_gout'),catalogu
  const M={};T.forEach(t=>M[t.cle]=t);
  const combos=T.filter(t=>t.cle.includes('&')&&t.oui+t.non>=3).map(t=>{const[a,b]=t.cle.split('&'),att=((M[a]?taux(M[a]):.5)+(M[b]?taux(M[b]):.5))/2,d=taux(t)-att;return [t,d]}).filter(x=>Math.abs(x[1])>=0.2).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,12);
  const zone=(titre,L)=>`<div class="carte" style="flex:1;min-width:220px"><h3>${titre}</h3>${L.length?L.sort((a,b)=>(b.oui+b.non)-(a.oui+a.non)).slice(0,15).map(t=>`<div>${esc(nomTrait(t.cle))} <small class="muted">${t.oui} 👍 · ${t.non} 👎 (${pc(taux(t))})</small></div>`).join(''):'<small class="muted">Pas encore assez de données.</small>'}</div>`;
+ const RQ=(JN&&JN.recherches)||[],PL=(JN&&JN.plats)||[];
+ const journal=`<div class="carte"><h3>🧾 Journal des 28 derniers jours</h3><p><b>${JN?JN.appareils:0}</b> appareils · <b>${JN?JN.evenements:0}</b> événements <small class="muted">(personnes distinctes, pas des clics ; effacé après 90 jours)</small></p>
+ <h4>🔎 Ce que les gens cherchent</h4>${RQ.length?`<table><tr><th>Recherche</th><th>Personnes</th><th>Résultats (moy.)</th><th>Sans résultat</th></tr>${RQ.slice(0,30).map(q=>`<tr><td>${esc(q.requete)}</td><td>${q.personnes}</td><td>${q.resultats_moyens??'—'}</td><td>${q.sans_resultat?'<b>'+q.sans_resultat+'</b> ⚠️':'0'}</td></tr>`).join('')}</table>`:'<small class="muted">Pas encore de recherche enregistrée.</small>'}
+ <h4>🍽️ Entonnoir par plat (personnes distinctes)</h4>${PL.length?`<div style="overflow:auto"><table><tr><th>Plat</th><th>Montré</th><th>Gardé</th><th>Refusé</th><th>Ouvert</th><th>Programmé</th><th>Cuisiné</th><th>❤️</th></tr>${PL.slice(0,60).map(x=>`<tr><td>${esc(x.plat)}</td><td>${x.montres}</td><td>${x.gardes}</td><td>${x.refuses}</td><td>${x.vus}</td><td>${x.programmes}</td><td>${x.cuisines}</td><td>${x.favoris}</td></tr>`).join('')}</table></div>`:'<small class="muted">Pas encore de données.</small>'}</div>`;
  page.innerHTML=`<div class="carte"><h3>📈 Profil type (tous les utilisateurs, anonyme)</h3><p class="muted"><small>Calculé sur les plats gardés, refusés et cuisinés. Il faut au moins 3 décisions sur un trait pour le classer. C’est ce profil que l’app utilise pour les nouveaux utilisateurs (leurs propres goûts prennent vite le dessus).</small></p></div>
  <div style="display:flex;gap:10px;flex-wrap:wrap">${zone('🟢 On aime',Z.vert)}${zone('🟠 Ça dépend',Z.orange)}${zone('🔴 On évite',Z.rouge)}</div>
  <div class="carte"><h3>🔗 Combinaisons repérées</h3>${combos.length?combos.map(([t,d])=>`<div>${d<0?'🔴':'🟢'} ${esc(nomTrait(t.cle))} : <b>${d<0?'moins aimé que prévu':'plus aimé que prévu'}</b> <small class="muted">${t.oui} 👍 · ${t.non} 👎</small></div>`).join(''):'<small class="muted">Pas encore assez de données.</small>'}</div>
- <div class="carte"><h3>🍽️ Les plats (${R.length} suivis)</h3><p class="muted"><small>👍/👎 = gardé ou refusé au swipe · 👀 ouvert · 🍳 cuisiné · ✏️ modifié (ingrédient, sauce, adaptation) · ↩️ retour en arrière. Les pistes en dessous du nom disent quoi travailler.</small></p>
+ ${journal}<div class="carte"><h3>🍽️ Les plats (${R.length} suivis)</h3><p class="muted"><small>👍/👎 = gardé ou refusé au swipe · 👀 ouvert · 🍳 cuisiné · ✏️ modifié (ingrédient, sauce, adaptation) · ↩️ retour en arrière. Les pistes en dessous du nom disent quoi travailler.</small></p>
  <div style="overflow:auto"><table><tr><th>Plat et pistes</th><th>👍 / 👎</th><th>👀</th><th>🍳</th><th>✏️</th><th>↩️</th></tr>${lignes||'<tr><td colspan="6" class="muted">Pas encore de données : elles arrivent dès que les gens swipent.</td></tr>'}</table></div></div>`}
 async function recettes(){let R=[];try{R=await (await fetch('./data/recettes.json')).json()}catch(e){}const prop=R.filter(r=>(r[11]||{}).statut==='propose');
  page.innerHTML=`<div class="carte"><h3>📖 ${R.length} recettes dans l’app</h3><p>${prop.length} recette(s) au statut <span class="tag p">proposé</span> (à relire) :</p><ul>${prop.slice(0,80).map(r=>`<li>${esc(r[0])} ${esc(r[1])} <small class="muted">· ${r[2]} min · ${r[7]} kcal/portion</small></li>`).join('')}</ul>

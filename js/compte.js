@@ -40,7 +40,7 @@ if(session)charger();
    (profil sans santé ni allergies, goûts appris, envies, échanges d'ingrédients, historique), suppression du compte. */
 let initFait=false;
 const KP='sr517_',K_UID='swiperepas_sync_uid',K_MAJ='swiperepas_sync_maj';
-const CLES={planner:KP+'planner',plannerPeople:KP+'plannerPeople',shop:KP+'shop',pantry:KP+'pantry',stock:KP+'stock',skip:KP+'skip',prep:KP+'prep',pret:KP+'pret',gout:'swiperepas_gout',envies:'swiperepas_envies_appris',swaps:KP+'swaps',sides:KP+'sides',sauce:KP+'sauce',hist:KP+'hist',gains:KP+'gains',adaptoff:'swiperepas_adapt_off'};
+const CLES={planner:KP+'planner',plannerPeople:KP+'plannerPeople',shop:KP+'shop',pantry:KP+'pantry',stock:KP+'stock',skip:KP+'skip',prep:KP+'prep',pret:KP+'pret',gout:'swiperepas_gout',envies:'swiperepas_envies_appris',swaps:KP+'swaps',sides:KP+'sides',sauce:KP+'sauce',hist:KP+'hist',gains:KP+'gains',adaptoff:'swiperepas_adapt_off',favs:KP+'favs'};
 const LSg=k=>{try{return JSON.parse(root.localStorage.getItem(k)||'null')}catch(e){return null}};
 const LSs=(k,v)=>{try{v==null?root.localStorage.removeItem(k):root.localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(e){}};
 async function rpcAuth(nom,args){const t=await jeton();if(!t)return null;const r=await api('/rest/v1/rpc/'+nom,{method:'POST',headers:{'Authorization':'Bearer '+t},body:JSON.stringify(args||{})}).catch(()=>null);if(!r||!r.ok)return Promise.reject(r?r.status:0);return r.json().catch(()=>null)}

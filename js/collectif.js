@@ -12,10 +12,11 @@ const PRINC=/^[pftsc]:/;
 function traitsDe(r){try{const f=(root.SRGout?root.SRGout.traits(r):[]).filter(k=>PRINC.test(k)&&!/:aucun$/.test(k)).sort(),out=f.slice();
  for(let i=0;i<f.length;i++)for(let j=i+1;j<f.length;j++)if(f[i].split(':')[0]!==f[j].split(':')[0])out.push(f[i]+'&'+f[j]);return out.slice(0,40)}catch(e){return []}}
 function file(){try{return JSON.parse(root.localStorage.getItem(KQ)||'[]')}catch(e){return []}}
-function noter(r,e){if(!r||!r[1])return;const L=file();const x={r:String(r[1]).slice(0,140),e};if(e==='oui'||e==='non'||e==='cuisine')x.t=traitsDe(r);
+const coupe=()=>{try{return root.localStorage.getItem('deliswipe_stats_off')==='1'}catch(e){return false}};
+function noter(r,e){if(!r||!r[1]||coupe())return;const L=file();const x={r:String(r[1]).slice(0,140),e};if(e==='oui'||e==='non'||e==='cuisine')x.t=traitsDe(r);
  L.push(x);try{root.localStorage.setItem(KQ,JSON.stringify(L.slice(-300)))}catch(er){}}
 let envoi=false;
-async function envoyer(){if(envoi||!root.SRServeur||!root.navigator.onLine)return;const L=file();if(!L.length)return;envoi=true;const lot=L.slice(0,60);
+async function envoyer(){if(envoi||coupe()||!root.SRServeur||!root.navigator.onLine)return;const L=file();if(!L.length)return;envoi=true;const lot=L.slice(0,60);
  try{await root.SRServeur.rpc('gout_signaler',{lignes:lot});const reste=file().slice(lot.length);root.localStorage.setItem(KQ,JSON.stringify(reste))}catch(e){}envoi=false}
 const R=i=>S.recipes[Number(i)];
 /* une seule « vue » / « modif » par plat et par jour sur cet appareil (on ne compte pas 10 fois la même ouverture) */

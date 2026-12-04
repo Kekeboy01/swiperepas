@@ -22,7 +22,7 @@ const FONCTIONS=[
  ['frigo','[data-go="now"]'],
  ['semaine_vue','[data-go="planning"]'],
  ['assistant','[data-dlouvrir]'],['adapt','[data-adapton]'],['cuisine','[data-cook]'],['lire','[data-read]'],
- ['photo','[data-photoadd]'],['notifs','[data-nton]'],['liens','[data-share],[data-sharelist]'],['inviter','[data-inviter]']];
+ ['photo','[data-photoadd]'],['notifs','[data-nton]'],['liens','[data-share],[data-sharelist]'],['inviter','[data-inviter]'],['favoris','[data-fav6]']];
 const SR=()=>root.SRServeur;
 const REG=()=>(SR()&&SR().reglages())||{};
 const etat=k=>SR()&&SR().etat?SR().etat(k):'on';
