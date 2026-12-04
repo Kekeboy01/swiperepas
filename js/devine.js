@@ -77,6 +77,9 @@ function ecran(){const d=S.devine;if(!d)return '';
  <div class="actions"><button class="btn secondary" data-dvnon>🙅 Pas ça, autre chose</button><button class="btn secondary" data-dvstart>🔄 Recommencer</button></div>
  <p class="center"><small><button class="linkbtn" data-dvquit>Retour à l’accueil</button></small></p></div></div>`}
 const render0=root.render;root.render=function(){
+ /* « Voir la recette » : la fiche s'ouvre par-dessus l'accueil ; en la fermant on revient sur la réponse de Daily */
+ if(S.view==='devine'&&S.modal!=null&&S.devine){S.view='home';S.devineRetour=true}
+ else if(S.devineRetour&&S.modal==null){S.devineRetour=false;if(S.view==='home'&&S.cook==null&&S.devine)S.view='devine'}
  if(S.view==='devine'&&S.cook==null&&S.devine){const nv=typeof root.nav==='function'?root.nav():'';app.innerHTML=(root.topBar?root.topBar():'')+ecran()+nv;return}
  render0.apply(this,arguments);
  try{if(S.view==='home'){const a=app.querySelector('.actions6');if(a&&!a.querySelector('[data-dvstart]')){const b=root.document.createElement('button');b.className='act6';b.dataset.dvstart='';b.innerHTML='<span>🔮</span><b>Je ne sais pas quoi manger</b><small>Daily devine ton envie</small>';const k=a.children[1];a.insertBefore(b,k?k.nextSibling:null)}}}catch(e){}};
