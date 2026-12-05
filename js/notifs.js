@@ -78,7 +78,10 @@ app.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closes
  if(D.nton!==undefined){e.stopPropagation();etat='…';rafraichir();try{await activer();etat='✅ C’est activé ! Je te préviendrai au bon moment.';S.secOpen='notifs'}catch(x){etat=msgErr(x)}R.vu=Date.now();garder();root.render();return}
  if(D.ntoff!==undefined){e.stopPropagation();await desactiver();etat='Notifications désactivées.';rafraichir();return}
  if(D.ntplus!==undefined){e.stopPropagation();R.vu=Date.now();garder();b.closest('.ntinv').remove();return}
- if(D.ntessai!==undefined){e.stopPropagation();try{const q=new Date(Date.now()+60000).toISOString();await rpc('push_planifier',{id:R.id,endpoint:R.endpoint,rappels:[...calculer(),{cle:'essai',quand:q,titre:'👋 Coucou, c’est Daily',texte:'Les rappels marchent ! Tu recevras les vrais au bon moment.',url:'./'}]});dernier='';etat='✅ Essai programmé : la notification arrive dans 1 à 6 minutes (tu peux fermer l’app).'}catch(x){etat=msgErr(x)}rafraichir();return}
+ if(D.ntessai!==undefined){e.stopPropagation();try{const q=new Date(Date.now()-1000).toISOString();await rpc('push_planifier',{id:R.id,endpoint:R.endpoint,rappels:[...calculer(),{cle:'essai',quand:q,titre:'👋 Coucou, c’est Daily',texte:'Les rappels marchent ! Tu recevras les vrais au bon moment.',url:'./'}]});dernier='';
+  /* on demande l'envoi tout de suite au lieu d'attendre le passage automatique (toutes les 5 min) */
+  let parti=false;try{const r=await fetch(SUPA+'/functions/v1/rappels-push',{method:'POST',headers:H,body:'{}'});const j=await r.json().catch(()=>null);parti=!!(j&&j.envoyes>0)}catch(x){}
+  etat=parti?'✅ Essai envoyé : la notification arrive dans quelques secondes (sur ta montre aussi, si elle est reliée).':'✅ Essai programmé : la notification arrive dans les 5 minutes (tu peux fermer l’app).'}catch(x){etat=msgErr(x)}rafraichir();return}
 },true);
 app.addEventListener('change',e=>{const t=e.target,D=t.dataset||{};let ch=false;
  if(D.ntt){R.t[D.ntt]=t.checked;ch=true}if(D.ntsoir!==undefined&&t.value){R.soir=t.value;ch=true}if(D.ntmidi!==undefined&&t.value){R.midi=t.value;ch=true}
