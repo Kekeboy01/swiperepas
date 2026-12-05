@@ -13,7 +13,8 @@ let pret=false;
 /* avec un compte connecté, on envoie son jeton (les règles du serveur savent alors qui parle) ; sinon la clé publique seule */
 async function entetes(){const t=root.SRAuth?await root.SRAuth.jeton().catch(()=>null):null;return Object.assign({},H,t?{'Authorization':'Bearer '+t}:{})}
 function fonction(nom,args){return entetes().then(h=>root.fetch(URL+'/functions/v1/'+nom,{method:'POST',headers:h,body:JSON.stringify(args||{})})).then(r=>r.json().catch(()=>null))}
-function rpc(nom,args){return entetes().then(h=>root.fetch(URL+'/rest/v1/rpc/'+nom,{method:'POST',headers:h,body:JSON.stringify(args||{})})).then(r=>r.ok?r.json().catch(()=>null):Promise.reject(r.status))}
+/* o.keepalive : l'envoi continue même si l'app passe en arrière-plan ou se ferme (sinon le téléphone peut le couper) */
+function rpc(nom,args,o){return entetes().then(h=>root.fetch(URL+'/rest/v1/rpc/'+nom,{method:'POST',headers:h,body:JSON.stringify(args||{}),keepalive:!!(o&&o.keepalive)})).then(r=>r.ok?r.json().catch(()=>null):Promise.reject(r.status))}
 function compter(evt){try{rpc('compter',{evt}).catch(()=>{})}catch(e){}}
 function reglages(){return root.fetch(URL+'/rest/v1/reglages?select=cle,valeur',{headers:H}).then(r=>r.ok?r.json():[]).then(L=>{(L||[]).forEach(x=>REG[x.cle]=x.valeur);pret=true;appliquerFete();accueil();if(typeof root.render==='function')root.render()}).catch(()=>{})}
 /* Fête forcée par l'admin : « auto » = selon la date (comme avant), « aucune » = pas de fête, sinon l'identifiant (saint_nicolas, noel…) */

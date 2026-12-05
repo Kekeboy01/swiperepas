@@ -12,9 +12,9 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 let DATA=null,ERR=null,LOADING=false;
 function load(){if(DATA||LOADING)return;LOADING=true;const fin=d=>{DATA=d;LOADING=false;if(S.view==='moteurBeta')root.render()},err=e=>{ERR=String(e);LOADING=false;if(S.view==='moteurBeta')root.render()};
  /* local (copie de test sur le PC) d'abord ; sinon le serveur (version en ligne : les résultats du moteur ne sont pas dans GitHub) */
- root.fetch('./data/moteur_beta.json?v=6470').then(r=>r.ok?r.json():Promise.reject(r.status)).then(fin).catch(()=>root.SRServeur?root.SRServeur.documentMoteur('moteur_beta').then(d=>d?fin(d):err('pas encore de données sur le serveur')).catch(err):err('serveur injoignable'))}
+ root.fetch('./data/moteur_beta.json?v=6471').then(r=>r.ok?r.json():Promise.reject(r.status)).then(fin).catch(()=>root.SRServeur?root.SRServeur.documentMoteur('moteur_beta').then(d=>d?fin(d):err('pas encore de données sur le serveur')).catch(err):err('serveur injoignable'))}
 let PIL=null,PIL_ERR=null,PIL_LOADING=false;
-function loadPil(){if(PIL||PIL_LOADING)return;PIL_LOADING=true;root.fetch('./data/pilote_recettes.json?v=6470').then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{PIL=d;PIL.parCle={};d.recettes.forEach(x=>PIL.parCle[x.cle]=x);PIL_LOADING=false;if(S.modal!=null)root.render()}).catch(e=>{PIL_ERR=String(e);PIL_LOADING=false;if(S.modal!=null||S.view==='moteurBeta')root.render()})}
+function loadPil(){if(PIL||PIL_LOADING)return;PIL_LOADING=true;root.fetch('./data/pilote_recettes.json?v=6471').then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{PIL=d;PIL.parCle={};d.recettes.forEach(x=>PIL.parCle[x.cle]=x);PIL_LOADING=false;if(S.modal!=null)root.render()}).catch(e=>{PIL_ERR=String(e);PIL_LOADING=false;if(S.modal!=null||S.view==='moteurBeta')root.render()})}
 const B=S.beta=S.beta||{onglet:'sauces',sauce:null,ing:null,prot:null,profil:null};B.rec=B.rec||{idx:null,ing:null};
 /* profil du foyer -> profil précalculé (allergie lait / œufs, régime végétarien) ; modifiable à la main */
 function profilAuto(){const p=S.profile||{},al=(p.allergies||[]).map(String);if(al.includes('lait'))return'lait';if(al.includes('œufs'))return'oeufs';if(/veget|végét|vegan/i.test(p.diet||''))return'vegetarien';return'aucun'}

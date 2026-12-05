@@ -17,7 +17,7 @@ function noter(r,e){if(!r||!r[1]||coupe())return;const L=file();const x={r:Strin
  L.push(x);try{root.localStorage.setItem(KQ,JSON.stringify(L.slice(-300)))}catch(er){}}
 let envoi=false;
 async function envoyer(){if(envoi||coupe()||!root.SRServeur||!root.navigator.onLine)return;const L=file();if(!L.length)return;envoi=true;const lot=L.slice(0,60);
- try{await root.SRServeur.rpc('gout_signaler',{lignes:lot});const reste=file().slice(lot.length);root.localStorage.setItem(KQ,JSON.stringify(reste))}catch(e){}envoi=false}
+ try{await root.SRServeur.rpc('gout_signaler',{lignes:lot},{keepalive:true});const reste=file().slice(lot.length);root.localStorage.setItem(KQ,JSON.stringify(reste))}catch(e){}envoi=false}
 const R=i=>S.recipes[Number(i)];
 /* une seule « vue » / « modif » par plat et par jour sur cet appareil (on ne compte pas 10 fois la même ouverture) */
 const deja=new Set();const unique=(r,e)=>{const k=e+'|'+(r&&r[1])+'|'+new Date().toDateString();if(deja.has(k))return false;deja.add(k);return true};
@@ -29,7 +29,7 @@ app.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('but
   if(D.cook!==undefined||D.cooked!==undefined){const r=R(D.cook!==undefined?D.cook:D.cooked);if(r&&unique(r,'cuisine'))noter(r,'cuisine');return}
   if(D.ingswap!==undefined||D.sauce!==undefined||D.adapton!==undefined){const r=S.modal!=null?R(S.modal):null;if(r&&unique(r,'modif'))noter(r,'modif');return}
  }catch(er){}},true);
-setInterval(envoyer,60000);setTimeout(envoyer,8000);
+setInterval(envoyer,20000);setTimeout(envoyer,8000);
 doc.addEventListener('visibilitychange',()=>{if(doc.visibilityState==='hidden')envoyer()});
 
 /* ---------- profil type : récupéré une fois par jour, gardé pour le hors-connexion ---------- */

@@ -23,11 +23,11 @@ const DEPUIS=new Map();   /* plat ouvert depuis une recherche (cette session) �
 function noter(t,r,x,pos){if(coupe())return;let L=[];try{L=JSON.parse(lire(KQ)||'[]')}catch(e){}
  const pt=titre(r);if(pt&&(t==='programme'||t==='cuisine'||t==='fav')&&DEPUIS.has(pt)){x=Object.assign({},x||{},{q:DEPUIS.get(pt)})}
  const o={t,s:session(),j:jour(),m:MOTEUR};const p=titre(r);if(p)o.p=p;if(pos!=null)o.pos=pos;if(x)o.x=x;
- L.push(o);ecrire(KQ,JSON.stringify(L.slice(-1000)))}
+ L.push(o);ecrire(KQ,JSON.stringify(L.slice(-1000)));if(L.length>=15)setTimeout(envoyer,500)}
 let envoi=false;
 async function envoyer(){if(envoi||coupe()||!root.SRServeur||!root.navigator.onLine)return;let L=[];try{L=JSON.parse(lire(KQ)||'[]')}catch(e){}if(!L.length)return;
  envoi=true;const lot=L.slice(0,100);
- try{await root.SRServeur.rpc('journaliser',{appareil:appareil(),lignes:lot});let R=[];try{R=JSON.parse(lire(KQ)||'[]')}catch(e){}ecrire(KQ,JSON.stringify(R.slice(lot.length)))}catch(e){}envoi=false}
+ try{await root.SRServeur.rpc('journaliser',{appareil:appareil(),lignes:lot},{keepalive:true});let R=[];try{R=JSON.parse(lire(KQ)||'[]')}catch(e){}ecrire(KQ,JSON.stringify(R.slice(lot.length)))}catch(e){}envoi=false}
 const R=i=>S.recipes[Number(i)];
 /* cartes montrées : une ligne par carte et par session */
 let vue='',tCarte=0,cCarte='';
@@ -59,7 +59,7 @@ app.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('but
   if(D.validateplanning!==undefined){noter('semaine',null,{n:Object.keys(S.planner||{}).length});return}
  }catch(er){}},true);
 new MutationObserver(impression).observe(app,{childList:true});setInterval(impression,1000);
-setInterval(envoyer,60000);setTimeout(envoyer,10000);
+setInterval(envoyer,20000);setTimeout(envoyer,10000);
 doc.addEventListener('visibilitychange',()=>{if(doc.visibilityState==='hidden')envoyer()});
 
 /* ---------- interrupteur dans Profil → Aide ---------- */
