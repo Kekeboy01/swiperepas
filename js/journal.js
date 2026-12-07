@@ -4,14 +4,16 @@
    Avec : un identifiant d'appareil tiré au hasard (renouvelé tous les 90 jours, jamais relié au compte ni à l'e-mail),
    une session, le jour, la version du moteur. Jamais d'allergies, de santé, de nom ni de texte libre.
    Le serveur garde ces lignes 90 jours (effacement automatique), puis seulement des totaux.
-   Profil → Aide → « Statistiques anonymes » permet de tout couper (journal + goût collectif). */
+   Profil → Aide → « Statistiques anonymes » permet de tout couper (journal + goût collectif).
+   6.9.0 (07/12/2026) : ACCORD DEMANDÉ D'ABORD. Rien n'est noté ni envoyé tant que la personne n'a pas dit « D'accord »
+   (petite bande, une seule fois, après l'accueil). « Non merci » = tout reste coupé. Modifiable à tout moment dans Profil → Aide. */
 (function(root){
 if(typeof state==='undefined')return;
 const S=state,doc=root.document,app=doc.getElementById('app');if(!app)return;
-const MOTEUR='gout-6.8.4',KA='deliswipe_appareil',KQ='deliswipe_journal_file',KOFF='deliswipe_stats_off';
+const MOTEUR='gout-6.8.4',KA='deliswipe_appareil',KQ='deliswipe_journal_file',KOFF='deliswipe_stats_off',KOK='deliswipe_stats_ok';
 const lire=k=>{try{return root.localStorage.getItem(k)}catch(e){return null}};
 const ecrire=(k,v)=>{try{root.localStorage.setItem(k,v)}catch(e){}};
-const coupe=()=>lire(KOFF)==='1';
+const coupe=()=>lire(KOFF)==='1'||lire(KOK)!=='1';   /* accord explicite obligatoire (KOK = '1') */
 const uuid=()=>{try{if(root.crypto&&root.crypto.randomUUID)return root.crypto.randomUUID()}catch(e){}return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16))};
 function appareil(){let a=null;try{a=JSON.parse(lire(KA)||'null')}catch(e){}
  if(!a||!a.id||Date.now()-(a.depuis||0)>90*864e5){a={id:uuid(),depuis:Date.now()};ecrire(KA,JSON.stringify(a))}return a.id}
@@ -67,8 +69,19 @@ function interrupteur(){if(S.view!=='profile'||app.querySelector('[data-statsoff
  const grp=[...app.querySelectorAll('.prof7 .grp7')].pop();const lst=grp&&grp.querySelector('.lst7');if(!lst)return;
  const d=doc.createElement('details');d.className='sec6 sec7';d.innerHTML=`<summary>Statistiques anonymes</summary><div class="panel" style="margin:.4rem 0"><p class="muted"><small>Pour améliorer les propositions de tout le monde, l’app note ce que tu gardes, refuses, cuisines et cherches, avec un identifiant tiré au hasard qui n’est relié ni à ton compte ni à ton e-mail, et jamais tes allergies ni ta santé. Effacé du serveur après 90 jours.</small></p><label style="display:flex;gap:.6rem;align-items:center"><input type="checkbox" data-statsoff ${coupe()?'':'checked'} style="width:1.2rem;height:1.2rem"> Partager mes statistiques anonymes</label></div>`;
  lst.appendChild(d)}
-app.addEventListener('change',e=>{if(e.target&&e.target.matches&&e.target.matches('[data-statsoff]')){if(e.target.checked){ecrire(KOFF,'')}else{ecrire(KOFF,'1');ecrire(KQ,'[]');ecrire('deliswipe_gout_file','[]')}
+function accepter(oui){if(oui){ecrire(KOK,'1');ecrire(KOFF,'')}else{ecrire(KOK,'0');ecrire(KOFF,'1');ecrire(KQ,'[]');ecrire('deliswipe_gout_file','[]')}}
+app.addEventListener('change',e=>{if(e.target&&e.target.matches&&e.target.matches('[data-statsoff]')){accepter(e.target.checked);
  if(typeof root.toast==='function')root.toast(e.target.checked?'Merci, ça aide à améliorer DeliSwipe 🙏':'C’est coupé : plus rien n’est envoyé')}},true);
 new MutationObserver(interrupteur).observe(app,{childList:true});setInterval(interrupteur,1200);
+
+/* ---------- 6.9.0 : demande d'accord, une seule fois, après l'accueil (jamais pendant l'accueil de Daily) ---------- */
+function demanderAccord(){if(lire(KOK)==='1'||lire(KOK)==='0'||doc.querySelector('.accord7'))return;if(S.view==='daily'||S.modal!=null)return;
+ const b=doc.createElement('div');b.className='accord7';
+ b.style.cssText='position:fixed;left:8px;right:8px;bottom:84px;z-index:71;background:var(--card,#fff);border:1px solid #E9DCC3;border-radius:16px;padding:.8rem .9rem;box-shadow:0 6px 24px rgba(0,0,0,.12)';
+ b.innerHTML=`<b style="font-size:.95rem">Aider DeliSwipe à s’améliorer ?</b><p style="margin:.35rem 0 .6rem;font-size:.85rem;line-height:1.4">On aimerait noter, de façon anonyme, les plats que tu gardes, refuses ou cuisines, pour mieux proposer à tout le monde. Jamais ton nom, ton e-mail, tes allergies ni ta santé. Effacé après 90 jours. <a href="./confidentialite.html" target="_blank" rel="noopener">En savoir plus</a></p><div style="display:flex;gap:.5rem;justify-content:flex-end"><button class="chip" data-accord="non">Non merci</button><button class="chip on" data-accord="oui">D’accord</button></div>`;
+ doc.body.appendChild(b)}
+doc.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-accord]');if(!t)return;e.stopPropagation();const oui=t.dataset.accord==='oui';accepter(oui);
+ const b=doc.querySelector('.accord7');if(b)b.remove();if(typeof root.toast==='function')root.toast(oui?'Merci, ça aide à améliorer DeliSwipe 🙏':'C’est noté : rien n’est envoyé. Tu peux changer d’avis dans Profil → Aide.')},true);
+setTimeout(demanderAccord,4000);setInterval(demanderAccord,5000);
 root.SRJournal={noter,envoyer,coupe,moteur:MOTEUR};
 })(typeof window!=='undefined'?window:globalThis);

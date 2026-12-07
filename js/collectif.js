@@ -12,7 +12,7 @@ const PRINC=/^[pftsc]:/;
 function traitsDe(r){try{const f=(root.SRGout?root.SRGout.traits(r):[]).filter(k=>PRINC.test(k)&&!/:aucun$/.test(k)).sort(),out=f.slice();
  for(let i=0;i<f.length;i++)for(let j=i+1;j<f.length;j++)if(f[i].split(':')[0]!==f[j].split(':')[0])out.push(f[i]+'&'+f[j]);return out.slice(0,40)}catch(e){return []}}
 function file(){try{return JSON.parse(root.localStorage.getItem(KQ)||'[]')}catch(e){return []}}
-const coupe=()=>{try{return root.localStorage.getItem('deliswipe_stats_off')==='1'}catch(e){return false}};
+const coupe=()=>{try{return root.localStorage.getItem('deliswipe_stats_off')==='1'||root.localStorage.getItem('deliswipe_stats_ok')!=='1'}catch(e){return true}};   /* 6.9.0 : accord explicite obligatoire */
 function noter(r,e){if(!r||!r[1]||coupe())return;const L=file();const x={r:String(r[1]).slice(0,140),e};if(e==='oui'||e==='non'||e==='cuisine')x.t=traitsDe(r);
  L.push(x);try{root.localStorage.setItem(KQ,JSON.stringify(L.slice(-300)))}catch(er){}}
 let envoi=false;
