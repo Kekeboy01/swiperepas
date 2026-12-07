@@ -96,6 +96,14 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.9.2 (08/12/2026) — catalogue allégé (−3,9 Mo)
+- Les 2 316 recettes en quarantaine (1 697 doublons exacts, 500 desserts « modèle absurde », 65 modèles génériques, 47 « incontournables », 7 coquilles vides) ne transportent plus leurs étapes : `data/recettes.json` passe de 14,3 à 10,4 Mo.
+- Elles restent **à leur place** dans le fichier (mêmes numéros), avec titre, ingrédients, temps et calories : les plannings, favoris et historiques déjà enregistrés sur les téléphones (qui gardent le numéro de la recette) ne changent pas. Leurs étapes sont remplacées par « Cette recette a été retirée du catalogue. »
+- 27 anciennes versions portaient le même titre qu'une recette active placée après elles (Spaghetti bolognaise, Hachis parmentier, Blanquette de veau…) : elles prennent le suffixe « (ancienne version) ». Les favoris et partages, retrouvés par le titre, ouvrent désormais la bonne recette (avant : l'ancienne).
+- ⚠️ Pour qui régénère `data/recettes.json` : ne jamais retirer une ligne (les numéros bougeraient) ; une recette mise en quarantaine garde sa place, allégée de la même façon. Copie complète d'avant : PC, `99_SAUVEGARDE\recettes_complet_avant_6.9.2.json`.
+- Vérifié : app.js + ui6.js avant / après, 11 contrôles identiques (nombre de recettes, titres de chaque recette active, recettes autorisées, ingrédients, nutrition, prep meal, bases, sauces, planning enregistré, planning auto, liste de courses), 0 erreur JS ; tests t2 à t5 : mêmes résultats qu'avant.
+- Cache `swipe-repas-6920-beta`.
+
 ## 6.4.0-beta.8 (29/11/2026)
 - 50 recettes de poisson (lot 1, statut propose, nutrition calculée par l'app) ; poissons ajoutés à data/ingredients.json depuis DICT_1.1 / Ciqual 2020.
 - js/tuto.js : tutoriel Daily (11 écrans), carte d'accueil tant que non vu, bouton Profil.
