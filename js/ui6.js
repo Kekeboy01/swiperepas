@@ -190,7 +190,7 @@ window.modal=function(i){const r=state.recipes[i];if(!r)return '';const p=state.
  const nu=nutri(r,p);const nut=nu?`<div class="nut6"><div><b>${nu.kcal}</b><small>kcal</small></div><div><b>${nu.prot} g</b><small>protéines</small></div><div><b>${nu.gluc} g</b><small>glucides</small></div><div><b>${nu.lip} g</b><small>lipides</small></div></div><p class="muted small">Par portion · Ciqual 2020 (Anses).</p>`:'<p class="muted">Valeurs nutritionnelles indisponibles pour cette recette (on n’invente pas).</p>';
  const tipTxt=(()=>{const s0=steps(r).map(x=>x.text).join(' ');if(meta(r).sauces&&!sc)return 'Une petite sauce irait bien avec ce plat : touche « Sauce ».';if(needVeg(r))return 'Ce plat n’a pas de légume : une salade verte l’accompagne bien.';if(/70 °C/.test(s0))return 'Pour la viande, fie-toi au signe de cuisson : 70 °C au centre.';return ''})();
  const extra=[accBox(r),briqueNote(r),soupeBox(r),prepBox(r),rapideBox(r),briquesBox(r),variantesBox(r,i),dailyAlt(r),safetyBox(r),adapteNote(r),lightBox(r,i)].join('');
- return `<div class="modal"><article class="sheet sheet6"><button class="close6" data-close aria-label="Fermer">✕</button><img class="hero" src="${img(r)}" alt="">${window.SRPhoto?SRPhoto.bouton(r,i):''}
+ return `<div class="modal"><article class="sheet sheet6"><button class="close6" data-close aria-label="Fermer">✕</button><button class="fav6top" data-fav6="${i}" aria-label="${window.SRFavoris&&SRFavoris.est(r)?'Retirer des favoris':'Ajouter aux favoris'}">${window.SRFavoris&&SRFavoris.est(r)?'❤️':'<span style="color:#A92F55;font-size:1.45rem;line-height:1">♡</span>'}</button><img class="hero" src="${img(r)}" alt="">${window.SRPhoto?SRPhoto.bouton(r,i):''}
  <h1>${esc(r[1])}</h1><p class="meta6"><span>⏱️ ${r[2]} min</span><span>🔪 ${difficulte(r)}</span><span>🎯 ${modeNom()}</span>${flocon(r)}</p>
  ${meta(r).attention?`<p class="muted">⚠️ ${meta(r).attention}</p>`:''}
  <div class="tabs6"><button class="${tab==='ing'?'on':''}" data-tab6="ing">Ingrédients</button><button class="${tab==='steps'?'on':''}" data-tab6="steps">Étapes</button><button class="${tab==='nut'?'on':''}" data-tab6="nut">Nutrition</button></div>
@@ -224,7 +224,7 @@ window.swipe=function(){let h=swipe0();const r=state.deck[state.deckIndex];if(!r
  try{const si=swipeIngs(r);if(si)h=h.replace(si,'')}catch(e){}
  h=h.replace(`<h2>${r[1]}</h2>`,`<h2>${r[1]}</h2><p class="acc6">${esc(accomp(r))}</p><p class="meta6"><span>⏱️ ${r[2]} min</span><span>🔪 ${difficulte(r)}</span><span>🎯 ${modeNom()}</span></p>`);
  h=h.replace(/<p class="muted">⏱️[\s\S]*?<\/p>/,'');/* la fiche technique (kcal, macros) reste dans « Voir la recette » */
- h=h.replace('<div class="swipe-extra">',`<div class="swipe-extra"><button class="chip" data-recipe="${i}">📖 Voir la recette</button>`);
+ h=h.replace('<div class="swipe-extra">',`<div class="swipe-extra"><button class="chip" data-recipe="${i}">📖 Voir la recette</button><button class="chip" data-fav6="${i}" aria-label="Favori">${window.SRFavoris&&SRFavoris.est(r)?'❤️ Favori':'🤍 Favori'}</button>`);
  return h};
 
 /* ---------- Routeur : nouvelle vue prep6 ---------- */

@@ -25,7 +25,8 @@ function profil(){if(S.view!=='profile'||app.querySelector('[data-sec="favoris"]
  d.innerHTML=`<summary>Mes favoris${L.length?' ('+L.length+')':''}</summary><div>${L.length?L.map(x=>ligne(x.t)).join(''):'<p class="muted">Touche 🤍 sur une fiche recette pour la retrouver ici.</p>'}</div>`;
  d.addEventListener('toggle',()=>{if(d.open)S.secOpen='favoris'});lst.insertBefore(d,lst.firstChild)}
 /* Découvrir : une rangée en haut */
-function decouvrir(){if(S.view!=='search'||app.querySelector('.favrow7'))return;const L=liste().filter(x=>indice(x.t)>=0);if(!L.length)return;
+function decouvrir(){if(S.view!=='search'||app.querySelector('.favrow7'))return;const L=liste().filter(x=>indice(x.t)>=0);
+ if(!L.length){const h0=app.querySelector('h1');if(!h0)return;const v=doc.createElement('section');v.className='favrow7';v.innerHTML='<p style="margin:.3rem 0"><b>❤️ Mes favoris</b></p><p class="muted small" style="margin:0 0 .5rem">Touche 🤍 sur une recette (en haut de la fiche ou sur la carte) pour la retrouver ici.</p>';h0.insertAdjacentElement('afterend',v);return}
  const h=app.querySelector('h1');if(!h)return;const d=doc.createElement('section');d.className='favrow7';
  d.innerHTML=`<p style="margin:.3rem 0"><b>❤️ Mes favoris</b></p><div style="display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.4rem">${L.slice(0,20).map(x=>{const i=indice(x.t),r=S.recipes[i],im=typeof img==='function'?img(r):'';return `<button data-recipe="${i}" style="flex:0 0 112px;border:0;background:none;padding:0;text-align:left;font:inherit">${im?`<img src="${im}" alt="" style="width:112px;height:80px;border-radius:12px;object-fit:cover">`:''}<small style="display:block;line-height:1.2;margin-top:.2rem">${esc(r[1])}</small></button>`}).join('')}</div>`;
  h.insertAdjacentElement('afterend',d)}

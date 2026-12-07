@@ -125,7 +125,9 @@ function episode(r,v,etape,swipe){if(!r||!r[1])return;M.ep=M.ep||{};const k=r[1]
  const prev=e?e.v:0,d=v-prev;apprendre.silencieux=!swipe;if(Math.abs(d)>1e-9)apprendre(r,d);apprendre.silencieux=false;
  const f=distinctifs(r);if(f.length){const avant=e?(prev>0):null,apres=v>0;
   if(avant===null)compterOuiNon(f,apres,1);else if(avant!==apres){compterOuiNon(f,avant,-1);compterOuiNon(f,apres,1)}}
- M.ep[k]={t:e?e.t:now,v,etape};const K=Object.keys(M.ep);if(K.length>400){K.sort((a,b)=>M.ep[a].t-M.ep[b].t).slice(0,K.length-400).forEach(x=>delete M.ep[x])}sauver()}
+ M.ep[k]={t:e?e.t:now,v,etape};const K=Object.keys(M.ep);if(K.length>400){K.sort((a,b)=>M.ep[a].t-M.ep[b].t).slice(0,K.length-400).forEach(x=>delete M.ep[x])}sauver();
+ try{if(root.SRPredit)root.SRPredit.geste(r,v,etape)}catch(e){}   /* 6.9.1 : Daily Prédit (mode ombre) */
+}
 /* plats cuisinés (historique) : chaque ligne d'historique a sa valeur ; une note changée plus tard corrige l'épisode */
 const VCUIS={'0':2,'2':3,'1':2.3,'-1':-1.2};
 function apprendreHist(){const H=S.hist||[];if(!H.length)return;M.hv=M.hv||{};let ch=false;
