@@ -101,7 +101,8 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Lien discret « Voir la recette originale » sur toute recette modifiée (et « Revenir à ma version »). Pour un plat assemblé, l'originale = le plat tel qu'écrit (choix classiques, sans profil).
 - Un lien discret « Ne vous convient pas ? » sous le titre : on choisit ce qui ne convient pas (viande, accompagnement, légume, sauce), puis une option parmi les vignettes ; la fiche, les kcal, les étapes et les courses se mettent à jour. « Revenir à la recette de départ » annule les choix.
 - Toucher l'ingrédient principal d'un élément (ex. pommes de terre) ouvre directement ce choix.
-- Cache `swipe-repas-6999-beta`, fichiers `?v=6999`.
+- Partage : l'ancien bouton « Copier » de app.js copie maintenant le lien (plus jamais le texte complet de la recette, même si partages.js ne passe pas en premier).
+- Cache `swipe-repas-6999-beta`, fichiers `?v=6999` (app.js inclus).
 
 ## 6.11.1 (08/12/2026) — versions sans four, plus d'accompagnements, choix en vignettes
 - Sans four, les plats assemblés ne disparaissent pas : vol-au-vent en garniture seule (sans couvercle feuilleté), poulet à la cocotte et compote, nuggets à la poêle ou au air fryer (n° 5644 à 5647). Un plat qui n'aurait vraiment aucune version faisable avec le matériel est retiré du swipe (aucun aujourd'hui).
