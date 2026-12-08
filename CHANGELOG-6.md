@@ -96,6 +96,10 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.10.1 (08/12/2026) — deux quasi-doublons reliés comme variantes
+- N° 5426 « Pâtes à la bolognaise maison » devient une variante de n° 5157 « Spaghetti bolognaise », et n° 1043 « Pavés de saumon, riz et courgettes au citron » une variante de n° 5178 « Saumon en papillote, courgettes et riz » (`méta.variante_de`, mécanisme existant : la fiche affiche « Aussi possible avec »). Aucune ligne retirée, aucune quarantaine. Repris de l'ancienne PR 12, fermée ; le lien entre les deux potatoes est abandonné (ce sont deux composants du même groupe depuis 6.10.0).
+- Vérificateur : 0 erreur, 0 avertissement. Cache `swipe-repas-6996-beta`.
+
 ## 6.10.0 (08/12/2026) — plats assemblés à partir de composants
 - Idée de Jérémy : un plat type (« Steak frites salade ») est rempli par des recettes de composants, choisies selon le profil au lieu d'être figées. Moteur dans `js/assemblage.js`, table de substitution dans `data/substitutions.json`, mode d'emploi dans `tools/assemblage/LISEZ-MOI.md`.
 - L'ordre du choix : d'abord le matériel (jamais de potatoes au four sans four, ni au air fryer sans air fryer), puis le choix fait à la main sur la fiche, puis l'objectif « plus léger » (steak sans matière grasse, potatoes, sauce au poivre allégée, vinaigrette légère), puis les goûts et les allergies.
