@@ -8,6 +8,6 @@
    `python tools/recipe1m/build_swipe_catalog.py --input import/recipe1m/reviewed.jsonl --out data/recettes-importees.json --quarantine import/recipe1m/quarantine.jsonl`
 5. Fusionner sans doublons :
    `python tools/recipe1m/merge_catalog.py --base data/recettes.json --imported data/recettes-importees.json --out data/recettes-next.json`
-6. Lancer `audit-quantities.py` avant remplacement du catalogue actif.
+6. Lancer `archives/racine/audit-quantities.py` avant remplacement du catalogue actif.
 
 Le pipeline sépare volontairement import brut, traduction/enrichissement, quarantaine, audit et publication.
