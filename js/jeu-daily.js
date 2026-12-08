@@ -8,6 +8,10 @@
    - À la fin (et à tout moment avec « Mon tableau ») : deux colonnes J'aime / Je n'aime pas avec TOUS les aliments du jeu,
      classés selon ce que Daily croit. Ce que tu as dit est marqué ✓ ; le reste est une supposition (en italique).
      Touche un aliment mal classé : il change de colonne et Daily retient la correction.
+   - MODE PLATS (6.12.10, demande de Jérémy) : 10 vrais plats à swiper. Avant chaque plat, Daily parie « tu le gardes » ou « tu le passes ».
+     Il mène l'enquête : après un refus, il choisit un plat qui garde UN aliment principal du plat refusé (le suspect) et change le reste.
+     Refusé encore → le suspect se confirme ; gardé → il est innocenté. Sans suspect, il explore une autre famille de plats.
+     À la fin : « Ce que Daily a trouvé » (aliments refusés 2 fois et jamais gardés), à confirmer d'un geste, puis le tableau.
    - Les réponses servent seulement au moteur : Daily Prédit les utilise (un « Je n'aime pas » fait reconstruire les plats sans cet
      aliment), et seul le résultat du pari part dans le journal anonyme (si les statistiques sont acceptées). Rien n'est affiché ailleurs. */
 (function(root){
@@ -17,7 +21,48 @@ const KS='deliswipe_jeu';let STAT={record:0,parties:0};try{STAT=Object.assign(ST
 const sauver=()=>{try{root.localStorage.setItem(KS,JSON.stringify(STAT))}catch(e){}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const PR=()=>root.SRPredit,PM=()=>root.SRProfilMoyen;
-let J=null;   /* partie en cours : {liste:[noms], k, score, serie, dernier:{nom,rep,c}} | {tableau:true} */
+let J=null,JP=null;   /* JP = partie avec des plats : {k,score,serie,vus:[], refus:{i:n}, garde:{i:n}, carte, pari, motif, dernier, fini, trouves} */
+const NB_PLATS=10;
+const NOMS7={};function princ(r){let L=[];try{L=PR().principaux(r)}catch(e){}try{for(const x of String(r[4]||'').split('|')){const n=x.split(';')[0];if(n)NOMS7[PR().N(n)]=n}}catch(e){}return L}
+function poolPlats(){const L=[];for(const r of S.recipes){if(!r||!r[1])continue;try{if(!allowedBase(r)||searchType(r)!=='meal')continue}catch(e){continue}L.push(r)}return L}
+function probaGarde(r){let sc=0;try{sc=root.SRGout?root.SRGout.score(r):0}catch(e){}let p=1/(1+Math.exp(-(sc-0.4)));
+ for(const i of princ(r)){const c=PR().croyance(i);if(!c.aime)p*=1-0.6*c.sur;else if(c.source==='toi')p=Math.min(0.97,p*1.1)}return p}
+const trouve=i=>(JP.refus[i]||0)>=2&&!JP.garde[i];
+/* un refus est « expliqué » s'il contient déjà un aliment trouvé : il ne rend plus suspects les autres aliments du plat */
+function suspect(){const G=JP.garde,F=new Set(Object.keys(JP.refus).filter(trouve)),nx={};
+ for(const P of JP.refPlats)for(const i of P){if(P.some(x=>x!==i&&F.has(x)))continue;nx[i]=(nx[i]||0)+1}
+ let best=null,bs=0;for(const i in nx){if(F.has(i)&&JP.teste[i]>=1)continue;const t=(PM()&&PM().ingredients&&PM().ingredients[i]!=null)?PM().ingredients[i]:0.8,v=nx[i]-1.5*(G[i]||0)+1.5*(0.85-t);   /* les aliments souvent pas aimés passent d'abord en suspects */if(v>bs&&!(JP.teste[i]>=2)){bs=v;best=i}}return best}
+function choisirPlat(){const L=poolPlats().filter(r=>!JP.vus.includes(r[1]));if(!L.length)return null;const ech=[];for(let q=0;q<400&&L.length;q++)ech.push(L[Math.floor(Math.random()*L.length)]);
+ const sus=suspect(),der=JP.vus.length?S.recipes.find(x=>x&&x[1]===JP.vus[JP.vus.length-1]):null;let best=null,bs=-1e9,motif='';
+ for(const r of ech){const P=princ(r);let s=Math.random()*0.3;
+  if(sus){if(!P.includes(sus))continue;s+=2;const autres=P.filter(i=>i!==sus&&JP.refus[i]);s-=autres.length;if(der&&root.SRGout)s-=root.SRGout.ressemble(r,der)}   /* garder le suspect, changer le reste */
+  else{if(der&&root.SRGout)s-=1.5*root.SRGout.ressemble(r,der);if(Math.abs(probaGarde(r)-0.5)<0.2)s+=0.5;let nv=0;for(const i of P){if(JP.refus[i]||JP.garde[i])continue;const c=PR().croyance(i);if(c.source!=='toi'&&c.sur<0.75)nv++}s+=0.7*Math.min(2,nv)}   /* chercher : des aliments clivants pas encore vus dans la partie */   /* explorer : loin du plat précédent, plutôt incertain */
+  if(s>bs){bs=s;best=r}}
+ if(!best&&sus){JP.teste[sus]=9;return choisirPlat()}
+ if(best&&sus){JP.teste[sus]=(JP.teste[sus]||0)+1;motif=`Je teste ${esc(nomI(sus))} : tu as passé un plat qui en contenait.`}
+ else motif=JP.vus.length?'J’explore une autre famille de plats et des aliments que je connais mal chez toi.':'On commence !';
+ return best?{r:best,motif}:null}
+function prochainPlat(){const c=choisirPlat();if(!c){JP.fini=true;return finPlats()}JP.carte=c.r;JP.motif=c.motif;JP.pari=probaGarde(c.r)>=0.5}
+function demarrerPlats(){J=null;JP={k:0,score:0,serie:0,vus:[],refus:{},garde:{},teste:{},refPlats:[],dernier:null};prochainPlat();dessiner()}
+function swipePlat(oui){const r=JP.carte;if(!r)return;const juste=oui===JP.pari;if(juste){JP.score++;JP.serie++}else JP.serie=0;
+ for(const i of princ(r)){const T=oui?JP.garde:JP.refus;T[i]=(T[i]||0)+1}if(!oui)JP.refPlats.push(princ(r));
+ try{PR().geste(r,oui?1:-0.6,'jeu')}catch(e){}try{if(root.SRGout)root.SRGout.episode(r,oui?1:-0.6,'jeu',true)}catch(e){}
+ try{if(root.SRJournal)root.SRJournal.noter('predit',r,{p:'jeu_plat',ok:juste?1:0,rep:oui?'garde':'passe'})}catch(e){}
+ JP.dernier={t:r[1],oui,juste};JP.vus.push(r[1]);JP.k++;if(JP.k>=NB_PLATS){JP.fini=true;finPlats()}else prochainPlat();dessiner()}
+function finPlats(){STAT.partiesPlats=(STAT.partiesPlats||0)+1;STAT.recordPlats=Math.max(STAT.recordPlats||0,JP.score);sauver();
+ JP.trouves=Object.keys(JP.refus).filter(i=>JP.refus[i]>=2&&!JP.garde[i]&&PR().croyance(i).source!=='toi').sort((a,b)=>JP.refus[b]-JP.refus[a]).slice(0,4);JP.carte=null}
+function nomI(i){const h=PR().memoire()[i];return NOMS7[i]||(h&&h.nom)||i}
+function vuePlats(){const d=JP.dernier;const retour=d?`<p class="muted" style="margin:.2rem 0 .5rem">${d.juste?'✅ Daily avait vu juste':'❌ Raté, Daily retient'} pour « ${esc(d.t)} ».${JP.serie>=3?' Daily chauffe 🔥':''}</p>`:'';
+ if(JP.fini){const T=JP.trouves||[];return `${retour}<p style="margin:.2rem 0 .5rem"><b>Partie terminée : Daily a deviné ${JP.score} plats sur ${JP.k}.</b> Record : ${STAT.recordPlats||0}/${NB_PLATS}.</p>
+  ${T.length?`<p style="margin:.3rem 0"><b>🔎 Ce que Daily a trouvé</b></p>${T.map(i=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;padding:.3rem 0;border-bottom:1px solid #EFE4CF"><span>Tu n’aimes pas <b>${esc(nomI(i))}</b> ? <small class="muted">(${JP.refus[i]} plats passés)</small></span><span style="display:flex;gap:.3rem"><button class="chip" data-jeu7tr="${esc(i)}|naime">Oui</button><button class="chip" data-jeu7tr="${esc(i)}|aime">Non</button></span></div>`).join('')}`:'<p class="muted">Pas encore de piste nette : rejoue, Daily affine à chaque partie.</p>'}
+  <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem"><button class="chip" data-jeu7="plats">🍽️ Rejouer</button><button class="chip" data-jeu7="tab">📋 Mon tableau</button></div>`}
+ const r=JP.carte;if(!r)return '<p class="muted">Plus de plats à proposer.</p>';const P=princ(r).slice(0,4).map(nomI);
+ return `${retour}<div style="display:flex;justify-content:space-between"><small class="muted">Plat ${JP.k+1} sur ${NB_PLATS}</small><small><b>Daily : ${JP.score}</b></small></div>
+ <p class="muted" style="margin:.3rem 0;font-size:.85rem">🔎 ${JP.motif}</p>
+ <div style="border:1px solid #E9DCC3;border-radius:16px;overflow:hidden;margin:.4rem 0"><img src="${typeof img==='function'?img(r):''}" alt="" style="width:100%;height:150px;object-fit:cover;display:block"><div style="padding:.5rem .7rem"><b>${esc(r[1])}</b>${P.length?`<div class="muted" style="font-size:.82rem;margin-top:.2rem">${P.map(esc).join(' · ')}</div>`:''}</div></div>
+ <p style="text-align:center;margin:.3rem 0">Daily parie que tu ${JP.pari?'le <b>gardes</b> 👍':'le <b>passes</b> 👎'}</p>
+ <div style="display:flex;gap:.5rem;justify-content:center"><button class="chip" data-jeu7p="0">👎 Je passe</button><button class="chip" data-jeu7p="1">👍 Je garde</button></div>
+ <p style="text-align:center;margin:.5rem 0 0"><button data-jeu7="stop" style="border:0;background:none;font:inherit;color:#777;text-decoration:underline">Arrêter et voir mon tableau</button></p>`}   /* partie en cours : {liste:[noms], k, score, serie, dernier:{nom,rep,c}} | {tableau:true} */
 function liste(){const L=(PM()&&PM().jeu)||[];return L.filter(n=>{try{return !allergyHit([0,n,'','',n+';1;g;E']).length}catch(e){return true}})}   /* jamais d'allergène dans le jeu */
 function cle(n){return PR().N(n)}
 function aPoser(){const P=PR().memoire(),L=liste().filter(n=>{const h=P[cle(n)];return !h||!['aime','naime','evite'].includes(h.etat)});
@@ -44,18 +89,21 @@ function vueTableau(){const L=liste(),P=PR().memoire(),oui=[],non=[];
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem"><div><b>👍 J’aime (${oui.length})</b><div style="display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.35rem">${oui.map(chip).join('')}</div></div>
  <div><b>👎 Je n’aime pas (${non.length})</b><div style="display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.35rem">${non.map(chip).join('')}</div></div></div>
  <p style="margin:.7rem 0 0"><button class="chip" data-jeu7="go">🎯 ${STAT.parties?'Rejouer':'Jouer'} (10 aliments)</button></p>`}
-function vueAccueil(){return `<p style="margin:.2rem 0 .5rem">Daily devine si tu aimes un aliment, tu lui dis s’il a raison. 10 aliments par partie. Tes réponses l’aident à te proposer des plats qui te plaisent (anonyme, rien n’est affiché ailleurs).${STAT.parties?` <small class="muted">Record de Daily : ${STAT.record}/10.</small>`:''}</p>
- <div style="display:flex;gap:.4rem;flex-wrap:wrap"><button class="chip" data-jeu7="go">🎯 Jouer</button><button class="chip" data-jeu7="tab">📋 Mon tableau</button></div>`}
-function contenu(){if(!PR()||!PR().croyance||!PM()||!PM().jeu)return '<p class="muted">Le jeu se charge…</p>';return !J?vueAccueil():J.tableau?vueTableau():vueQuestion()}
+function vueAccueil(){return `<p style="margin:.2rem 0 .5rem">Swipe 10 plats : Daily parie avant chaque plat et mène l’enquête pour trouver ce que tu aimes ou pas. Ou réponds directement sur des aliments. Tes réponses l’aident à te proposer des plats qui te plaisent (anonyme, rien n’est affiché ailleurs).${STAT.parties?` <small class="muted">Record de Daily : ${STAT.record}/10.</small>`:''}</p>
+ <div style="display:flex;gap:.4rem;flex-wrap:wrap"><button class="chip" data-jeu7="plats">🍽️ Jouer avec des plats</button><button class="chip" data-jeu7="go">🎯 Deviner des aliments</button><button class="chip" data-jeu7="tab">📋 Mon tableau</button></div>`}
+function contenu(){if(!PR()||!PR().croyance||!PM()||!PM().jeu)return '<p class="muted">Le jeu se charge…</p>';if(JP&&!J)return vuePlats();return !J?vueAccueil():J.tableau?vueTableau():vueQuestion()}
 function dessiner(){const d=app.querySelector('[data-sec="jeu7"]');if(d){d.querySelector('.jeu7')&&(d.querySelector('.jeu7').innerHTML=contenu())}}
 function inserer(){if(S.view!=='profile'||app.querySelector('[data-sec="jeu7"]'))return;
  const grp=[...app.querySelectorAll('.prof7 .grp7')][2];const lst=grp&&grp.querySelector('.lst7');if(!lst)return;
  const d=doc.createElement('details');d.className='sec6 sec7';d.dataset.sec='jeu7';if(S.secOpen==='jeu7')d.open=true;
  d.innerHTML=`<summary>🎯 Entraîne Daily (jeu)</summary><div class="jeu7">${contenu()}</div>`;d.addEventListener('toggle',()=>{if(d.open)S.secOpen='jeu7'});
  const avant=lst.querySelector('[data-sec="predit"]');if(avant&&avant.nextSibling)lst.insertBefore(d,avant.nextSibling);else lst.insertBefore(d,lst.firstChild)}
-doc.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-jeu7],[data-jeu7fix]');if(!t)return;e.stopPropagation();e.preventDefault();
+doc.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-jeu7],[data-jeu7fix],[data-jeu7p],[data-jeu7tr]');if(!t)return;e.stopPropagation();e.preventDefault();
  const a=t.dataset.jeu7;if(t.dataset.jeu7fix!==undefined)return corriger(t.dataset.jeu7fix);
+ if(t.dataset.jeu7p!==undefined)return swipePlat(t.dataset.jeu7p==='1');
+ if(t.dataset.jeu7tr!==undefined){const[i,rep]=t.dataset.jeu7tr.split('|');PR().reponseJeu(i,rep,nomI(i));JP.trouves=(JP.trouves||[]).filter(x=>x!==i);return dessiner()}
+ if(a==='plats')return demarrerPlats();if(a==='go'||a==='tab'||a==='stop')JP=null;
  if(a==='go')return demarrer();if(a==='tab'||a==='stop'){J={tableau:true};return dessiner()}if(['aime','naime','neutre'].includes(a))return repondre(a)},true);
 new MutationObserver(inserer).observe(app,{childList:true});setInterval(inserer,1000);
-root.SRJeuDaily={demarrer,liste,_etat:()=>J};
+root.SRJeuDaily={demarrer,demarrerPlats,liste,_etat:()=>J,_plats:()=>JP};
 })(typeof window!=='undefined'?window:globalThis);
