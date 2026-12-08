@@ -131,19 +131,20 @@ function charger(){const sv=root.SRServeur;if(!sv||!sv.documentMoteur)return;sv.
 /* chaque affichage : si le profil ou les données ont changé, on ré-adapte avant de dessiner */
 const render0=root.render;root.render=function(){try{toutAdapter()}catch(e){}return render0.apply(this,arguments)};
 const RAISON={degout:'tu n’aimes pas',gout:'tu aimes',allergie:'allergie',regime:'ton régime',complement:'le plat n’avait pas de protéine',retire:'tu n’aimes pas',sauce:'je te propose une sauce dans la fiche'};
-const txtChange=c=>c.raison==='retire'?`sans <b>${c.de}</b> (${RAISON.retire})`:c.raison==='sauce'?`➕ <b>${c.vers}</b>`:c.raison==='complement'?`➕ <b>${c.vers}</b> (${RAISON.complement})`:`${c.de} → <b>${c.vers}</b> (${RAISON[c.raison]})`;
 function liste(r){return (r&&r._sr&&r._sr.changes)||[]}
-function ligne(r){const L=liste(r);if(!L.length)return '';const al=L.some(c=>c.raison==='allergie');
- return `<p class="muted adapt-l">🔄 Adapté pour toi : ${L.map(txtChange).join(', ')}</p>${al?'<p class="muted adapt-l">⚠️ Adapté pour ton allergie : vérifie les étiquettes.</p>':''}`}
+/* Décision de Jérémy (08/12, 6.11.2) : on ne montre plus ce que le moteur change. Seul l'avertissement allergie reste,
+   avec un lien discret « Voir la recette originale » (et « Revenir à ma version » pour annuler). */
+const ALERTE='<p class="adapt-al">⚠️ Recette adaptée pour ton allergie : vérifie bien les étiquettes des produits.</p>';
+function ligne(r){const L=liste(r);return L.some(c=>c.raison==='allergie')?'<p class="muted adapt-l">⚠️ Adapté pour ton allergie : vérifie les étiquettes.</p>':''}
 function boxFiche(r,i){const k=r&&cle(r);if(!r)return '';const L=liste(r);
- if(!L.length){return OFF.has(k)?`<div class="panel adapt-b"><p class="muted"><small>Recette d’origine affichée.</small></p><button class="chip" data-adapton="${i}">🔄 Revenir à la version adaptée pour moi</button></div>`:''}
- const al=L.some(c=>c.raison==='allergie');
- return `<div class="panel adapt-b"><h3>🔄 Adaptée pour toi par le moteur</h3><ul class="blist">${L.map(c=>c.raison==='retire'?`<li><s>${c.de}</s> retiré <small class="muted">(${RAISON.retire})</small></li>`:c.raison==='sauce'?`<li>➕ <b>${c.vers}</b> <small class="muted">(${RAISON.sauce})</small></li>`:c.raison==='complement'?`<li>➕ <b>${c.vers}</b> ajouté <small class="muted">(${RAISON.complement})</small></li>`:`<li><s>${c.de}</s> → <b>${c.vers}</b> <small class="muted">(${RAISON[c.raison]})</small></li>`).join('')}</ul>
- ${al?'<p class="adapt-al">⚠️ Recette adaptée pour ton allergie : vérifie bien les étiquettes des produits.</p>':''}<p class="muted"><small>${L.some(c=>c.raison!=='complement'&&c.raison!=='retire'&&c.raison!=='sauce')?'Même quantité, même cuisson. Propositions du moteur, pas encore validées une par une. ':''}La liste de courses suit.</small></p>
- <button class="chip" data-adaptoff="${i}">Voir la recette d’origine</button></div>`}
+ if(!L.length)return OFF.has(k)?`<div class="adapt-mini"><button class="adapt-lien" data-adapton="${i}">Revenir à ma version</button></div>`:'';
+ return `${L.some(c=>c.raison==='allergie')?ALERTE:''}<div class="adapt-mini"><button class="adapt-lien" data-adaptoff="${i}">Voir la recette originale</button></div>`}
+function estOriginale(r){return !!(r&&OFF.has(cle(r)))}
+function marquer(r,on){if(!r)return;const k=cle(r);if(on)OFF.add(k);else OFF.delete(k);saveOff()}
+function original(r,on){if(!r)return;const k=cle(r);if(on)OFF.add(k);else OFF.delete(k);saveOff();toutAdapter(true)}
 (typeof app!=='undefined'?app:document.body).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
  if(D.adaptoff!==undefined||D.adapton!==undefined){e.stopPropagation();e.preventDefault();const r=S.recipes[Number(D.adaptoff??D.adapton)];if(!r)return;const k=cle(r);if(D.adaptoff!==undefined)OFF.add(k);else OFF.delete(k);saveOff();toutAdapter(true);root.render()}},true);
-const st=document.createElement('style');st.textContent='.adapt-l{margin:.2rem 0}.adapt-b h3{margin:.1rem 0 .4rem}.adapt-al{background:#FBF1C9;border-radius:10px;padding:.5rem .7rem;font-size:.92rem}';document.head.appendChild(st);
-root.SRAdapt={ligne,boxFiche,toutAdapter,empreinte,cle,_doc:()=>DOC,_set:d=>{DOC=d;sig=''}};
+const st=document.createElement('style');st.textContent='.adapt-mini{margin:.6rem 0 .2rem;text-align:right}.adapt-lien{border:0;background:none;color:#7a6f66;font:inherit;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:.3rem .1rem}.adapt-l{margin:.2rem 0}.adapt-b h3{margin:.1rem 0 .4rem}.adapt-al{background:#FBF1C9;border-radius:10px;padding:.5rem .7rem;font-size:.92rem}';document.head.appendChild(st);
+root.SRAdapt={ligne,boxFiche,estOriginale,original,marquer,toutAdapter,empreinte,cle,_doc:()=>DOC,_set:d=>{DOC=d;sig=''}};
 setTimeout(charger,0);
 })(window);

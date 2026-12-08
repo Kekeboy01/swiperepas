@@ -100,7 +100,10 @@ const S=state,LS='swiperepas_substitutions',LSM='sr517_assemblage';
 let TABLE=null;try{const c=root.localStorage.getItem(LS);if(c)TABLE=JSON.parse(c)}catch(e){}
 let MANUEL={};try{MANUEL=JSON.parse(root.localStorage.getItem(LSM)||'{}')||{}}catch(e){}
 const saveM=()=>{try{root.localStorage.setItem(LSM,JSON.stringify(MANUEL))}catch(e){}};
-fetch('./data/substitutions.json?v=6998',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(!d||!d.groupes)return;const neuf=JSON.stringify(d)!==JSON.stringify(TABLE);TABLE=d;try{root.localStorage.setItem(LS,JSON.stringify(d))}catch(e){}if(neuf&&typeof root.render==='function')root.render()}).catch(()=>{});
+/* « Voir la recette originale » : le plat tel qu'écrit (choix classiques, sans profil ni moteur) */
+let ORIGINE=new Set();try{ORIGINE=new Set(JSON.parse(root.localStorage.getItem('sr517_asm_orig')||'[]'))}catch(e){}
+const saveO=()=>{try{root.localStorage.setItem('sr517_asm_orig',JSON.stringify([...ORIGINE]))}catch(e){}};
+fetch('./data/substitutions.json?v=6999',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(!d||!d.groupes)return;const neuf=JSON.stringify(d)!==JSON.stringify(TABLE);TABLE=d;try{root.localStorage.setItem(LS,JSON.stringify(d))}catch(e){}if(neuf&&typeof root.render==='function')root.render()}).catch(()=>{});
 const P=()=>S.profile||{};
 const leger=()=>{const p=P();return p.mode==='allege'||(Array.isArray(p.goals)&&p.goals.includes('leger'))||p.goal==='leger'};
 const idPlat=r=>(r[11].plat_type&&r[11].plat_type.id)||r[11].base_id||'';
@@ -114,31 +117,41 @@ function platDe(r,k){if(BASE.has(r))return BASE.get(r);const o=origApp(k);if(o&&
 function parTitre(){const m=new Map();S.recipes.forEach((r,k)=>{if(!r||!r[1])return;const o=origApp(k),b=(o&&(BASE.get(o)||o))||BASE.get(r)||r;if(estType(b))return;const t=b[1];if(!m.has(t))m.set(t,r)});return m}
 function exclu(r){try{return !!allergyHit(r)||(typeof dislikeHit==='function'&&dislikeHit(r).length>0)||(typeof dietOk==='function'&&!dietOk(r))}catch(e){return false}}
 function kcalLigne(r){const n=nutrition(r[4],typeof ING!=='undefined'?ING:{},4);return n?n.kcal:null}
-function signature(i){const p=P();return JSON.stringify([TABLE&&TABLE.version,S.recipes.length,p.equipment||[],leger(),p.kcalMax||0,p.allergies||[],p.disliked||[],p.diet||'',p.adapt,MANUEL[i]||{}])}
+function signature(i){const p=P();return JSON.stringify([TABLE&&TABLE.version,S.recipes.length,p.equipment||[],leger(),p.kcalMax||0,p.allergies||[],p.disliked||[],p.diet||'',p.adapt,MANUEL[i]||{},ORIGINE.has(i)])}
 function toutAssembler(){if(!TABLE||!S.recipes||!S.recipes.length||typeof ING==='undefined'||!Object.keys(ING).length)return false;let pt=null,ch=false;
  S.recipes.forEach((r,k)=>{if(!r)return;const o=platDe(r,k);if(!o)return;const sig=signature(idPlat(o));if(r._asm===sig)return;
-  pt=pt||parTitre();const a=assemblerProfil(o,TABLE,pt,{eq:equipement(P().equipment),leger:leger(),manuel:MANUEL[idPlat(o)],exclu,kcal:kcalLigne,ING,kcalMax:P().kcalMax});if(!a)return;
+  pt=pt||parTitre();const orig=ORIGINE.has(idPlat(o));
+  const a=orig?assemblerProfil(o,TABLE,pt,{eq:equipement(['four','air fryer','friteuse','plaques']),leger:false,manuel:null,exclu:()=>false,kcal:kcalLigne,ING,kcalMax:0})
+   :assemblerProfil(o,TABLE,pt,{eq:equipement(P().equipment),leger:leger(),manuel:MANUEL[idPlat(o)],exclu,kcal:kcalLigne,ING,kcalMax:P().kcalMax});if(!a)return;
+  if(orig)a[11]=Object.assign({},a[11],{assemblage:Object.assign({},a[11].assemblage,{original:true})});
   /* on écrit dans la même ligne (les autres modules gardent leurs références) */
   if(!BASE.has(r))BASE.set(r,o===r?JSON.parse(JSON.stringify(r)):o);
   /* « touche un ingrédient pour le changer » (app.js, state.swaps par titre) : appliqué sur la version assemblée */
-  try{if(typeof applySwaps==='function'){const sw=applySwaps(a,a[1]);if(sw&&sw!==a){for(let j=0;j<12;j++)a[j]=sw[j]}}}catch(e){}
-  if(a[11].assemblage.choix.some(c=>c.sansAppareil))a[11]=Object.assign({},a[11],{quarantaine:'sans_appareil'});
-  if(r._sr)delete r._sr;for(let j=0;j<12;j++)r[j]=a[j];r._asm=sig;ch=true;try{_kcalCache.delete(r)}catch(e){}});
+  try{if(!orig&&typeof applySwaps==='function'){const sw=applySwaps(a,a[1]);if(sw&&sw!==a){for(let j=0;j<12;j++)a[j]=sw[j]}}}catch(e){}
+  if(!orig&&a[11].assemblage.choix.some(c=>c.sansAppareil))a[11]=Object.assign({},a[11],{quarantaine:'sans_appareil'});
+  if(r._sr)delete r._sr;for(let j=0;j<12;j++)r[j]=a[j];r._asm=sig;ch=true;try{_kcalCache.delete(r)}catch(e){}if(root.SRAdapt&&root.SRAdapt.marquer)root.SRAdapt.marquer(r,orig)});
  if(ch){S._qg=null;try{root.SRAdapt&&root.SRAdapt.toutAdapter(true)}catch(e){}}
  return ch}
 const render0=root.render;if(typeof render0==='function')root.render=function(){try{toutAssembler()}catch(e){console.warn('assemblage',e)}return render0.apply(this,arguments)};
-/* ------------------------------------------------------------------ FICHE : « Assemblé pour toi » */
+/* ------------------------------------------------------------------ FICHE : assemblage en coulisses
+   Décision de Jérémy : l'utilisateur ne voit pas l'assemblage. La fiche est une recette normale, avec un seul
+   bouton discret « Ne vous convient pas ? » → choisir l'élément (viande, accompagnement, légume, sauce) → choisir
+   parmi les possibles (vignettes) → la fiche se met à jour. */
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const RAISON={classique:'classique',manuel:'ton choix',leger:'plus léger',kcal:'pour ton plafond de kcal',equip:'selon ton matériel',gout:'selon tes goûts'};
+let OUV=null; /* {i, role|null} : panneau « Ne vous convient pas ? » ouvert sur la fiche i */
+const ICONE={plat:'🍽️',viande:'🥩',proteine:'🥩',accompagnement:'🍟',accomp:'🍟',legume:'🥗',salade:'🥗',sauce:'🫙'};
+function icone(c){const k=String(c.role||'').toLowerCase();for(const x in ICONE)if(k.indexOf(x)===0)return ICONE[x];const x=S.recipes[idxDe(c.titre)];return x?x[0]:'🍽️'}
 function box(r,i){const a=r&&r[11]&&r[11].assemblage;if(!a)return '';const id=idPlat(BASE.get(r)||r),man=MANUEL[id]&&Object.keys(MANUEL[id]).length;
- const lignes=a.choix.map(c=>{const j=idxDe(c.titre),lire=j>=0?` <button class="asm-lire" data-recipe="${j}" aria-label="Voir la recette de ${esc(c.titre)}">📖</button>`:'';
-  const tete=`<div class="asm-t"><b>${esc(c.label)}</b> · ${esc(c.titre)}${c.options.length>1?` <small class="muted">(${RAISON[c.raison]||c.raison}${c.sansAppareil?' · il te manque l’appareil':''})</small>`:''}${lire}</div>`;
-  if(c.options.length<2)return `<div class="asm-l">${tete}</div>`;
-  const cartes=c.options.map(o=>{const on=o.titre===c.titre,x=S.recipes[idxDe(o.titre)],em=o.emoji||(x?x[0]:'🍽️'),k=o.kcal!=null?`${o.kcal} kcal`:'';
-   if(!o.ok)return `<button class="asm-c off" disabled><span class="asm-e">${em}</span><span class="asm-n">${esc(o.titre)}</span><small>il faut ${esc(o.manque)}</small></button>`;
-   return `<button class="asm-c ${on?'on':''}" data-asm="${i}|${esc(c.role)}|${encodeURIComponent(o.titre)}" aria-pressed="${on}"><span class="asm-e">${em}</span><span class="asm-n">${esc(o.titre)}</span><small>${k}${o.leger?' · 🪶':''}${o.exclu?' · ⚠️':''}</small></button>`}).join('');
-  return `<div class="asm-l" data-asmrole="${esc(c.role)}">${tete}<div class="asm-sc">${cartes}</div></div>`}).join('');
- return `<div class="panel asm-b"><h3>🧩 Assemblé pour toi</h3><p class="muted small">Choisi selon ton matériel, puis tes objectifs et tes goûts. Fais glisser et touche un autre choix : ingrédients, kcal, étapes et courses suivent.</p>${lignes}${a.note?`<p class="muted small">⚖️ ${esc(a.note)}</p>`:''}${man?`<button class="chip" data-asmauto="${i}">↩️ Laisser Daily choisir</button>`:''}</div>`}
+ if(a.original)return `<div class="asm-b asm-ferme"><button class="asm-ko" data-asmorig="0|${i}">Revenir à ma version</button></div>`;
+ const chg=a.choix.filter(c=>c.options.filter(o=>o.ok).length>1);
+ if(!OUV||OUV.i!==i)return `<div class="asm-b asm-ferme"><button class="asm-ko" data-asmorig="1|${i}">Voir la recette originale</button>${chg.length?`<button class="asm-ko" data-asmko="${i}">Ne vous convient pas ?</button>`:''}</div>`;
+ const fermer=`<button class="asm-x" data-asmko="${i}" aria-label="Fermer">✕</button>`;
+ if(!OUV.role){const L=chg.map(c=>`<button class="asm-el" data-asmrole2="${i}|${esc(c.role)}"><span class="asm-e">${icone(c)}</span><span><b>${esc(c.label)}</b><small>${esc(c.titre)}</small></span></button>`).join('');
+  return `<div class="panel asm-b">${fermer}<h3>Qu’est-ce qui ne te convient pas ?</h3><div class="asm-els">${L}</div>${man?`<button class="chip" data-asmauto="${i}">↩️ Revenir à la recette de départ</button>`:''}</div>`}
+ const c=a.choix.find(x=>x.role===OUV.role);if(!c){OUV.role=null;return box(r,i)}
+ const cartes=c.options.filter(o=>o.ok).map(o=>{const on=o.titre===c.titre,x=S.recipes[idxDe(o.titre)],em=o.emoji||(x?x[0]:'🍽️'),k=o.kcal!=null?`${o.kcal} kcal`:'';
+  return `<button class="asm-c ${on?'on':''}" data-asm="${i}|${esc(c.role)}|${encodeURIComponent(o.titre)}" aria-pressed="${on}"><span class="asm-e">${em}</span><span class="asm-n">${esc(o.titre)}</span><small>${k}${o.leger?' · 🪶':''}${o.exclu?' · ⚠️':''}</small></button>`}).join('');
+ return `<div class="panel asm-b">${fermer}<button class="asm-ret" data-asmrole2="${i}|">← ${esc(c.label)}</button><p class="muted small">Choisis ce que tu préfères :</p><div class="asm-sc">${cartes}</div></div>`}
 /* après chaque affichage : le choix actuel est centré dans sa rangée */
 function centrer(){try{document.querySelectorAll('.asm-sc').forEach(sc=>{const on=sc.querySelector('.asm-c.on');if(on)sc.scrollLeft=on.offsetLeft-sc.offsetLeft-(sc.clientWidth-on.clientWidth)/2})}catch(e){}}
 /* toucher l'ingrédient principal d'un élément (ex. pommes de terre) amène à sa rangée au lieu d'ouvrir la fenêtre « Changer » */
@@ -148,15 +161,18 @@ function roleDeIngredient(r,nom){const a=r&&r[11]&&r[11].assemblage;if(!a)return
   if(lourd&&lourd.name===nom&&L.every(l=>l.some(z=>z.name===nom)))return c.role}return null}
 const modal0=root.modal;if(typeof modal0==='function')root.modal=function(i){const h=modal0.apply(this,arguments);try{const r=S.recipes[i],b=box(r,i);if(!b)return h;const k=h.indexOf('<div class="tabs6">');if(k>=0)return h.slice(0,k)+b+h.slice(k);const k2=h.indexOf('<h2>Ingrédients</h2>');return k2>=0?h.slice(0,k2)+b+h.slice(k2):h+b}catch(e){return h}};
 (typeof app!=='undefined'?app:document.body).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
- if(D.asm===undefined&&D.asmauto===undefined)return;e.stopPropagation();e.preventDefault();
- if(D.asmauto!==undefined){const r=S.recipes[Number(D.asmauto)];if(r)delete MANUEL[idPlat(BASE.get(r)||r)]}
- else{const[i,role,t]=D.asm.split('|'),r=S.recipes[Number(i)];if(!r)return;const id=idPlat(BASE.get(r)||r);(MANUEL[id]=MANUEL[id]||{})[role]=decodeURIComponent(t)}
+ if(D.asm===undefined&&D.asmauto===undefined&&D.asmko===undefined&&D.asmrole2===undefined&&D.asmorig===undefined)return;e.stopPropagation();e.preventDefault();
+ if(D.asmorig!==undefined){const[on,i]=D.asmorig.split('|'),r=S.recipes[Number(i)];if(!r)return;const id=idPlat(BASE.get(r)||r);if(on==='1')ORIGINE.add(id);else ORIGINE.delete(id);saveO();OUV=null;root.render();return}
+ if(D.asmko!==undefined){const i=Number(D.asmko);OUV=OUV&&OUV.i===i?null:{i,role:null};root.render();return}
+ if(D.asmrole2!==undefined){const[i,role]=D.asmrole2.split('|');OUV={i:Number(i),role:role||null};root.render();return}
+ if(D.asmauto!==undefined){const r=S.recipes[Number(D.asmauto)];if(r)delete MANUEL[idPlat(BASE.get(r)||r)];OUV=null}
+ else{const[i,role,t]=D.asm.split('|'),r=S.recipes[Number(i)];if(!r)return;const id=idPlat(BASE.get(r)||r);(MANUEL[id]=MANUEL[id]||{})[role]=decodeURIComponent(t);OUV=null}
  saveM();root.render()},true);
 /* capture sur la fenêtre : passe avant l'écouteur de ui6 qui ouvrirait « Changer » */
 root.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button');if(!b)return;const D=b.dataset;
- if(D.sub6&&S.modal!=null){const r=S.recipes[S.modal],role=roleDeIngredient(r,D.sub6);if(role){e.stopPropagation();e.preventDefault();if(S.tab6&&S.tab6!=='ing'){S.tab6='ing'}const el=document.querySelector(`.asm-l[data-asmrole="${role}"]`);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('asm-flash');void el.offsetWidth;el.classList.add('asm-flash')}return}}},true);
-const render1=root.render;root.render=function(){const out=render1.apply(this,arguments);setTimeout(centrer,0);return out};
-const st=document.createElement('style');st.textContent='.asm-b h3{margin:.1rem 0 .3rem}.asm-l{margin:.5rem 0;border-top:1px solid rgba(0,0,0,.06);padding-top:.45rem;border-radius:12px;transition:background .4s}.asm-t{line-height:1.35;margin-bottom:.35rem}.asm-lire{border:0;background:none;font-size:1rem;cursor:pointer;padding:0 .2rem}.asm-sc{display:flex;gap:.5rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.15rem .1rem .5rem;-webkit-overflow-scrolling:touch;scrollbar-width:none}.asm-sc::-webkit-scrollbar{display:none}.asm-c{flex:0 0 7.2rem;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.55rem .4rem;border:1.5px solid #EADFD3;border-radius:14px;background:#fff;font:inherit;color:inherit;cursor:pointer;text-align:center;position:relative}.asm-c .asm-e{font-size:1.7rem;line-height:1}.asm-c .asm-n{font-size:.8rem;font-weight:600;line-height:1.15}.asm-c small{font-size:.72rem;color:#7a6f66}.asm-c.on{border-color:#D8613F;background:#FFF1EA;box-shadow:0 2px 8px rgba(216,97,63,.18)}.asm-c.on::after{content:"✓";position:absolute;top:.25rem;right:.4rem;font-size:.75rem;color:#D8613F;font-weight:700}.asm-c.off{opacity:.45;cursor:default}.asm-flash{background:#FFF1EA}';document.head.appendChild(st);
+ if(D.sub6&&S.modal!=null){const r=S.recipes[S.modal],role=roleDeIngredient(r,D.sub6);if(role){e.stopPropagation();e.preventDefault();OUV={i:S.modal,role};root.render();setTimeout(()=>{const el=document.querySelector('.asm-b');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})},30);return}}},true);
+const render1=root.render;root.render=function(){if(OUV&&S.modal!==OUV.i)OUV=null;const out=render1.apply(this,arguments);setTimeout(centrer,0);return out};
+const st=document.createElement('style');st.textContent='.asm-ferme{margin:.4rem 0 .2rem;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}.asm-ko{border:0;background:none;color:#7a6f66;font:inherit;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:.3rem .1rem}.asm-b{position:relative}.asm-b h3{margin:.1rem 1.6rem .5rem 0;font-size:1.02rem}.asm-x{position:absolute;top:.45rem;right:.55rem;border:0;background:none;font-size:1rem;color:#7a6f66;cursor:pointer}.asm-els{display:flex;flex-direction:column;gap:.45rem;margin-bottom:.4rem}.asm-el{display:flex;align-items:center;gap:.7rem;padding:.6rem .75rem;border:1.5px solid #EADFD3;border-radius:14px;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer}.asm-el .asm-e{font-size:1.5rem}.asm-el span{display:flex;flex-direction:column}.asm-el small{color:#7a6f66;font-size:.78rem}.asm-ret{border:0;background:none;font:inherit;font-weight:600;cursor:pointer;padding:.1rem 0 .2rem;color:inherit}.asm-sc{display:flex;gap:.5rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.15rem .1rem .5rem;-webkit-overflow-scrolling:touch;scrollbar-width:none}.asm-sc::-webkit-scrollbar{display:none}.asm-c{flex:0 0 7.2rem;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.55rem .4rem;border:1.5px solid #EADFD3;border-radius:14px;background:#fff;font:inherit;color:inherit;cursor:pointer;text-align:center;position:relative}.asm-c .asm-e{font-size:1.7rem;line-height:1}.asm-c .asm-n{font-size:.8rem;font-weight:600;line-height:1.15}.asm-c small{font-size:.72rem;color:#7a6f66}.asm-c.on{border-color:#D8613F;background:#FFF1EA;box-shadow:0 2px 8px rgba(216,97,63,.18)}.asm-c.on::after{content:"✓";position:absolute;top:.25rem;right:.4rem;font-size:.75rem;color:#D8613F;font-weight:700}';document.head.appendChild(st);
 /* ------------------------------------------------------------------ « 🔄 Remplacer un ingrédient » (moteur-beta)
    Les remplacements sont calculés par recette (titre + ingrédients) : un plat assemblé est nouveau pour le
    serveur. On affiche donc ceux de ses composants, puis, à défaut, ceux de la recette figée d'origine ; sinon
@@ -167,9 +183,13 @@ function boxRemplacer(box0,r,i){const a=r&&r[11]&&r[11].assemblage;if(!a)return 
  const base=BASE.get(r)||r,orig=((base[11]||{}).issu_de)||[];let dec=0;try{dec=typeof curated==='function'?curated().length:0}catch(e){}
  const parts=[];let attente=false;
  const essai=j=>{const x=S.recipes[j];if(!x)return;const h=box0(x,j);if(/pas encore disponible/.test(h))return;if(/Chargement|Je demande/.test(h)){attente=true;return}
-  parts.push(h.replace('</h3>',`</h3><p class="muted small">Pour : <b>${esc(x[1])}</b></p>`))};
+  parts.push(h)};
  cands.forEach(essai);if(!parts.length)[].concat(orig).forEach(n=>essai(Number(n)+dec));
- if(parts.length)return parts.join('');if(attente)return `<div class="panel brec"><p class="muted">🔄 Je demande les remplacements au serveur…</p></div>`;return ''}
+ if(parts.length)return parts[0];if(attente)return `<div class="panel brec"><p class="muted">🔄 Je demande les remplacements au serveur…</p></div>`;return ''}
 if(root.SRBeta&&typeof root.SRBeta.boxRecette==='function'){const b0=root.SRBeta.boxRecette;root.SRBeta.boxRecette=(r,i)=>{try{return boxRemplacer(b0,r,i)}catch(e){return b0(r,i)}}}
+/* plats assemblés : pas de mention du moteur (seul l'avertissement allergie reste) */
+if(root.SRAdapt){const A=root.SRAdapt,l0=A.ligne,b0=A.boxFiche,asm=r=>!!(r&&r[11]&&r[11].assemblage),al=r=>((r&&r._sr&&r._sr.changes)||[]).some(c=>c.raison==='allergie');
+ A.ligne=r=>asm(r)?(al(r)?'<p class="muted adapt-l">⚠️ Adapté pour ton allergie : vérifie les étiquettes.</p>':''):l0(r);
+ A.boxFiche=(r,i)=>asm(r)?(al(r)?'<p class="adapt-al">⚠️ Recette adaptée pour ton allergie : vérifie bien les étiquettes des produits.</p>':''):b0(r,i)}
 root.SRAssemblage={toutAssembler,box,_table:()=>TABLE,_manuel:()=>MANUEL};
 })(typeof window!=='undefined'?window:globalThis);
