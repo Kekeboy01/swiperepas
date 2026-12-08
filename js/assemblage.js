@@ -38,11 +38,12 @@ function choisir(plat,table,parTitre,ctx){const pt=plat[11].plat_type,out=[];
   const kc=x=>{const v=ctx.kcal(x.r);return v==null?1e9:v};
   let pick=null,raison='classique';const m=ctx.manuel&&ctx.manuel[pl.role];
   if(m){pick=base.find(x=>x.o.titre===m)||null;if(pick)raison='manuel'}
-  if(!pick&&ctx.leger){const L=base.slice().sort((a,b)=>(!!b.o.leger-!!a.o.leger)||(kc(a)-kc(b))||(spec(b.o,ctx.eq)-spec(a.o,ctx.eq))||(Number(a.r[2])-Number(b.r[2]))||(a.k-b.k));pick=L[0];raison=pick.k===0?'classique':'leger'}
+  if(!pick&&ctx.leger){/* à 10 kcal près, c'est pareil : on garde l'appareil en plus, puis l'ordre de la table (potatoes avant frites au four) */
+  const L=base.slice().sort((a,b)=>(!!b.o.leger-!!a.o.leger)||(Math.abs(kc(a)-kc(b))>10?kc(a)-kc(b):0)||(spec(b.o,ctx.eq)-spec(a.o,ctx.eq))||(a.k-b.k));pick=L[0];raison=pick.k===0?'classique':'leger'}
   if(!pick){pick=base[0];raison=pick.k===0?'classique':(!besoinOk(opts[0].o,ctx.eq)?'equip':'gout')}
   out.push({role:pl.role,label:pl.label||g.label,groupe:pl.groupe,ajustable:!!pl.ajustable,a_part:!!pl.a_part,o:pick.o,r:pick.r,raison,
    sansAppareil:!okEq.length,defaut:opts[0].o.titre,
-   options:opts.map(x=>({titre:x.o.titre,leger:!!x.o.leger,ok:besoinOk(x.o,ctx.eq),manque:manque(x.o),exclu:ctx.exclu(x.r),kcal:ctx.kcal(x.r)}))})}
+   options:opts.map(x=>({titre:x.o.titre,emoji:x.o.emoji||x.r[0],leger:!!x.o.leger,ok:besoinOk(x.o,ctx.eq),manque:manque(x.o),exclu:ctx.exclu(x.r),kcal:ctx.kcal(x.r)}))})}
  return out}
 /* un appareil « en plus » (air fryer, friteuse) que la personne a vraiment : petit bonus à égalité */
 const spec=(o,eq)=>(o.equip||[]).some(a=>a!=='plaques'&&a!=='four'&&eq.has(a))?1:0;
@@ -99,7 +100,7 @@ const S=state,LS='swiperepas_substitutions',LSM='sr517_assemblage';
 let TABLE=null;try{const c=root.localStorage.getItem(LS);if(c)TABLE=JSON.parse(c)}catch(e){}
 let MANUEL={};try{MANUEL=JSON.parse(root.localStorage.getItem(LSM)||'{}')||{}}catch(e){}
 const saveM=()=>{try{root.localStorage.setItem(LSM,JSON.stringify(MANUEL))}catch(e){}};
-fetch('./data/substitutions.json?v=6997',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(!d||!d.groupes)return;const neuf=JSON.stringify(d)!==JSON.stringify(TABLE);TABLE=d;try{root.localStorage.setItem(LS,JSON.stringify(d))}catch(e){}if(neuf&&typeof root.render==='function')root.render()}).catch(()=>{});
+fetch('./data/substitutions.json?v=6998',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(!d||!d.groupes)return;const neuf=JSON.stringify(d)!==JSON.stringify(TABLE);TABLE=d;try{root.localStorage.setItem(LS,JSON.stringify(d))}catch(e){}if(neuf&&typeof root.render==='function')root.render()}).catch(()=>{});
 const P=()=>S.profile||{};
 const leger=()=>{const p=P();return p.mode==='allege'||(Array.isArray(p.goals)&&p.goals.includes('leger'))||p.goal==='leger'};
 const idPlat=r=>(r[11].plat_type&&r[11].plat_type.id)||r[11].base_id||'';
@@ -119,6 +120,9 @@ function toutAssembler(){if(!TABLE||!S.recipes||!S.recipes.length||typeof ING===
   pt=pt||parTitre();const a=assemblerProfil(o,TABLE,pt,{eq:equipement(P().equipment),leger:leger(),manuel:MANUEL[idPlat(o)],exclu,kcal:kcalLigne,ING,kcalMax:P().kcalMax});if(!a)return;
   /* on écrit dans la même ligne (les autres modules gardent leurs références) */
   if(!BASE.has(r))BASE.set(r,o===r?JSON.parse(JSON.stringify(r)):o);
+  /* « touche un ingrédient pour le changer » (app.js, state.swaps par titre) : appliqué sur la version assemblée */
+  try{if(typeof applySwaps==='function'){const sw=applySwaps(a,a[1]);if(sw&&sw!==a){for(let j=0;j<12;j++)a[j]=sw[j]}}}catch(e){}
+  if(a[11].assemblage.choix.some(c=>c.sansAppareil))a[11]=Object.assign({},a[11],{quarantaine:'sans_appareil'});
   if(r._sr)delete r._sr;for(let j=0;j<12;j++)r[j]=a[j];r._asm=sig;ch=true;try{_kcalCache.delete(r)}catch(e){}});
  if(ch){S._qg=null;try{root.SRAdapt&&root.SRAdapt.toutAdapter(true)}catch(e){}}
  return ch}
@@ -126,19 +130,46 @@ const render0=root.render;if(typeof render0==='function')root.render=function(){
 /* ------------------------------------------------------------------ FICHE : « Assemblé pour toi » */
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const RAISON={classique:'classique',manuel:'ton choix',leger:'plus léger',kcal:'pour ton plafond de kcal',equip:'selon ton matériel',gout:'selon tes goûts'};
-function box(r,i){const a=r&&r[11]&&r[11].assemblage;if(!a)return '';const id=idPlat(BASE.get(r)||r),idx=t=>S.recipes.findIndex(x=>x&&x[1]===t),man=MANUEL[id]&&Object.keys(MANUEL[id]).length;
- const lignes=a.choix.map(c=>{const opts=c.options.map(o=>{const on=o.titre===c.titre,k=o.kcal!=null?` · ≈ ${o.kcal} kcal`:'';
-   if(!o.ok)return `<button class="chip asm-off" disabled title="Il faut ${esc(o.manque)}">${esc(o.titre)} · il faut ${esc(o.manque)}</button>`;
-   return `<button class="chip ${on?'on':''}" data-asm="${i}|${esc(c.role)}|${encodeURIComponent(o.titre)}">${on?'✓ ':''}${esc(o.titre)}${o.leger?' 🪶':''}${k}${o.exclu?' ⚠️':''}</button>`}).join('');
-  const j=idx(c.titre);
-  return `<details class="asm-l"><summary><b>${esc(c.label)}</b> · ${esc(c.titre)} <small class="muted">(${RAISON[c.raison]||c.raison}${c.sansAppareil?' · ⚠️ il te manque l’appareil':''})</small></summary><div class="chips">${opts}${j>=0?`<button class="chip" data-recipe="${j}">📖 Voir le composant</button>`:''}</div></details>`}).join('');
- return `<div class="panel asm-b"><h3>🧩 Assemblé pour toi</h3><p class="muted small">Choisi selon ton matériel, puis tes objectifs et tes goûts. Touche une ligne pour changer : ingrédients, kcal, étapes et courses suivent.</p>${lignes}${a.note?`<p class="muted small">⚖️ ${esc(a.note)}</p>`:''}${man?`<button class="chip" data-asmauto="${i}">↩️ Laisser Daily choisir</button>`:''}</div>`}
+function box(r,i){const a=r&&r[11]&&r[11].assemblage;if(!a)return '';const id=idPlat(BASE.get(r)||r),man=MANUEL[id]&&Object.keys(MANUEL[id]).length;
+ const lignes=a.choix.map(c=>{const j=idxDe(c.titre),lire=j>=0?` <button class="asm-lire" data-recipe="${j}" aria-label="Voir la recette de ${esc(c.titre)}">📖</button>`:'';
+  const tete=`<div class="asm-t"><b>${esc(c.label)}</b> · ${esc(c.titre)}${c.options.length>1?` <small class="muted">(${RAISON[c.raison]||c.raison}${c.sansAppareil?' · il te manque l’appareil':''})</small>`:''}${lire}</div>`;
+  if(c.options.length<2)return `<div class="asm-l">${tete}</div>`;
+  const cartes=c.options.map(o=>{const on=o.titre===c.titre,x=S.recipes[idxDe(o.titre)],em=o.emoji||(x?x[0]:'🍽️'),k=o.kcal!=null?`${o.kcal} kcal`:'';
+   if(!o.ok)return `<button class="asm-c off" disabled><span class="asm-e">${em}</span><span class="asm-n">${esc(o.titre)}</span><small>il faut ${esc(o.manque)}</small></button>`;
+   return `<button class="asm-c ${on?'on':''}" data-asm="${i}|${esc(c.role)}|${encodeURIComponent(o.titre)}" aria-pressed="${on}"><span class="asm-e">${em}</span><span class="asm-n">${esc(o.titre)}</span><small>${k}${o.leger?' · 🪶':''}${o.exclu?' · ⚠️':''}</small></button>`}).join('');
+  return `<div class="asm-l" data-asmrole="${esc(c.role)}">${tete}<div class="asm-sc">${cartes}</div></div>`}).join('');
+ return `<div class="panel asm-b"><h3>🧩 Assemblé pour toi</h3><p class="muted small">Choisi selon ton matériel, puis tes objectifs et tes goûts. Fais glisser et touche un autre choix : ingrédients, kcal, étapes et courses suivent.</p>${lignes}${a.note?`<p class="muted small">⚖️ ${esc(a.note)}</p>`:''}${man?`<button class="chip" data-asmauto="${i}">↩️ Laisser Daily choisir</button>`:''}</div>`}
+/* après chaque affichage : le choix actuel est centré dans sa rangée */
+function centrer(){try{document.querySelectorAll('.asm-sc').forEach(sc=>{const on=sc.querySelector('.asm-c.on');if(on)sc.scrollLeft=on.offsetLeft-sc.offsetLeft-(sc.clientWidth-on.clientWidth)/2})}catch(e){}}
+/* toucher l'ingrédient principal d'un élément (ex. pommes de terre) amène à sa rangée au lieu d'ouvrir la fenêtre « Changer » */
+function roleDeIngredient(r,nom){const a=r&&r[11]&&r[11].assemblage;if(!a)return null;
+ for(const c of a.choix){if(c.options.length<2)continue;const L=c.options.map(o=>{const x=S.recipes[idxDe(o.titre)];return x?lireIngs(x[4]):[]});if(L.some(l=>!l.length))continue;
+  const cur=lireIngs((S.recipes[idxDe(c.titre)]||[])[4]),lourd=cur.slice().sort((x,y)=>(y.unit==='g'||y.unit==='ml'?y.qty:0)-(x.unit==='g'||x.unit==='ml'?x.qty:0))[0];
+  if(lourd&&lourd.name===nom&&L.every(l=>l.some(z=>z.name===nom)))return c.role}return null}
 const modal0=root.modal;if(typeof modal0==='function')root.modal=function(i){const h=modal0.apply(this,arguments);try{const r=S.recipes[i],b=box(r,i);if(!b)return h;const k=h.indexOf('<div class="tabs6">');if(k>=0)return h.slice(0,k)+b+h.slice(k);const k2=h.indexOf('<h2>Ingrédients</h2>');return k2>=0?h.slice(0,k2)+b+h.slice(k2):h+b}catch(e){return h}};
 (typeof app!=='undefined'?app:document.body).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
  if(D.asm===undefined&&D.asmauto===undefined)return;e.stopPropagation();e.preventDefault();
  if(D.asmauto!==undefined){const r=S.recipes[Number(D.asmauto)];if(r)delete MANUEL[idPlat(BASE.get(r)||r)]}
  else{const[i,role,t]=D.asm.split('|'),r=S.recipes[Number(i)];if(!r)return;const id=idPlat(BASE.get(r)||r);(MANUEL[id]=MANUEL[id]||{})[role]=decodeURIComponent(t)}
  saveM();root.render()},true);
-const st=document.createElement('style');st.textContent='.asm-b h3{margin:.1rem 0 .3rem}.asm-l{margin:.35rem 0;border-top:1px solid rgba(0,0,0,.06);padding-top:.35rem}.asm-l summary{cursor:pointer;line-height:1.35}.asm-l .chips{margin-top:.4rem}.asm-l .chip{font-size:.85rem;padding:.3rem .6rem}.asm-off{opacity:.45}';document.head.appendChild(st);
+/* capture sur la fenêtre : passe avant l'écouteur de ui6 qui ouvrirait « Changer » */
+root.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button');if(!b)return;const D=b.dataset;
+ if(D.sub6&&S.modal!=null){const r=S.recipes[S.modal],role=roleDeIngredient(r,D.sub6);if(role){e.stopPropagation();e.preventDefault();if(S.tab6&&S.tab6!=='ing'){S.tab6='ing'}const el=document.querySelector(`.asm-l[data-asmrole="${role}"]`);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('asm-flash');void el.offsetWidth;el.classList.add('asm-flash')}return}}},true);
+const render1=root.render;root.render=function(){const out=render1.apply(this,arguments);setTimeout(centrer,0);return out};
+const st=document.createElement('style');st.textContent='.asm-b h3{margin:.1rem 0 .3rem}.asm-l{margin:.5rem 0;border-top:1px solid rgba(0,0,0,.06);padding-top:.45rem;border-radius:12px;transition:background .4s}.asm-t{line-height:1.35;margin-bottom:.35rem}.asm-lire{border:0;background:none;font-size:1rem;cursor:pointer;padding:0 .2rem}.asm-sc{display:flex;gap:.5rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.15rem .1rem .5rem;-webkit-overflow-scrolling:touch;scrollbar-width:none}.asm-sc::-webkit-scrollbar{display:none}.asm-c{flex:0 0 7.2rem;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.55rem .4rem;border:1.5px solid #EADFD3;border-radius:14px;background:#fff;font:inherit;color:inherit;cursor:pointer;text-align:center;position:relative}.asm-c .asm-e{font-size:1.7rem;line-height:1}.asm-c .asm-n{font-size:.8rem;font-weight:600;line-height:1.15}.asm-c small{font-size:.72rem;color:#7a6f66}.asm-c.on{border-color:#D8613F;background:#FFF1EA;box-shadow:0 2px 8px rgba(216,97,63,.18)}.asm-c.on::after{content:"✓";position:absolute;top:.25rem;right:.4rem;font-size:.75rem;color:#D8613F;font-weight:700}.asm-c.off{opacity:.45;cursor:default}.asm-flash{background:#FFF1EA}';document.head.appendChild(st);
+/* ------------------------------------------------------------------ « 🔄 Remplacer un ingrédient » (moteur-beta)
+   Les remplacements sont calculés par recette (titre + ingrédients) : un plat assemblé est nouveau pour le
+   serveur. On affiche donc ceux de ses composants, puis, à défaut, ceux de la recette figée d'origine ; sinon
+   rien (la carte « Assemblé pour toi » et « touche un ingrédient » servent à changer). */
+function idxDe(t){return S.recipes.findIndex(x=>x&&x[1]===t&&!(x[11]||{}).quarantaine)}
+function boxRemplacer(box0,r,i){const a=r&&r[11]&&r[11].assemblage;if(!a)return box0(r,i);
+ const cands=a.choix.map(c=>idxDe(c.titre)).filter(j=>j>=0);
+ const base=BASE.get(r)||r,orig=((base[11]||{}).issu_de)||[];let dec=0;try{dec=typeof curated==='function'?curated().length:0}catch(e){}
+ const parts=[];let attente=false;
+ const essai=j=>{const x=S.recipes[j];if(!x)return;const h=box0(x,j);if(/pas encore disponible/.test(h))return;if(/Chargement|Je demande/.test(h)){attente=true;return}
+  parts.push(h.replace('</h3>',`</h3><p class="muted small">Pour : <b>${esc(x[1])}</b></p>`))};
+ cands.forEach(essai);if(!parts.length)[].concat(orig).forEach(n=>essai(Number(n)+dec));
+ if(parts.length)return parts.join('');if(attente)return `<div class="panel brec"><p class="muted">🔄 Je demande les remplacements au serveur…</p></div>`;return ''}
+if(root.SRBeta&&typeof root.SRBeta.boxRecette==='function'){const b0=root.SRBeta.boxRecette;root.SRBeta.boxRecette=(r,i)=>{try{return boxRemplacer(b0,r,i)}catch(e){return b0(r,i)}}}
 root.SRAssemblage={toutAssembler,box,_table:()=>TABLE,_manuel:()=>MANUEL};
 })(typeof window!=='undefined'?window:globalThis);
