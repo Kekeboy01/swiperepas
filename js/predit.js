@@ -115,6 +115,6 @@ function croyance(i){const h=P[i],PM=root.SRProfilMoyen,t=PM&&PM.ingredients&&PM
  return{aime:t>=0.6,sur:Math.round(Math.min(0.85,Math.abs(t-0.6)*2+0.5)*100)/100,source:'moyenne'}}
 function reponseJeu(i,rep,nom){const h=fiche(i),avant=h.etat,c=croyance(i);if(nom)h.nom=nom;
  if(rep==='neutre'){h.jeu='neutre'}else{h.etat=rep;h.quand=new Date().toISOString().slice(0,10);delete h.jeu;if(rep!=='aime')delete h.autoStop;if(rep==='aime'){h.r={};h.j=0}}
- journal('predit',null,{i:i.slice(0,40),p:'jeu',ok:rep==='neutre'?null:((rep==='aime')===c.aime?1:0),src:c.source});sauver();rafraichir();return c}
+ journal('predit',null,{i:i.slice(0,40),p:'jeu',rep,ok:rep==='neutre'?null:((rep==='aime')===c.aime?1:0),src:c.source});sauver();rafraichir();return c}
 root.SRPredit={geste,soupcons,verifier,cibles,croyance,reponseJeu,N,_carte:carte,principaux,famille,etat,memoire:()=>P,_reset:()=>{P={};sauver()}};
 })(typeof window!=='undefined'?window:globalThis);

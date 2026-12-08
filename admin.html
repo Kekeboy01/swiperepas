@@ -125,7 +125,7 @@ async function sugg(){const [L,R]=await Promise.all([rpc('admin_suggestions',{fi
  const sel=$('#sgm');if(sel)sel.onchange=async()=>{await rest('/rest/v1/reglages?cle=eq.suggestions_mode',{method:'PATCH',headers:{'Prefer':'return=minimal'},body:JSON.stringify({valeur:sel.value,maj_le:new Date().toISOString()})});sugg()}}
 /* ---------- 🔮 DAILY PRÉDIT (6.12.8) : Daily devine-t-il juste ? (journal anonyme, rpc admin_predit) ---------- */
 let PRJ=28;
-async function predit(){const D=await rpc('admin_predit',{jours:PRJ})||{};const P=D.paris||[],RE=D.reponses||[],I=D.ingredients||[],V=D.vitesse||{};
+async function predit(){const [D0,G0]=await Promise.all([rpc('admin_predit',{jours:PRJ}),rpc('gouts_ingredients').catch(()=>null)]);const D=D0||{},G=G0||{};const P=D.paris||[],RE=D.reponses||[],I=D.ingredients||[],V=D.vitesse||{};
  const pct=(a,b)=>b?Math.round(100*a/b)+' %':'—',sec=ms=>ms==null?'—':(Math.round(ms/100)/10).toString().replace('.',',')+' s';
  const pn=P.find(x=>x.sorte==='non')||{total:0,justes:0,personnes:0},pa=P.find(x=>x.sorte==='auto')||{total:0,justes:0,personnes:0};const pj=P.find(x=>x.sorte==='jeu')||{total:0,justes:0,personnes:0};
  const nb=k=>((RE.find(x=>x.k===k)||{}).fois)||0;
@@ -139,6 +139,7 @@ async function predit(){const D=await rpc('admin_predit',{jours:PRJ})||{};const 
   <div class="carte" style="flex:1;min-width:150px"><b>⏱️ Vitesse de swipe</b><div>oui : ${sec(V.ms_oui)} · non : ${sec(V.ms_non)}</div><small class="muted">${V.decisions||0} décisions · ${pct(V.eclair||0,V.decisions||0)} en moins de 1,5 s · ${pct(V.hesite||0,V.decisions||0)} au-delà de 8 s</small></div>
  </div></div>
  <div class="carte"><h3>Par aliment</h3><div style="overflow:auto"><table><tr><th>Aliment</th><th>👥</th><th>🎯 paris justes</th><th>🛠️ reconstruits gardés / refusés</th><th>✅ / ❌</th></tr>${I.map(x=>`<tr><td>${esc(x.i)}</td><td>${x.personnes}</td><td>${x.paris?x.justes+'/'+x.paris+' ('+pct(x.justes,x.paris)+')':'—'}</td><td>${x.auto_ok+x.auto_ko?x.auto_ok+' / '+x.auto_ko:'—'}</td><td>${x.confirme} / ${x.infirme}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Pas encore de données : Daily parie après quelques refus du même aliment (4 à 6 selon l’aliment).</td></tr>'}</table></div></div>`;
+ const GL=Object.entries(G).sort((a,b)=>b[1][2]-a[1][2]);page.insertAdjacentHTML('beforeend',`<div class="carte"><h3>🎮 Goûts mesurés par le jeu</h3><p class="muted"><small>Réponses du jeu « Entraîne Daily », par aliment répondu par au moins 5 personnes. Ces chiffres corrigent le profil moyen franco-belge estimé au départ.</small></p><div style="overflow:auto"><table><tr><th>Aliment</th><th>👍 aimé</th><th>👎 pas aimé</th><th>% aimé</th></tr>${GL.map(([i,v])=>`<tr><td>${esc(i)}</td><td>${v[0]}</td><td>${v[1]}</td><td>${pct(v[0],v[0]+v[1])}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">Pas encore assez de joueurs (5 par aliment au moins).</td></tr>'}</table></div></div>`);
  const sel=$('#prj');if(sel)sel.onchange=()=>{PRJ=Number(sel.value);predit()}}
 async function soucis(){const L=await rpc('admin_signalements')||[];const a=L.filter(x=>!x.traite);
  page.innerHTML=`<div class="carte"><h3>🐞 ${a.length} souci(s) à regarder · ${L.length} au total</h3><p class="muted"><small>Envoyés depuis l’app (Profil → Aide → Signaler un souci). Coche quand c’est réglé.</small></p>
