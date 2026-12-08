@@ -96,6 +96,17 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.12.10 (09/12/2026) — « Entraîne Daily » avec de vrais plats
+- Demande de Jérémy (6/10 à sa première partie d'aliments) : il imaginait le jeu en swipant des recettes, Daily cherchant lui-même ce qu'il aime ou pas.
+- Nouveau mode « 🍽️ Jouer avec des plats » (js/jeu-daily.js), mis en avant dans le jeu :
+  - 10 plats autorisés pour la personne (allergies, régime, matériel), avec photo et aliments principaux. Avant chaque plat, Daily parie « tu le gardes » ou « tu le passes » (goûts appris + ce qu'il croit des aliments).
+  - **Enquête** : après un refus, Daily choisit un plat qui garde UN aliment du plat refusé et change le reste (« Je teste les champignons : tu as passé un plat qui en contenait »). Refusé encore, le suspect est trouvé ; gardé, il est innocenté. Les aliments souvent pas aimés sont testés en premier, et un refus déjà expliqué par un aliment trouvé ne rend pas suspects les autres aliments du plat.
+  - Sans suspect, Daily explore une autre famille de plats et des aliments clivants qu'il connaît mal chez la personne.
+  - Fin : score, record, puis « 🔎 Ce que Daily a trouvé » (aliments passés 2 fois et jamais gardés) à confirmer par Oui / Non, et le tableau J'aime / Je n'aime pas.
+- Chaque swipe du jeu nourrit le moteur de goût et Daily Prédit comme un swipe normal. Le journal anonyme reçoit seulement le résultat du pari (predit p=jeu_plat). Admin : la carte 🎮 montre aussi le taux sur les plats.
+- Test avec un joueur simulé qui n'aime pas les champignons : trouvés en 5 à 9 plats sur 3 parties.
+- Cache `swipe-repas-7120-beta`, jeu-daily.js `?v=7120`.
+
 ## 6.12.9 (09/12/2026) — jeu « Entraîne Daily » dans le profil
 - Demande de Jérémy : un jeu dans le profil pour entraîner le moteur (Daily prédit si on aime un aliment), avec à la fin un tableau J'aime / Je n'aime pas de tous les aliments, où l'on corrige ce qui est faux. Anonyme, ça aide seulement le moteur.
 - Règles (js/jeu-daily.js) :
