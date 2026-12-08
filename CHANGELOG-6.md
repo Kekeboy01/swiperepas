@@ -96,6 +96,13 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.11.2 (08/12/2026) — assemblage en coulisses, bouton « Ne vous convient pas ? »
+- Décision de Jérémy : l'utilisateur ne voit plus ce que fait le moteur. Plus de carte « Assemblé pour toi », plus de liste « Adaptée pour toi par le moteur » ni de ligne « Adapté pour toi » au swipe, sur toutes les recettes (seul l'avertissement allergie reste).
+- Lien discret « Voir la recette originale » sur toute recette modifiée (et « Revenir à ma version »). Pour un plat assemblé, l'originale = le plat tel qu'écrit (choix classiques, sans profil).
+- Un lien discret « Ne vous convient pas ? » sous le titre : on choisit ce qui ne convient pas (viande, accompagnement, légume, sauce), puis une option parmi les vignettes ; la fiche, les kcal, les étapes et les courses se mettent à jour. « Revenir à la recette de départ » annule les choix.
+- Toucher l'ingrédient principal d'un élément (ex. pommes de terre) ouvre directement ce choix.
+- Cache `swipe-repas-6999-beta`, fichiers `?v=6999`.
+
 ## 6.11.1 (08/12/2026) — versions sans four, plus d'accompagnements, choix en vignettes
 - Sans four, les plats assemblés ne disparaissent pas : vol-au-vent en garniture seule (sans couvercle feuilleté), poulet à la cocotte et compote, nuggets à la poêle ou au air fryer (n° 5644 à 5647). Un plat qui n'aurait vraiment aucune version faisable avec le matériel est retiré du swipe (aucun aujourd'hui).
 - Accompagnements en plus : frites au four, frites au air fryer, purée maison (n° 5648 à 5650). En « plus léger », les potatoes restent prioritaires (à 10 kcal près, l'ordre de la table décide).
