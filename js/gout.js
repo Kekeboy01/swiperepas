@@ -154,8 +154,17 @@ function apprendreHist(){const H=S.hist||[];if(!H.length)return;M.hv=M.hv||{};le
   else episode(r,v,'cuisine',false);
   M.hv[k]=n;ch=true}
  if(ch){const K=Object.keys(M.hv);if(K.length>200)for(const k of K.slice(0,K.length-200))delete M.hv[k];sauver()}}
-const render0=root.render;root.render=function(){try{apprendreHist()}catch(e){}try{const L=S.saved||[];if(L.length<vus)vus=L.length;if(L.length>vus){for(const x of L.slice(vus)){const r=S.recipes[x.id];if(r&&x.type==='meal'){episode(r,1,'swipe',true);M.gardes=(M.gardes||[]).concat([r[1]]).slice(-30);sauver()}}vus=L.length}}catch(e){}return render0.apply(this,arguments)};
-if(typeof root.refuseSimilar==='function'){const rf=root.refuseSimilar;root.refuseSimilar=function(r){try{const p=S.phases&&S.phases[S.phaseIndex];if(!p||p.type==='meal'){phaseCourante();episode(r,-0.6,'swipe',true)}}catch(e){}return rf.apply(this,arguments)}}
+/* 6.12.8 : VITESSE DE SWIPE — un geste net compte plus, une longue hésitation moins (tout reste sur le téléphone).
+   < 1,5 s : ×1,3 (décision évidente) · 1,5 à 8 s : ×1 · > 8 s : ×0,7 (hésitation). Fiche ouverte avant de décider : ×1 (on lisait).
+   Au-delà de 60 s, l'app a sans doute été laissée ouverte : pas de mesure. */
+let CARTE={k:null,t:0,fiche:false};const VIT={};
+function vitesse(dt,fiche){if(fiche||!(dt>0)||dt>60000)return 1;return dt<1500?1.3:dt>8000?0.7:1}
+function suivreCarte(){if(S.view!=='swipe'||!Array.isArray(S.deck))return;const r=S.deck[S.deckIndex];if(!r)return;if(r[1]!==CARTE.k)CARTE={k:r[1],t:Date.now(),fiche:false};if(S.modal!=null)CARTE.fiche=true}
+try{const app0=root.document.getElementById('app');if(app0)app0.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!b.dataset||b.dataset.swipe===undefined)return;
+ const r=S.deck&&S.deck[S.deckIndex];if(r&&r[1]===CARTE.k){VIT[r[1]]=vitesse(Date.now()-CARTE.t,CARTE.fiche);M.vit=M.vit||{n:0,eclair:0,hesite:0};M.vit.n++;if(VIT[r[1]]>1)M.vit.eclair++;if(VIT[r[1]]<1)M.vit.hesite++}},true)}catch(e){}
+const facteur=r=>{const f=VIT[r&&r[1]]||1;if(r)delete VIT[r[1]];return f};
+const render0=root.render;root.render=function(){try{suivreCarte()}catch(e){}try{apprendreHist()}catch(e){}try{const L=S.saved||[];if(L.length<vus)vus=L.length;if(L.length>vus){for(const x of L.slice(vus)){const r=S.recipes[x.id];if(r&&x.type==='meal'){episode(r,1*facteur(r),'swipe',true);M.gardes=(M.gardes||[]).concat([r[1]]).slice(-30);sauver()}}vus=L.length}}catch(e){}return render0.apply(this,arguments)};
+if(typeof root.refuseSimilar==='function'){const rf=root.refuseSimilar;root.refuseSimilar=function(r){try{const p=S.phases&&S.phases[S.phaseIndex];if(!p||p.type==='meal'){phaseCourante();episode(r,-0.6*facteur(r),'swipe',true)}}catch(e){}return rf.apply(this,arguments)}}
 /* 6.12.7 : en découverte, le paquet commence par les plats repères encore jamais vus, une famille chacun */
 if(typeof root.phasePool==='function'){const pp=root.phasePool;root.phasePool=function(p){const a=pp.apply(this,arguments);
  try{if(!Array.isArray(a)||!p||p.type!=='meal'||!enDecouverte())return a;const REP=reperes();if(!REP||!REP.size)return a;
