@@ -266,6 +266,15 @@ def verifier_actives(cat, table, rap):
             liste, _ = lire_ingredients(ligne[4])
             if not ligne[11].get("variante_de"):
                 signatures[frozenset(n for n, *_ in liste)].append(i)
+        cuissons = ligne[11].get("cuissons")
+        if cuissons is not None:
+            ok = isinstance(cuissons, list) and len(cuissons) >= 2 and all(
+                isinstance(c, dict) and c.get("id") and c.get("label") and est_nombre(c.get("temps"))
+                and isinstance(c.get("etapes"), list) and c["etapes"]
+                and all(isinstance(e, dict) and isinstance(e.get("text"), str) and e["text"].strip() for e in c["etapes"])
+                for c in cuissons)
+            if not ok:
+                rap.erreur("cuissons", "méta.cuissons : au moins 2 cuissons, chacune avec id, label, temps et étapes ({text, timer})", i, ligne[1])
         if isinstance(ligne[1], str) and ligne[1].strip():
             titres[normaliser(ligne[1])].append(i)
             titres_actifs.add(ligne[1])

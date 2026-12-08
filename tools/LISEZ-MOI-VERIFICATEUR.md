@@ -30,6 +30,7 @@ Sur GitHub, il tourne tout seul (onglet Actions) à chaque envoi ou PR qui touch
 | ingredients | chaque ingrédient existe dans `ingredients.json`, avec une unité convertible en grammes |
 | nutrition | kcal, protéines, glucides, lipides = le calcul de l'app (tolérance : 15 kcal ou 8 %, 3 g ou 15 %) |
 | doublon | deux recettes actives n'ont pas le même titre (majuscules, accents, ponctuation ignorés) |
+| cuissons | `méta.cuissons` bien formé : au moins 2 cuissons, chacune avec id, label, temps et étapes |
 | sauces | chaque sauce de `méta.sauces` existe et est active |
 
 Les recettes en quarantaine ne sont contrôlées que pour leur place et leur structure.
