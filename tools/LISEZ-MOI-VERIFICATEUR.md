@@ -31,12 +31,13 @@ Sur GitHub, il tourne tout seul (onglet Actions) à chaque envoi ou PR qui touch
 | nutrition | kcal, protéines, glucides, lipides = le calcul de l'app (tolérance : 15 kcal ou 8 %, 3 g ou 15 %) |
 | doublon | deux recettes actives n'ont pas le même titre (majuscules, accents, ponctuation ignorés) |
 | sauces | chaque sauce de `méta.sauces` existe et est active |
+| substitutions | chaque composant de `data/substitutions.json` existe et est actif ; chaque place d'un plat type (`méta.plat_type`) renvoie à un groupe de la table |
 
 Les recettes en quarantaine ne sont contrôlées que pour leur place et leur structure.
 
 ## Ce qui est un avertissement
 
-Kcal par portion hors 60 à 1 100 pour un plat, temps hors 3 à 300 min, `portions` différent de 4 sans `entier` (l'app lit alors les quantités comme pour 4), étapes très courtes, mêmes ingrédients qu'une autre recette active (quasi-doublon), recette sortie de quarantaine.
+Kcal par portion hors 60 à 1 100 pour un plat, temps hors 3 à 300 min, `portions` différent de 4 sans `entier` (l'app lit alors les quantités comme pour 4), étapes très courtes, mêmes ingrédients qu'une autre recette active (quasi-doublon ; pas pour deux composants du même groupe de substitution, comme les potatoes au four et au air fryer), recette sortie de quarantaine.
 
 ## Tests
 

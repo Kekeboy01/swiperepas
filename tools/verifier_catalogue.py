@@ -34,6 +34,7 @@ qu'une autre recette active, recette sortie de quarantaine.
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -42,6 +43,7 @@ from collections import defaultdict
 
 CHEMIN_CATALOGUE = "data/recettes.json"
 CHEMIN_INGREDIENTS = "data/ingredients.json"
+CHEMIN_SUBSTITUTIONS = "data/substitutions.json"
 
 NB_CHAMPS = 12
 # Tolérance nutrition : on accepte l'écart d'arrondi, pas une erreur de calcul.
@@ -253,7 +255,8 @@ def verifier_nutrition(i, ligne, table, rap, champs_ok):
             rap.avert("bornes", f"{calc[0]} kcal par portion, inhabituel pour un plat", i, t)
 
 
-def verifier_actives(cat, table, rap):
+def verifier_actives(cat, table, rap, groupe_de=None):
+    groupe_de = groupe_de or {}
     titres = defaultdict(list)
     signatures = defaultdict(list)
     titres_actifs = set()
@@ -275,6 +278,9 @@ def verifier_actives(cat, table, rap):
                 autres = ", ".join(f"n° {j}" for j in nums if j != i)
                 rap.erreur("doublon", f"même titre qu'une autre recette active ({autres})", i, cat[i][1])
     for nums in signatures.values():
+        # deux composants du même groupe de substitution (ex. potatoes au four / au air fryer) : voulu
+        if len({groupe_de.get(cat[i][1]) for i in nums}) == 1 and groupe_de.get(cat[nums[0]][1]):
+            continue
         if len(nums) > 1:
             for i in nums:
                 autres = ", ".join(f"n° {j}" for j in nums if j != i)
@@ -378,11 +384,47 @@ def ecrire_markdown(chemin, rap, stats, resume):
         f.write("\n".join(lignes) + "\n")
 
 
-def verifier(cat, table, ref=None):
+def verifier_substitutions(cat, subs, rap):
+    """Table de substitution (data/substitutions.json) et plats types (méta.plat_type)."""
+    groupes = (subs or {}).get("groupes") or {}
+    actives = {l[1] for l in cat if ligne_valide(l) and est_active(l)}
+    for nom, g in groupes.items():
+        opts = g.get("options") or []
+        if not opts:
+            rap.erreur("substitutions", f"groupe « {nom} » sans option")
+        for o in opts:
+            if o.get("titre") not in actives:
+                rap.erreur("substitutions", f"groupe « {nom} » : composant « {o.get('titre')} » introuvable parmi les recettes actives")
+            if not isinstance(o.get("equip", []), list):
+                rap.erreur("substitutions", f"groupe « {nom} » : « equip » doit être une liste ({o.get('titre')})")
+    for i, ligne in enumerate(cat):
+        if not ligne_valide(ligne) or not est_active(ligne):
+            continue
+        pt = meta_de(ligne).get("plat_type")
+        if pt is None:
+            continue
+        places = pt.get("places") if isinstance(pt, dict) else None
+        if not places:
+            rap.erreur("substitutions", "méta.plat_type sans places", i, ligne[1])
+            continue
+        roles = {p.get("role") for p in places}
+        for p in places:
+            if p.get("groupe") not in groupes:
+                rap.erreur("substitutions", f"place « {p.get('role')} » : groupe « {p.get('groupe')} » absent de substitutions.json", i, ligne[1])
+        for champ in ("titre", "service"):
+            for r in re.findall(r"\{(\w+)\}", str(pt.get(champ, ""))):
+                if r not in roles:
+                    rap.erreur("substitutions", f"plat_type.{champ} cite « {{{r}}} », qui n'est pas une place", i, ligne[1])
+
+
+def verifier(cat, table, ref=None, subs=None):
     rap = Rapport()
     resume = None
     if verifier_structure(cat, rap):
-        verifier_actives(cat, table, rap)
+        groupe_de = {o.get("titre"): nom for nom, g in ((subs or {}).get("groupes") or {}).items() for o in g.get("options") or []}
+        verifier_actives(cat, table, rap, groupe_de)
+        if subs is not None:
+            verifier_substitutions(cat, subs, rap)
         verifier_quarantaine(cat, rap)
         if ref is not None:
             resume = comparer_reference(cat, ref, rap)
@@ -396,6 +438,8 @@ def main(argv=None):
     p = argparse.ArgumentParser(description="Vérifie data/recettes.json.")
     p.add_argument("--catalogue", default=CHEMIN_CATALOGUE)
     p.add_argument("--ingredients", default=CHEMIN_INGREDIENTS)
+    p.add_argument("--substitutions", default=None,
+                   help="table de substitution (défaut : data/substitutions.json à côté du catalogue, si elle existe)")
     g = p.add_mutually_exclusive_group()
     g.add_argument("--reference")
     g.add_argument("--git")
@@ -416,7 +460,9 @@ def main(argv=None):
         print("La référence n'est pas un tableau JSON.", file=sys.stderr)
         return 2
 
-    rap, resume = verifier(cat, table, ref)
+    chemin_subs = a.substitutions or os.path.join(os.path.dirname(os.path.abspath(a.catalogue)), "substitutions.json")
+    subs = charger_json(chemin_subs, "la table de substitution") if os.path.exists(chemin_subs) else None
+    rap, resume = verifier(cat, table, ref, subs)
     lignes = cat if isinstance(cat, list) else []
     actives = sum(1 for l in lignes if ligne_valide(l) and est_active(l))
     stats = {"lignes": len(lignes), "actives": actives, "quarantaine": len(lignes) - actives}

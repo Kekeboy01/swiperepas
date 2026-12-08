@@ -1,0 +1,35 @@
+{
+  "version": "SUBSTITUTIONS_COMPOSANTS_0.1",
+  "note": "Table de substitution des composants. Chaque groupe liste des recettes (par titre exact) qui peuvent remplir la même place dans un plat type. La première option est le choix classique. equip = il faut au moins un de ces appareils. leger = option à préférer quand la personne veut manger plus léger.",
+  "groupes": {
+    "steak_boeuf": {
+      "label": "Viande",
+      "options": [
+        {"titre": "Steak de bœuf à la poêle", "nom": "Steak", "article": "le steak", "equip": ["plaques"]},
+        {"titre": "Steak de bœuf sans matière grasse", "nom": "Steak", "article": "le steak", "equip": ["plaques"], "leger": true}
+      ]
+    },
+    "frites": {
+      "label": "Accompagnement",
+      "options": [
+        {"titre": "Frites maison", "nom": "frites", "article": "les frites", "equip": ["friteuse", "plaques"]},
+        {"titre": "Potatoes maison au four", "nom": "potatoes", "article": "les potatoes", "equip": ["four"], "leger": true},
+        {"titre": "Potatoes maison au air fryer", "nom": "potatoes", "article": "les potatoes", "equip": ["air fryer"], "leger": true}
+      ]
+    },
+    "salade_verte": {
+      "label": "Légume",
+      "options": [
+        {"titre": "Salade verte vinaigrette", "nom": "salade", "article": "la salade", "equip": []},
+        {"titre": "Salade verte vinaigrette légère", "nom": "salade", "article": "la salade", "equip": [], "leger": true}
+      ]
+    },
+    "sauce_poivre": {
+      "label": "Sauce",
+      "options": [
+        {"titre": "Sauce au poivre", "nom": "sauce au poivre", "article": "la sauce au poivre", "equip": ["plaques"]},
+        {"titre": "Sauce au poivre allégée", "nom": "sauce au poivre allégée", "article": "la sauce au poivre allégée", "equip": ["plaques"], "leger": true}
+      ]
+    }
+  }
+}
