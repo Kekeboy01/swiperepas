@@ -96,10 +96,12 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
-## 6.9.9 (08/12/2026) — relecture des recettes synthétiques : lot 2 (n° 203 à 411)
-- 200 recettes relues avec `tools/relecture/` (mêmes règles que le lot 1) : 171 corrigées, 27 bonnes telles quelles, 2 en quarantaine (« … et tomates à la sauce tomate »). Aucune ligne retirée, aucun numéro déplacé.
-- Sauce tomate faite à part (39), poêle mise à chauffer avant le curry (32), plats au four (14), ail oublié (13), portions de légumes (89), phrases (accords, parenthèses, quinoa, températures).
-- Les 198 recettes relues passent au statut `relue_auto`. Vérificateur : 0 erreur. Cache `swipe-repas-6990-beta`. Rapport : `tools/relecture/corrections/lot-02.md`.
+## 6.9.9 (08/12/2026) — relecture des recettes synthétiques : lots 2 à 15 (fin)
+- Les 2 603 dernières recettes synthétiques relues avec `tools/relecture/` (mêmes règles que le lot 1) : 2 227 corrigées, 321 bonnes telles quelles, 55 en quarantaine (« … et tomates à la sauce tomate »). Aucune ligne retirée, aucun numéro déplacé (5 619 lignes).
+- Avec le lot 1, les 2 803 synthétiques sont toutes relues : 2 743 au statut `relue_auto`, 60 en quarantaine.
+- Corrections : portions de légumes (1 120, nutrition et version allégée recalculées), parenthèses de modèle (1 051), accords (767), quinoa (525), poêle mise à chauffer avant le curry (379), sauce tomate faite à part (364), ail oublié (269), légumes au four (243), saucisses (164), consignes de poêle sur des plats au four (175), tomates rôties (43).
+- Boissons (n° 4500, 4750) réécrites : l'eau détox s'infuse en carafe au lieu d'être mixée, le smoothie ne demande plus de « laver le yaourt ».
+- Vérificateur : 0 erreur. Cache `swipe-repas-6990-beta`. Un rapport par lot dans `tools/relecture/corrections/`.
 
 ## 6.9.8 (08/12/2026) — relecture des recettes synthétiques : lot 1 (n° 0 à 202)
 - Nouvel outil `tools/relecture/` : le relecteur produit un fichier de corrections par lot de 200 recettes, un seul script l'applique au catalogue, le vérificateur contrôle. Voir `tools/relecture/LISEZ-MOI.md`.
