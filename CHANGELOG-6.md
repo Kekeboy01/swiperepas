@@ -96,6 +96,12 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.12.3 (08/12/2026) — les refus sont retenus d'une semaine à l'autre
+- Point 3 de l'analyse du moteur : un refus ne comptait que pendant la semaine en cours (au journal, le même plat était refusé jusqu'à 3 fois).
+- Chaque refus est gardé sur le téléphone (localStorage sr517_refus, par titre, 500 au plus) : un plat refusé ne revient pas avant 7 jours, refusé 2 fois pas avant 30 jours. S'il ne reste pas assez de plats, les refusés reviennent en fin de paquet.
+- Les quasi-jumeaux d'un plat refusé dans les 14 derniers jours (même famille, même protéine) passent derrière.
+- Cache `swipe-repas-7040-beta`, app.js `?v=7040`.
+
 ## 6.12.2 (08/12/2026) — le matériel filtre tout le catalogue
 - Point 2 de l'analyse du moteur : le matériel ne servait qu'aux plats assemblés. Il filtre maintenant toutes les recettes (allowedBase → equipOk dans js/app.js), comme décidé par Jérémy (matériel = filtre dur).
 - Sans four ni air fryer : plus aucun plat qui se cuit au four (504 plats retirés du swipe, des idées de Daily et de la recherche).
