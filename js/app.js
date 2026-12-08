@@ -353,7 +353,12 @@ return `<h1>📅 Ma semaine</h1><div class="n-dots">${Q.map((x,i)=>`<span class=
 // - le deck alterne les familles (haché, boulettes, saucisses, poisson, gratin, curry…) au lieu de 10 variantes du même plat ;
 // - quand on refuse un plat, ceux qui lui ressemblent (même protéine, même famille) passent en fin de deck.
 const isPotage=r=>{const t=norm(r[1]),g=norm(r[3]);return /^(veloute|potage|soupe|creme de|bortsch)/.test(t)||g.split(',').some(x=>x==='veloute'||x==='potage')};
-const allowedBase=r=>!(r&&r[11]&&r[11].quarantaine)&&!allergyHit(r)&&dietOk(r);
+const allowedBase=r=>!(r&&r[11]&&r[11].quarantaine)&&!allergyHit(r)&&dietOk(r)&&equipOk(r);
+/* 6.12.2 — matériel = filtre dur (décision de Jérémy) : sans four, pas de plat qui se cuit au four ; avec un air fryer,
+   on garde les plats en morceaux (cuisses, pois chiches rôtis, papillotes…), pas les gratins, tartes, gâteaux, rôtis entiers. */
+const _fourCache=new WeakMap(),FOUR_RE=/\bfour\b|enfourn|prechauff/,AIR_NON=/gratin|lasagne|tarte|quiche|pizza|cake|gateau|clafoutis|crumble|muffin|cookie|brownie|hachis|parmentier|moussaka|roti\b|pain de viande|farci|enchilada|en croute|feuillete|tourte|souffle|flan/;
+function needsOven(r){if(!r)return false;if(_fourCache.has(r))return _fourCache.get(r);const m=r[11]||{},t=norm(Array.isArray(m.steps)?m.steps.map(x=>x&&x.text||'').join(' '):String(r[5]||''));const v=FOUR_RE.test(t)&&!/micro.?ondes/.test(t);_fourCache.set(r,v);return v}
+function equipOk(r){const eq=(state.profile&&state.profile.equipment||[]).map(norm);if(!eq.length||eq.some(e=>e.includes('four')))return true;const m=(r&&r[11])||{};if(m.assemblage||m.plat_type)return true;if(!needsOven(r))return true;return eq.some(e=>/air ?fryer/.test(e))&&!AIR_NON.test(norm(r[1]))}
 function deckKey(r){const m=meta(r);if(m.famille)return m.famille;if(m.form)return m.form==='vegetarien'?'veg|'+protKey(r):m.form;return m.base_id||norm(r[1]).split(/[ ,]/)[0]}
 function protKey(r){const n=String(r[4]||'').split('|')[0].split(';')[0];return norm(n)}
 function varietyOrder(a){const g=new Map();for(const r of a.sort(()=>Math.random()-.5)){const k=deckKey(r);if(!g.has(k))g.set(k,[]);g.get(k).push(r)}const groups=[...g.values()].sort(()=>Math.random()-.5),out=[];let left=true;while(left){left=false;for(const x of groups){if(x.length){out.push(x.shift());left=true}}}return out}
