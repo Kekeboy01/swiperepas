@@ -96,6 +96,11 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.9.9 (08/12/2026) — relecture des recettes synthétiques : lot 2 (n° 203 à 411)
+- 200 recettes relues avec `tools/relecture/` (mêmes règles que le lot 1) : 171 corrigées, 27 bonnes telles quelles, 2 en quarantaine (« … et tomates à la sauce tomate »). Aucune ligne retirée, aucun numéro déplacé.
+- Sauce tomate faite à part (39), poêle mise à chauffer avant le curry (32), plats au four (14), ail oublié (13), portions de légumes (89), phrases (accords, parenthèses, quinoa, températures).
+- Les 198 recettes relues passent au statut `relue_auto`. Vérificateur : 0 erreur. Cache `swipe-repas-6990-beta`. Rapport : `tools/relecture/corrections/lot-02.md`.
+
 ## 6.9.8 (08/12/2026) — relecture des recettes synthétiques : lot 1 (n° 0 à 202)
 - Nouvel outil `tools/relecture/` : le relecteur produit un fichier de corrections par lot de 200 recettes, un seul script l'applique au catalogue, le vérificateur contrôle. Voir `tools/relecture/LISEZ-MOI.md`.
 - Lot 1 : 200 recettes relues, 170 corrigées, 25 bonnes telles quelles, 5 en quarantaine (« … et tomates à la sauce tomate », redondant). Aucune ligne retirée, aucun numéro déplacé (5 619 lignes).
