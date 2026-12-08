@@ -97,7 +97,7 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
 ## 6.9.5 (08/12/2026) — relecture des recettes de poisson, plats et fêtes (n° 5434 à 5557)
-- Relecture des 124 recettes proposées entre le 29/11 et le 01/12 : 30 lignes corrigées, aucune ligne retirée, aucun numéro déplacé.
+- Relecture des 124 recettes proposées entre le 29/11 et le 01/12 : 30 lignes corrigées, aucune ligne retirée, aucun numéro déplacé (5 619 lignes).
 - Moules marinières (5533) : 1 kg de moules par personne. Dans `data/ingredients.json`, les valeurs des moules sont ramenées au poids avec coquilles (part comestible ≈ 25 %) : 520 kcal par portion au lieu de 700 (seule recette avec des moules).
 - Pizza margherita (5508) : le basilic s'ajoute à la sortie du four (l'étape était placée avant la cuisson).
 - Cabillaud au four, citron et pommes de terre rôties (5434) : quasi-doublon de la n° 5177, mise en quarantaine à sa place (`doublon_proche`, allégée comme en 6.9.2).
@@ -106,6 +106,10 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Tag `leger` retiré de 5486 et 5518. Trois titres ajustés pour coller à la recette : 5442 (tomates), 5468 (rillettes de maquereau), 5526 (thym). Phrases reprises : 5450, 5495, 5529, 5535, 5538, 5542, 5550.
 - Non corrigé : 5444 (lait de pochage) et 5534 (graisse du magret jetée) gardent des calories un peu hautes, la table ne sait pas compter ce qu'on jette.
 - Tests t8 89/89 et t12 inchangés. Cache `swipe-repas-6950-beta`.
+
+## 6.9.4 (08/12/2026) — desserts, midis, entrées : lot 2
+- 29 recettes ajoutées en fin de catalogue (n° 5590 à 5618, statut propose, à relire) : 12 desserts (dont galette des rois, crème caramel, tarte aux fraises), 7 midis, 10 entrées dont 4 soupes taguées `potage` (le créneau soupe passe de 25 à 29 recettes). Uniquement des ingrédients déjà dans `data/ingredients.json` ; aucun doublon de titre actif.
+- Aucune ligne retirée, aucun numéro déplacé. Cache `swipe-repas-6940-beta`.
 
 ## 6.9.3 (08/12/2026) — desserts, midis, entrées : lot 1 et tags
 - 32 recettes ajoutées en fin de catalogue (n° 5558 à 5589, statut propose, à relire) : 12 desserts, 10 midis (boîte à lunch, froids ou rapides), 10 entrées dont 6 soupes. Uniquement des ingrédients déjà dans `data/ingredients.json` : nutrition et liste de courses calculées par l'app. Aucun doublon de titre actif.
