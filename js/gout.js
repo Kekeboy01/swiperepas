@@ -73,7 +73,14 @@ function bonusZones(r){const f=traits(r),co=M.co||{};let z=0;
    plus la personne swipe, plus SES goûts prennent le dessus (le profil type s'efface trait par trait). */
 let PT=null,PTlu=0;
 /* 6.12.7 : tant que le serveur a peu de données, on part du profil moyen franco-belge (data/profil-moyen.json), additionné au profil type */
-let SEED=null;try{fetch('./data/profil-moyen.json?v=7080').then(x=>x.json()).then(j=>{SEED=j;root.SRProfilMoyen=j;PTlu=0}).catch(()=>{})}catch(e){}
+let SEED=null;try{fetch('./data/profil-moyen.json?v=7111').then(x=>x.json()).then(j=>{SEED=j;root.SRProfilMoyen=j;PTlu=0;communaute()}).catch(()=>{})}catch(e){}
+/* 6.12.9 : les vraies réponses du jeu « Entraîne Daily » (agrégées sur le serveur, 5 personnes au moins par aliment) corrigent
+   le taux estimé : taux = (estimation × 10 + aimé) / (10 + aimé + pas aimé). Gardé un jour sur le téléphone (hors connexion). */
+function melanger(G){const I=SEED&&SEED.ingredients;if(!I||!G)return;SEED.mesure=G;if(!(SEED.regles&&SEED.regles.appliquer_communaute))return;   /* décision de Jérémy (09/12) : on reste sur le profil de base pour l'instant, les mesures sont seulement affichées */
+ for(const[i,v]of Object.entries(G)){const a=+v[0]||0,n=+v[1]||0,t=I[i]!=null?I[i]:0.8;I[i]=Math.round(((t*10+a)/(10+a+n))*100)/100;SEED.mesure[i]=v}}
+function communaute(){const K='deliswipe_gouts_ing';try{const c=JSON.parse(root.localStorage.getItem(K)||'null');if(c&&Date.now()-c.t<864e5){melanger(c.g);return}}catch(e){}
+ try{const PUB='sb_publishable_m7z5qaPnCa9Zj-JHiomJrQ_W7cIfKuq';fetch('https://vpgmogaauycrozgitxnw.supabase.co/rest/v1/rpc/gouts_ingredients',{method:'POST',headers:{apikey:PUB,Authorization:'Bearer '+PUB,'Content-Type':'application/json'},body:'{}'})
+  .then(r=>r.ok?r.json():null).then(g=>{if(g&&typeof g==='object'){melanger(g);try{root.localStorage.setItem(K,JSON.stringify({t:Date.now(),g}))}catch(e){}}}).catch(()=>{})}catch(e){}}
 function profilType(){if(Date.now()-PTlu>60000){PTlu=Date.now();let srv=null;try{srv=root.SRCollectif?root.SRCollectif.profil():null}catch(e){srv=null}
   if(SEED&&SEED.traits){const T={};for(const[k,v]of Object.entries(SEED.traits))T[k]=v.slice();if(srv&&srv.traits)for(const[k,v]of Object.entries(srv.traits)){const x=T[k]||[0,0];T[k]=[x[0]+(v[0]||0),x[1]+(v[1]||0)]}PT=Object.assign({},srv||{},{traits:T})}else PT=srv}
  return PT}

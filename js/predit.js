@@ -107,5 +107,14 @@ function verifier(i,r,oui){const h=fiche(i),avant=h.etat;
  if(oui){h.etat='naime';h.quand=new Date().toISOString().slice(0,10);journal('raison',r,{k:'predit_confirme',i:i.slice(0,40),avant,par:'bande'})}
  else{h.f++;if(r&&r[1])delete h.r[r[1]];majEtat(i);journal('raison',r,{k:'predit_infirme',i:i.slice(0,40),avant,par:'bande'})}
  sauver();rafraichir()}
-root.SRPredit={geste,soupcons,verifier,cibles,_carte:carte,principaux,famille,etat,memoire:()=>P,_reset:()=>{P={};sauver()}};
+/* ---------- 6.12.9 : le jeu « Entraîne Daily » (js/jeu-daily.js) ---------- */
+function croyance(i){const h=P[i],PM=root.SRProfilMoyen,t=PM&&PM.ingredients&&PM.ingredients[i]!=null?PM.ingredients[i]:0.8;
+ if(h){if(h.etat==='aime')return{aime:true,sur:1,source:'toi'};if(['naime','evite'].includes(h.etat))return{aime:false,sur:1,source:'toi'};
+  if(['eviter','demander'].includes(h.etat))return{aime:false,sur:0.75,source:'swipes'};
+  const r=Object.keys(h.r||{}).length,a=Object.keys(h.a||{}).length;if(r+a>=3){const x=(a+1)/(r+a+2);return{aime:x>=0.5,sur:Math.min(0.9,Math.abs(x-0.5)*2+0.3),source:'swipes'}}}
+ return{aime:t>=0.6,sur:Math.round(Math.min(0.85,Math.abs(t-0.6)*2+0.5)*100)/100,source:'moyenne'}}
+function reponseJeu(i,rep,nom){const h=fiche(i),avant=h.etat,c=croyance(i);if(nom)h.nom=nom;
+ if(rep==='neutre'){h.jeu='neutre'}else{h.etat=rep;h.quand=new Date().toISOString().slice(0,10);delete h.jeu;if(rep!=='aime')delete h.autoStop;if(rep==='aime'){h.r={};h.j=0}}
+ journal('predit',null,{i:i.slice(0,40),p:'jeu',rep,ok:rep==='neutre'?null:((rep==='aime')===c.aime?1:0),src:c.source});sauver();rafraichir();return c}
+root.SRPredit={geste,soupcons,verifier,cibles,croyance,reponseJeu,N,_carte:carte,principaux,famille,etat,memoire:()=>P,_reset:()=>{P={};sauver()}};
 })(typeof window!=='undefined'?window:globalThis);
