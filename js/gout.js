@@ -73,7 +73,7 @@ function bonusZones(r){const f=traits(r),co=M.co||{};let z=0;
    plus la personne swipe, plus SES goûts prennent le dessus (le profil type s'efface trait par trait). */
 let PT=null,PTlu=0;
 /* 6.12.7 : tant que le serveur a peu de données, on part du profil moyen franco-belge (data/profil-moyen.json), additionné au profil type */
-let SEED=null;try{fetch('./data/profil-moyen.json?v=7080').then(x=>x.json()).then(j=>{SEED=j;root.SRProfilMoyen=j;PTlu=0}).catch(()=>{})}catch(e){}
+let SEED=null;try{fetch('./data/profil-moyen.json?v=7100').then(x=>x.json()).then(j=>{SEED=j;root.SRProfilMoyen=j;PTlu=0}).catch(()=>{})}catch(e){}
 function profilType(){if(Date.now()-PTlu>60000){PTlu=Date.now();let srv=null;try{srv=root.SRCollectif?root.SRCollectif.profil():null}catch(e){srv=null}
   if(SEED&&SEED.traits){const T={};for(const[k,v]of Object.entries(SEED.traits))T[k]=v.slice();if(srv&&srv.traits)for(const[k,v]of Object.entries(srv.traits)){const x=T[k]||[0,0];T[k]=[x[0]+(v[0]||0),x[1]+(v[1]||0)]}PT=Object.assign({},srv||{},{traits:T})}else PT=srv}
  return PT}

@@ -96,6 +96,16 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.12.9 (09/12/2026) — jeu « Entraîne Daily » dans le profil
+- Demande de Jérémy : un jeu dans le profil pour entraîner le moteur (Daily prédit si on aime un aliment), avec à la fin un tableau J'aime / Je n'aime pas de tous les aliments, où l'on corrige ce qui est faux. Anonyme, ça aide seulement le moteur.
+- Règles (js/jeu-daily.js) :
+  - partie de 10 aliments ; Daily annonce son pari et sa confiance, puis on répond J'aime, Je n'aime pas ou Ça dépend ; Daily marque un point s'il a vu juste ;
+  - les aliments dont Daily est le moins sûr d'abord (ceux qu'il soupçonne d'après les swipes, puis les plus clivants) ; jamais d'allergène ; un aliment répondu n'est plus reposé ;
+  - « Daily chauffe 🔥 » après 3 bonnes réponses d'affilée ; record gardé sur le téléphone.
+- Tableau : deux colonnes J'aime / Je n'aime pas avec les 75 aliments du jeu (liste dans data/profil-moyen.json, clé « jeu »). ✓ = réponse donnée, italique = supposition. Toucher un aliment le change de colonne.
+- Les réponses alimentent Daily Prédit (SRPredit.reponseJeu, croyance) : un « Je n'aime pas » fait reconstruire les plats sans cet aliment, un « J'aime » efface les soupçons. Seul le résultat du pari part dans le journal anonyme (predit p=jeu), si les statistiques sont acceptées. Admin : carte « 🎮 Jeu » dans l'onglet Daily Prédit.
+- Cache `swipe-repas-7100-beta`, gout.js, predit.js, jeu-daily.js et profil-moyen.json `?v=7100`.
+
 ## 6.12.8 (08/12/2026) — vitesse de swipe et suivi de Daily Prédit
 - Demande de Jérémy (« mets en place les outils ») : les deux pièces qui manquaient au parcours.
 - Vitesse de swipe (js/gout.js) : un geste net (moins de 1,5 s) compte 1,3 fois plus dans les goûts, une longue hésitation (plus de 8 s) 0,7 fois. Si la fiche a été ouverte avant de décider, ou au-delà de 60 s, la vitesse ne compte pas. Tout reste sur le téléphone ; compteur M.vit.
