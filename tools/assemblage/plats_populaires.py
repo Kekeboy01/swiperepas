@@ -76,7 +76,8 @@ COMPOSANTS = [
             "un peu de beurre.", 5),
            ("Sauce : fais fondre le reste du beurre, ajoute la farine 1 min, puis verse 500 ml de bouillon chaud "
             "en fouettant jusqu’à ce que ça nappe. Ajoute la crème, un trait de citron, sel et poivre.", 6),
-           ("Mets poulet, boulettes et champignons dans la sauce et chauffe 2 min.", 2)],
+           ("Mets poulet, boulettes et champignons dans la sauce et chauffe 2 min. Pose un couvercle feuilleté sur "
+            "chaque assiette.", 2)],
           ["four"], 5528),
     _comp("🍗", "Poulet rôti et compote", 55, "brique,plat,four",
           "cuisses de poulet;4;pce;E|compote de pommes;400;g;E|thym;3;g;F|ail;3;gousse;F|huile d’olive;1;c. à soupe;E|"
@@ -141,6 +142,95 @@ GROUPES = {
         {"titre": "Nuggets de poulet maison au four", "nom": "Nuggets de poulet maison", "article": "les nuggets", "equip": ["four"]}]},
 }
 
+# 6.11.1 : versions sans four (demande de Jérémy : « t'es pas obligé de le mettre au four »)
+VOL_SANS_FOUR = _comp("🥧", "Vol-au-vent maison, garniture seule", 30, "brique,plat",
+    "filets de poulet;500;g;E|porc haché;200;g;E|champignons de Paris;250;g;E|bouillon de volaille;1;cube;E|"
+    "beurre;40;g;E|farine;40;g;E|crème fraîche;100;ml;E|citron;1;pce;F|persil;5;g;F|sel;1;pincée;F|poivre;1;pincée;F",
+    [("Porte 600 ml d’eau à frémissement avec le cube de bouillon. Ajoute le poulet entier 12 à 15 min : "
+      "plus de rose à cœur et le jus est clair. Forme de petites boulettes avec le porc haché, ajoute-les "
+      "les 6 dernières minutes : plus de rose à cœur.", 15),
+     ("Coupe le poulet en morceaux et garde le bouillon. Fais revenir les champignons émincés 5 min dans "
+      "un peu de beurre.", 5),
+     ("Sauce : fais fondre le reste du beurre, ajoute la farine 1 min, puis verse 500 ml de bouillon chaud "
+      "en fouettant jusqu’à ce que ça nappe. Ajoute la crème, un trait de citron, sel et poivre.", 6),
+     ("Mets poulet, boulettes et champignons dans la sauce et chauffe 2 min. Sans four, pas de couvercle "
+      "feuilleté : la garniture se sert telle quelle, comme dans beaucoup de friteries.", 2)],
+    ["plaques"], 5528, statut="propose")
+POULET_COCOTTE = _comp("🍗", "Poulet à la cocotte et compote", 55, "brique,plat,mijote",
+    "cuisses de poulet;4;pce;E|compote de pommes;400;g;E|thym;3;g;F|ail;3;gousse;F|huile d’olive;1;c. à soupe;E|"
+    "eau;100;ml;E|sel;1;pincée;F|poivre;1;pincée;F",
+    [("Frotte les cuisses avec le thym, sel et poivre.", 0),
+     ("Chauffe l’huile dans une cocotte et fais dorer les cuisses 5 min côté peau, puis 5 min de l’autre côté.", 10),
+     ("Ajoute l’ail en chemise et 100 ml d’eau, couvre et laisse cuire 30 à 35 min à feu doux en les "
+      "retournant à mi-cuisson : plus de rose à cœur et le jus est clair quand on pique près de l’os.", 32),
+     ("Retire le couvercle et laisse 5 min de plus à feu moyen pour que la peau sèche et dore un peu.", 5)],
+    ["plaques"], 5529, statut="propose")
+NUGGETS_POELE = _comp("🍗", "Nuggets de poulet maison à la poêle", 25, "brique,plat,enfants",
+    "filets de poulet;500;g;E|chapelure;100;g;E|œufs;2;pce;E|farine;40;g;E|huile de tournesol;3;c. à soupe;E|"
+    "ketchup;60;g;F|salade romaine;150;g;E|sel;1;pincée;F|poivre;1;pincée;F",
+    [("Lave et coupe la salade. Coupe le poulet en gros morceaux. Passe-les dans la farine, puis dans les "
+      "œufs battus salés, puis dans la chapelure.", 0),
+     ("Chauffe l’huile dans une grande poêle à feu moyen et cuis les nuggets en 2 fois, 4 à 5 min de chaque "
+      "côté : dorés dehors, plus de rose à cœur et le jus est clair. Égoutte-les sur du papier absorbant.", 10)],
+    ["plaques"], 5537, statut="propose")
+NUGGETS_AIR = _comp("🍗", "Nuggets de poulet maison au air fryer", 25, "brique,plat,enfants",
+    "filets de poulet;500;g;E|chapelure;100;g;E|œufs;2;pce;E|farine;40;g;E|huile de tournesol;1;c. à soupe;E|"
+    "ketchup;60;g;F|salade romaine;150;g;E|sel;1;pincée;F|poivre;1;pincée;F",
+    [("Lave et coupe la salade. Coupe le poulet en gros morceaux. Passe-les dans la farine, puis dans les "
+      "œufs battus salés, puis dans la chapelure.", 0),
+     ("Badigeonne-les d’un peu d’huile et fais-les cuire au air fryer à 200 °C, 10 à 12 min, en les "
+      "retournant à mi-cuisson (en 2 fois si le panier est plein) : dorés dehors, plus de rose à cœur et "
+      "le jus est clair.", 11)],
+    ["air fryer"], 5537, statut="propose")
+COMPOSANTS += [VOL_SANS_FOUR, POULET_COCOTTE, NUGGETS_POELE, NUGGETS_AIR]
+GROUPES["vol_au_vent"]["options"].append({"titre": "Vol-au-vent maison, garniture seule", "nom": "Vol-au-vent maison", "article": "le vol-au-vent", "equip": ["plaques"]})
+GROUPES["poulet_compote"]["options"].append({"titre": "Poulet à la cocotte et compote", "nom": "Poulet à la cocotte, compote", "article": "le poulet", "equip": ["plaques"]})
+GROUPES["nuggets"]["options"][0]["leger"] = True
+GROUPES["nuggets"]["options"] += [
+    {"titre": "Nuggets de poulet maison au air fryer", "nom": "Nuggets de poulet maison", "article": "les nuggets", "equip": ["air fryer"], "leger": True},
+    {"titre": "Nuggets de poulet maison à la poêle", "nom": "Nuggets de poulet maison", "article": "les nuggets", "equip": ["plaques"]}]
+
+# 6.11.1 : plus d'accompagnements dans le groupe « frites » (demande de Jérémy : frites au four, purée…)
+def _acc(emoji, titre, temps, tags, ings, steps, equip):
+    m = {"source": SOURCE, "creation": CREATION, "type": "brique", "brique": "fec", "statut": "propose",
+         "portions": 4, "entier": False, "equipement": equip, "steps": [{"text": t, "timer": n} for t, n in steps]}
+    return [emoji, titre, temps, tags, ings, " ".join(t for t, _ in steps), "", 0, 0, 0, 0, m]
+
+
+ACCOMPAGNEMENTS = [
+    _acc("🍟", "Frites au four", 45, "brique,fec,accompagnement,frites,leger",
+         "pommes de terre;1000;g;E|huile de tournesol;2;c. à soupe;E|sel;1;pincée;F",
+         [("Préchauffe le four à 220 °C. Épluche les pommes de terre ; retire les parties vertes et les germes. "
+           "Coupe-les en bâtonnets d’environ 1 cm, rince-les et sèche-les bien dans un torchon propre.", 0),
+          ("Mélange-les avec l’huile, étale-les en une seule couche sur une plaque couverte de papier cuisson et "
+           "enfourne 30 à 35 min, en les retournant à mi-cuisson. Signe que c’est prêt : dorées et croustillantes. "
+           "Sale à la sortie du four.", 30)], ["four"]),
+    _acc("🍟", "Frites au air fryer", 35, "brique,fec,accompagnement,frites,leger",
+         "pommes de terre;1000;g;E|huile de tournesol;1;c. à soupe;E|sel;1;pincée;F",
+         [("Épluche les pommes de terre ; retire les parties vertes et les germes. Coupe-les en bâtonnets "
+           "d’environ 1 cm, rince-les et sèche-les bien dans un torchon propre.", 0),
+          ("Mélange-les avec l’huile et fais-les cuire au air fryer à 200 °C, 18 à 22 min, en secouant le panier "
+           "2 fois (en 2 fois si le panier est trop plein). Signe que c’est prêt : dorées et croustillantes. "
+           "Sale aussitôt.", 20)], ["air fryer"]),
+    _acc("🥔", "Purée maison", 35, "brique,fec,accompagnement,puree",
+         "pommes de terre;1000;g;E|lait demi-écrémé;250;ml;E|beurre;40;g;E|muscade;1;pincée;F|sel;1;pincée;F",
+         [("Épluche les pommes de terre ; retire les parties vertes et les germes. Coupe-les en morceaux de même "
+           "taille.", 0),
+          ("Mets-les dans une casserole d’eau froide salée et porte à ébullition ; compte 15 à 25 min. Signe que "
+           "c’est cuit : la lame d’un couteau entre et ressort sans résistance.", 20),
+          ("Égoutte-les, écrase-les au presse-purée, puis ajoute le beurre et le lait chaud petit à petit en "
+           "mélangeant. Sale et ajoute un peu de muscade.", 5)], ["plaques"]),
+]
+COMPOSANTS += ACCOMPAGNEMENTS
+GROUPE_FRITES = [
+    {"titre": "Frites maison", "nom": "frites", "article": "les frites", "equip": ["friteuse", "plaques"]},
+    {"titre": "Potatoes maison au four", "nom": "potatoes", "article": "les potatoes", "equip": ["four"], "leger": True, "emoji": "🥔"},
+    {"titre": "Potatoes maison au air fryer", "nom": "potatoes", "article": "les potatoes", "equip": ["air fryer"], "leger": True, "emoji": "🥔"},
+    {"titre": "Frites au four", "nom": "frites au four", "article": "les frites", "equip": ["four"], "leger": True},
+    {"titre": "Frites au air fryer", "nom": "frites au air fryer", "article": "les frites", "equip": ["air fryer"], "leger": True},
+    {"titre": "Purée maison", "nom": "purée", "article": "la purée", "equip": ["plaques"], "emoji": "🥣"},
+]
+
 ACC = {"role": "accompagnement", "groupe": "frites", "label": "Accompagnement", "ajustable": True}
 
 # (id, groupe du plat, service, après le service, recettes figées remplacées : la 1re donne emoji, tags et méta)
@@ -148,7 +238,7 @@ PLATS = [
     ("BURGERS_MAISON", "burger_maison", "Sers les burgers avec {accompagnement}.", [RESTES], [5340, 5360, 5361, 5362]),
     ("BURGER_CHEDDAR", "burger_cheddar", "Sers les burgers avec {accompagnement}.", [RESTES], [5484]),
     ("CARBONNADE", "carbonnade", "Sers la carbonnade bien chaude avec {accompagnement}.", [RESTES], [5527]),
-    ("VOL_AU_VENT", "vol_au_vent", "Sers le vol-au-vent avec un couvercle feuilleté, le persil et {accompagnement}.", [RESTES], [5528]),
+    ("VOL_AU_VENT", "vol_au_vent", "Sers le vol-au-vent avec le persil et {accompagnement}.", [RESTES], [5528]),
     ("POULET_COMPOTE", "poulet_compote", "Sers le poulet avec la compote et {accompagnement}, comme dans une bonne brasserie belge.", [RESTES], [5529]),
     ("BOULETS_LIEGEOISE", "boulets_liegeoise", "Sers les boulets et leur sauce avec {accompagnement}.", [RESTES], [5531]),
     ("MOULES", "moules", "Sers les moules tout de suite avec {accompagnement}.", ["Restes : les moules se mangent le jour même, on ne les garde pas."], [5533]),

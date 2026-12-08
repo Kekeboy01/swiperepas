@@ -96,6 +96,13 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.11.1 (08/12/2026) — versions sans four, plus d'accompagnements, choix en vignettes
+- Sans four, les plats assemblés ne disparaissent pas : vol-au-vent en garniture seule (sans couvercle feuilleté), poulet à la cocotte et compote, nuggets à la poêle ou au air fryer (n° 5644 à 5647). Un plat qui n'aurait vraiment aucune version faisable avec le matériel est retiré du swipe (aucun aujourd'hui).
+- Accompagnements en plus : frites au four, frites au air fryer, purée maison (n° 5648 à 5650). En « plus léger », les potatoes restent prioritaires (à 10 kcal près, l'ordre de la table décide).
+- Fiche : chaque élément se change avec une rangée de vignettes à faire glisser (emoji, nom, kcal, 🪶 pour les options légères, grisées s'il manque l'appareil), sans ouvrir de fenêtre. Toucher l'ingrédient principal d'un élément (ex. pommes de terre) amène à sa rangée au lieu d'ouvrir « Changer ».
+- « Touche un ingrédient pour le changer » marche aussi sur les plats assemblés (l'échange est gardé après réassemblage). Le bloc pilote « 🔄 Remplacer un ingrédient » (50 recettes calculées sur le serveur) n'affiche plus « pas encore disponible » sur un plat assemblé : il montre les remplacements de ses composants quand le serveur en a.
+- Vérificateur : 0 erreur, 0 avertissement. Tests du moteur : 16/16. Cache `swipe-repas-6998-beta`, `js/assemblage.js?v=6998`.
+
 ## 6.11.0 (08/12/2026) — plats populaires en plats types
 - 8 plats populaires servis avec des potatoes deviennent des plats types « plat + accompagnement » : burgers maison, burger au cheddar, carbonnade, vol-au-vent, poulet rôti compote, boulets liégeoise, moules, nuggets. Version classique : avec des frites maison. En « plus léger » : potatoes au four ou au air fryer, selon le matériel.
 - Les 4 burgers maison (bœuf, porc, poulet, dinde) ne font plus qu'un plat type, avec la viande au choix : bœuf par défaut, volaille en « plus léger », jamais de porc pour un profil sans porc.

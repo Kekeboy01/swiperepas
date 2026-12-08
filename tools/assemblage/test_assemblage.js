@@ -28,7 +28,7 @@ t('plus léger, cuisine standard : potatoes au four, steak sans matière grasse,
 t('plus léger avec un air fryer : potatoes au air fryer (plus rapides)',()=>{const{c}=faire({leger:true,equip:['Four','Airfryer','Plaques']});assert.strictEqual(c.accompagnement,'Potatoes maison au air fryer')});
 
 t('équipement d\'abord : sans four, jamais les potatoes au four',()=>{
- assert.strictEqual(faire({leger:true,equip:['micro-ondes']}).c.accompagnement,'Frites maison');
+ assert.strictEqual(faire({leger:true,equip:['micro-ondes']}).c.accompagnement,'Purée maison','sans four ni air fryer, la purée est plus légère que les frites');
  assert.strictEqual(faire({leger:true,equip:['air fryer']}).c.accompagnement,'Potatoes maison au air fryer');
  const{choix}=faire({equip:['micro-ondes']});const acc=choix.find(x=>x.role==='accompagnement');
  assert.strictEqual(acc.options.find(o=>o.titre==='Potatoes maison au four').ok,false);assert.strictEqual(acc.options.find(o=>o.titre==='Potatoes maison au four').manque,'un four')});
@@ -74,6 +74,17 @@ t('plats populaires : plat + accompagnement, préparation tardive juste avant la
  const m=new Map(parTitre);const choix=A.choisir(bur,TABLE,m,{eq:A.equipement([]),leger:true,manuel:null,exclu:()=>false,kcal});
  assert.ok(/poulet|dinde/.test(choix[0].o.titre),'plus léger : burger de volaille');assert.ok(/Potatoes/.test(choix[1].o.titre));
  for(const id of ['BURGER_CHEDDAR','VOL_AU_VENT','POULET_COMPOTE','BOULETS_LIEGEOISE','MOULES','NUGGETS'])assert.ok(/ et frites$/.test(pt(id)[1]),id)});
+
+t('sans four : versions à la poêle ou au air fryer',()=>{
+ const pt=id=>CAT.find(r=>r[11]&&r[11].plat_type&&r[11].plat_type.id===id);
+ const ch=(id,equip,leger=false)=>A.choisir(pt(id),TABLE,parTitre,{eq:A.equipement(equip),leger,manuel:null,exclu:()=>false,kcal})[0];
+ assert.strictEqual(ch('VOL_AU_VENT',[]).o.titre,'Vol-au-vent maison');
+ const v=ch('VOL_AU_VENT',['plaques']);assert.strictEqual(v.o.titre,'Vol-au-vent maison, garniture seule');assert.strictEqual(v.raison,'equip');assert.strictEqual(v.sansAppareil,false);
+ assert.strictEqual(ch('POULET_COMPOTE',['micro-ondes']).o.titre,'Poulet à la cocotte et compote');
+ assert.strictEqual(ch('NUGGETS',['plaques']).o.titre,'Nuggets de poulet maison à la poêle');
+ assert.strictEqual(ch('NUGGETS',['air fryer']).o.titre,'Nuggets de poulet maison au air fryer');
+ assert.strictEqual(ch('NUGGETS',['four','air fryer'],true).o.titre,'Nuggets de poulet maison au four','plus léger : le four sans huile');
+ for(const r of CAT)if(r[11]&&r[11].plat_type&&!r[11].quarantaine)for(const c of A.choisir(r,TABLE,parTitre,{eq:A.equipement(['plaques']),leger:false,manuel:null,exclu:()=>false,kcal}))assert.strictEqual(c.sansAppareil,false,r[1]+' sans four : '+c.role)});
 
 t('équipement : orthographes du profil',()=>{assert.deepStrictEqual([...A.equipement(['Airfryer','Four'])].sort(),['air fryer','four','plaques']);assert.deepStrictEqual([...A.equipement([])].sort(),['four','plaques'])});
 
