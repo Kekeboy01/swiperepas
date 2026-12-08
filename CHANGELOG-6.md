@@ -96,6 +96,15 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.9.7 (08/12/2026) — relecture des recettes synthétiques : lot 1 (n° 0 à 202)
+- Nouvel outil `tools/relecture/` : le relecteur produit un fichier de corrections par lot de 200 recettes, un seul script l'applique au catalogue, le vérificateur contrôle. Voir `tools/relecture/LISEZ-MOI.md`.
+- Lot 1 : 200 recettes relues, 170 corrigées, 25 bonnes telles quelles, 5 en quarantaine (« … et tomates à la sauce tomate », redondant). Aucune ligne retirée, aucun numéro déplacé (5 619 lignes).
+- Sauce tomate faite à part en petite casserole (25 recettes) : avant, elle mijotait 15 min sur un steak, un poisson ou des escalopes déjà cuits, et décalait tout le minutage.
+- Plats au four (cuisses, pois chiches) : plus de « baisse le feu » pour le paprika, de « hors du feu » pour la moutarde, ni de « frotte la viande » sur des pois chiches (21 recettes). Ail haché mais jamais utilisé : étape ajoutée (16).
+- Portions de légumes relevées pour 4 : épinards 300 → 600 g, haricots verts 350 → 600 g, courgettes 2 → 3 (84 recettes, nutrition et version allégée recalculées).
+- Phrases : accords (« émiette-la », signes de cuisson au pluriel), parenthèses de modèle retirées, températures 200/210 °C contradictoires des légumes au four, « porte à ébullition » pour le quinoa, « plus du tout rosées » pour les saucisses, poêle enfin mise à chauffer avant le curry (26).
+- Statut inchangé (pas encore `valide_personne`). Vérificateur : 0 erreur. Cache `swipe-repas-6970-beta`.
+
 ## 6.9.6 (08/12/2026) — statut des recettes : priorité aux recettes relues
 - L'app lit enfin le statut des recettes. Relue = `valide_personne` ou `valide` (315 au 08/12). Non relue = `propose` (184) ou synthétique sans statut (2 803).
 - Rien n'est masqué, aucun badge : au swipe, à profil égal, une recette relue passe devant une non relue. Les goûts (« J'aime »), le temps et les kcal restent prioritaires. Mesuré sur un profil neutre : 75 % de recettes relues dans les 20 premières cartes du soir, contre 37 % avant.
