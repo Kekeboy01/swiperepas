@@ -147,9 +147,9 @@ def corriger_boisson(r):
     if "concombre" in titre:
         steps = ["Lave le citron et le concombre, puis coupe-les en fines rondelles. Pèle le gingembre et coupe-le en lamelles.",
                  "Mets le citron, le concombre, le gingembre et les feuilles de menthe dans une carafe, puis verse l’eau fraîche.",
-                 "Laisse infuser au moins 1 h au frigo.",
-                 "Sers bien frais. Se garde 24 h au frigo."]
-        timers = [0, 0, 60, 0]
+                 "Sers tout de suite avec des glaçons, ou laisse infuser 1 h au frigo pour plus de goût.",
+                 "Se garde 24 h au frigo."]
+        timers = [0, 0, 0, 0]
     else:
         steps = ["Épluche la banane et coupe-la en rondelles. Rince les fruits rouges (surgelés : pas besoin de les décongeler).",
                  "Mets la banane, les fruits rouges, les flocons d’avoine, le yaourt et l’eau dans le blender.",

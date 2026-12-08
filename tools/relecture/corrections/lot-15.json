@@ -1,0 +1,169 @@
+{
+ "lot": 15,
+ "date": "2026-12-08",
+ "source": "catalogue-test-synthetique",
+ "recettes": {
+  "3999": {
+   "titre": "Tofu ferme, pommes de terre et épinards au paprika",
+   "verdict": "corrigee",
+   "corrections": [
+    "légumes_portion",
+    "parenthèses"
+   ],
+   "champs": {
+    "4": "tofu ferme;600;g;E|pommes de terre;1000;g;E|épinards;600;g;E|paprika;2;c. à café;E|huile d’olive;2;c. à soupe;E|sel;1;pincée;F|poivre;1;pincée;F",
+    "5": "Sors tous les ingrédients. Égoutte le tofu, sèche-le dans un torchon propre et coupe-le en dés. Lave les épinards et essore-les (surgelés : laisse-les décongeler et presse-les). Épluche les pommes de terre ; retire les parties vertes et les germes. Coupe les pommes de terre en morceaux de même taille, mets-les dans une casserole d’eau froide salée et porte à ébullition ; compte 15 à 25 min. Signe que c’est cuit : la lame d’un couteau entre et ressort sans résistance. Quand il reste environ 10 min : chauffe un filet d’huile dans une poêle, puis ajoute le tofu ferme et fais dorer en remuant : 8 à 10 min. Signe de cuisson : doré et croustillant dehors. Baisse le feu et saupoudre le paprika la dernière minute (il devient amer s’il brûle). Quand il reste environ 5 min : fais sauter les épinards dans une autre poêle jusqu’à ce qu’ils tombent : 2 à 4 min. Signe que c’est prêt : feuilles tombées, vert foncé. Goûte et rectifie le sel et le poivre. Sers le tofu ferme avec les pommes de terre et les épinards, bien chaud.",
+    "7": 534,
+    "8": 30,
+    "9": 48,
+    "11": {
+     "form": "vegetarien",
+     "species": "tofu",
+     "steps": [
+      {
+       "text": "Sors tous les ingrédients. Égoutte le tofu, sèche-le dans un torchon propre et coupe-le en dés. Lave les épinards et essore-les (surgelés : laisse-les décongeler et presse-les). Épluche les pommes de terre ; retire les parties vertes et les germes.",
+       "timer": 0
+      },
+      {
+       "text": "Coupe les pommes de terre en morceaux de même taille, mets-les dans une casserole d’eau froide salée et porte à ébullition ; compte 15 à 25 min. Signe que c’est cuit : la lame d’un couteau entre et ressort sans résistance.",
+       "timer": 15
+      },
+      {
+       "text": "Quand il reste environ 10 min : chauffe un filet d’huile dans une poêle, puis ajoute le tofu ferme et fais dorer en remuant : 8 à 10 min. Signe de cuisson : doré et croustillant dehors. Baisse le feu et saupoudre le paprika la dernière minute (il devient amer s’il brûle).",
+       "timer": 8
+      },
+      {
+       "text": "Quand il reste environ 5 min : fais sauter les épinards dans une autre poêle jusqu’à ce qu’ils tombent : 2 à 4 min. Signe que c’est prêt : feuilles tombées, vert foncé.",
+       "timer": 2
+      },
+      {
+       "text": "Goûte et rectifie le sel et le poivre. Sers le tofu ferme avec les pommes de terre et les épinards, bien chaud.",
+       "timer": 0
+      }
+     ],
+     "source": "catalogue-test-synthetique",
+     "allege": {
+      "version": "SUBSTITUTIONS_0.2",
+      "ings": "tofu ferme;600;g;E|pommes de terre;1000;g;E|épinards;600;g;E|paprika;2;c. à café;E|huile d’olive;1;c. à soupe;E|sel;1;pincée;F|poivre;1;pincée;F",
+      "kcal": 502,
+      "gain": 32,
+      "changes": [
+       {
+        "de": "huile d’olive",
+        "vers": "huile d’olive",
+        "ratio": 0.5,
+        "gout": "utilise une poêle antiadhésive",
+        "pourquoi": "moitié moins d’huile de cuisson"
+       }
+      ]
+     },
+     "etapes": "ECRIRE_ETAPES_0.1",
+     "briques": [
+      "Tofu ferme à la poêle",
+      "Pommes de terre à l’eau",
+      "Épinards poêlés",
+      "Huile au paprika"
+     ],
+     "sauces": [
+      "Sauce curry au lait de coco",
+      "Sauce yaourt citron et ciboulette"
+     ],
+     "relecture": {
+      "lot": 15,
+      "date": "2026-12-08",
+      "resultat": "corrigee",
+      "corrections": [
+       "légumes_portion",
+       "parenthèses"
+      ]
+     },
+     "statut": "relue_auto"
+    }
+   }
+  },
+  "4500": {
+   "titre": "Eau fraîche citron concombre gingembre",
+   "verdict": "corrigee",
+   "corrections": [
+    "boisson_reecrite"
+   ],
+   "champs": {
+    "5": "Lave le citron et le concombre, puis coupe-les en fines rondelles. Pèle le gingembre et coupe-le en lamelles. Mets le citron, le concombre, le gingembre et les feuilles de menthe dans une carafe, puis verse l’eau fraîche. Sers tout de suite avec des glaçons, ou laisse infuser 1 h au frigo pour plus de goût. Se garde 24 h au frigo.",
+    "11": {
+     "form": "boisson_detox",
+     "species": "",
+     "steps": [
+      {
+       "text": "Lave le citron et le concombre, puis coupe-les en fines rondelles. Pèle le gingembre et coupe-le en lamelles.",
+       "timer": 0
+      },
+      {
+       "text": "Mets le citron, le concombre, le gingembre et les feuilles de menthe dans une carafe, puis verse l’eau fraîche.",
+       "timer": 0
+      },
+      {
+       "text": "Sers tout de suite avec des glaçons, ou laisse infuser 1 h au frigo pour plus de goût.",
+       "timer": 0
+      },
+      {
+       "text": "Se garde 24 h au frigo.",
+       "timer": 0
+      }
+     ],
+     "source": "catalogue-test-synthetique",
+     "relecture": {
+      "lot": 15,
+      "date": "2026-12-08",
+      "resultat": "corrigee",
+      "corrections": [
+       "boisson_reecrite"
+      ]
+     },
+     "statut": "relue_auto"
+    }
+   }
+  },
+  "4750": {
+   "titre": "Smoothie banane fruits rouges avoine",
+   "verdict": "corrigee",
+   "corrections": [
+    "boisson_reecrite"
+   ],
+   "champs": {
+    "5": "Épluche la banane et coupe-la en rondelles. Rince les fruits rouges (surgelés : pas besoin de les décongeler). Mets la banane, les fruits rouges, les flocons d’avoine, le yaourt et l’eau dans le blender. Mixe 1 min, jusqu’à ce que ce soit bien lisse. Ajoute un peu d’eau si c’est trop épais. Sers tout de suite.",
+    "11": {
+     "form": "boisson_energisante",
+     "species": "",
+     "steps": [
+      {
+       "text": "Épluche la banane et coupe-la en rondelles. Rince les fruits rouges (surgelés : pas besoin de les décongeler).",
+       "timer": 0
+      },
+      {
+       "text": "Mets la banane, les fruits rouges, les flocons d’avoine, le yaourt et l’eau dans le blender.",
+       "timer": 0
+      },
+      {
+       "text": "Mixe 1 min, jusqu’à ce que ce soit bien lisse. Ajoute un peu d’eau si c’est trop épais.",
+       "timer": 1
+      },
+      {
+       "text": "Sers tout de suite.",
+       "timer": 0
+      }
+     ],
+     "source": "catalogue-test-synthetique",
+     "relecture": {
+      "lot": 15,
+      "date": "2026-12-08",
+      "resultat": "corrigee",
+      "corrections": [
+       "boisson_reecrite"
+      ]
+     },
+     "statut": "relue_auto"
+    }
+   }
+  }
+ }
+}
