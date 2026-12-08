@@ -64,7 +64,7 @@ function repondre(i,rep,r){const h=fiche(i),avant=h.etat;h.etat=rep;h.quand=new 
  if(rep==='aime'){h.r={};h.j=0}   /* Daily s'est trompé : on repart de zéro pour cet ingrédient */
  sauver();journal('raison',null,{k:rep==='aime'?'erreur_daily':rep==='naime'?'predit_confirme':'predit_evite',i:i.slice(0,40),avant});
  if(typeof root.toast==='function')root.toast(rep==='aime'?'Merci ! Daily s’était trompé, c’est noté.':rep==='naime'?'C’est noté : Daily en tiendra compte.':'C’est noté : tu l’évites, Daily s’en souviendra.')}
-function demander(){if(doc.querySelector('.predit7,.accord7')||S.view==='daily'||S.modal!=null)return;const i=Object.keys(P).find(x=>P[x].etat==='demander');if(!i)return;
+function demander(){if(doc.querySelector('.predit7,.accord7,.ingr7')||S.view==='daily'||S.modal!=null)return;const i=Object.keys(P).find(x=>P[x].etat==='demander');if(!i)return;
  const b=doc.createElement('div');b.className='predit7';
  b.style.cssText='position:fixed;left:8px;right:8px;bottom:84px;z-index:71;background:var(--card,#fff);border:1px solid #E9DCC3;border-radius:16px;padding:.8rem .9rem;box-shadow:0 6px 24px rgba(0,0,0,.12)';
  const j0=joli(i),nom=j0.charAt(0).toUpperCase()+j0.slice(1);
@@ -86,5 +86,11 @@ function profil(){if(S.view!=='profile'||app.querySelector('[data-sec="predit"]'
 
 const tout=()=>{carte();profil()};new MutationObserver(tout).observe(app,{childList:true});setInterval(tout,1000);
 setInterval(demander,6000);
-root.SRPredit={geste,_carte:carte,principaux,famille,etat,memoire:()=>P,_reset:()=>{P={};sauver()}};
+/* ---------- 6.12.5 : vérifier une hypothèse juste après un refus (bande de js/refus-ingredient.js) ---------- */
+function soupcons(r){return principaux(r).filter(i=>['eviter','demander'].includes(etat(i)))}
+function verifier(i,r,oui){const h=fiche(i),avant=h.etat;
+ if(oui){h.etat='naime';h.quand=new Date().toISOString().slice(0,10);journal('raison',r,{k:'predit_confirme',i:i.slice(0,40),avant,par:'bande'})}
+ else{h.f++;if(r&&r[1])delete h.r[r[1]];majEtat(i);journal('raison',r,{k:'predit_infirme',i:i.slice(0,40),avant,par:'bande'})}
+ sauver()}
+root.SRPredit={geste,soupcons,verifier,_carte:carte,principaux,famille,etat,memoire:()=>P,_reset:()=>{P={};sauver()}};
 })(typeof window!=='undefined'?window:globalThis);
