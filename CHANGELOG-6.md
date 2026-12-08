@@ -96,6 +96,10 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.9.4 (08/12/2026) — desserts, midis, entrées : lot 2
+- 29 recettes ajoutées en fin de catalogue (n° 5590 à 5618, statut propose, à relire) : 12 desserts (dont galette des rois, crème caramel, tarte aux fraises), 7 midis, 10 entrées dont 4 soupes taguées `potage` (le créneau soupe passe de 25 à 29 recettes). Uniquement des ingrédients déjà dans `data/ingredients.json` ; aucun doublon de titre actif.
+- Aucune ligne retirée, aucun numéro déplacé. Cache `swipe-repas-6940-beta`.
+
 ## 6.9.3 (08/12/2026) — desserts, midis, entrées : lot 1 et tags
 - 32 recettes ajoutées en fin de catalogue (n° 5558 à 5589, statut propose, à relire) : 12 desserts, 10 midis (boîte à lunch, froids ou rapides), 10 entrées dont 6 soupes. Uniquement des ingrédients déjà dans `data/ingredients.json` : nutrition et liste de courses calculées par l'app. Aucun doublon de titre actif.
 - Tag `potage` ajouté aux 18 soupes actives qui ne l'avaient pas : le créneau « Soupe du midi / du soir » ne trouvait qu'une recette, il en trouve maintenant 25.
