@@ -96,6 +96,14 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.12.5 (08/12/2026) — la bande ne vient que pour vérifier une prédiction de Daily
+- Demande de Jérémy : pas à chaque swipe. La bande « Juste un ingrédient qui te gêne ? » de la 6.12.4 ne s'affiche plus après chaque refus.
+- Elle vient seulement quand le plat refusé contient un ingrédient que Daily Prédit soupçonne (état « à éviter » ou « à demander ») : « Daily soupçonne X. C'est ça qui te gêne ? ».
+- Oui : la prédiction est confirmée (X noté « je n'aime pas » pour Daily, journal predit_confirme), X est remplacé et le plat revient juste après. « Jamais de X, nulle part » reste proposé.
+- Non : la prédiction est comptée fausse pour ce plat (ce refus ne compte plus contre X, journal predit_infirme) ; on ne redemande pas pour X pendant la session.
+- La question de Daily Prédit attend que la bande soit fermée. La liste complète des ingrédients reste accessible par « Un ingrédient » dans « Pas pour toi parce que… ».
+- Cache `swipe-repas-7060-beta`, predit.js et refus-ingredient.js `?v=7060`.
+
 ## 6.12.4 (08/12/2026) — « Juste un ingrédient qui te gêne ? » après un refus
 - Demande de Jérémy : si l'utilisateur refuse un plat pour un seul aliment, on le change au lieu de cacher le plat.
 - Après ✕ au swipe (repas), une petite bande propose les 5 ingrédients principaux du plat, ceux qu'on sait remplacer d'abord (js/refus-ingredient.js). Elle part seule après 7 s ; ignorée 4 fois de suite, elle ne revient plus de la session.
