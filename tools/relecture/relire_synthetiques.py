@@ -303,6 +303,8 @@ def main(argv=None):
         if codes:
             rel["corrections"] = codes
         apres[11]["relecture"] = rel
+        # Décision de Jérémy (08/12) : statut à part, ne passe pas devant les recettes validées à la main
+        apres[11]["statut"] = "relue_auto"
         if verdict == "quarantaine":
             codes = []
             rel.pop("corrections", None)

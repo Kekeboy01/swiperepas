@@ -16,7 +16,7 @@ Les 2 803 recettes `catalogue-test-synthetique` sont fabriquées à partir d'env
    Il refuse le fichier si une recette a changé de titre depuis la relecture, et ne retire jamais de ligne.
 3. **Vérifier** : `python3 tools/verifier_catalogue.py --git origin/main` doit finir sur 0 erreur.
 
-Chaque recette relue garde une trace dans sa méta : `relecture: {lot, date, resultat, corrections}`. Le statut (`valide_personne`) n'est pas changé par ce script.
+Chaque recette relue garde une trace dans sa méta : `relecture: {lot, date, resultat, corrections}`. Statut : `relue_auto` (décision de Jérémy, 08/12/2026) — distinct de `valide_personne`, donc une recette relue par le script ne passe pas devant les recettes validées à la main dans le swipe.
 
 ## Ce que le relecteur corrige
 

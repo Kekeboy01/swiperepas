@@ -77,7 +77,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -156,7 +157,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -221,7 +223,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -300,7 +303,8 @@
        "parenthèses",
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -379,7 +383,8 @@
       "corrections": [
        "légume_four"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -460,7 +465,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -544,7 +550,8 @@
       "corrections": [
        "légumes_portion"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -619,7 +626,8 @@
        "parenthèses",
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -690,7 +698,8 @@
       "corrections": [
        "accord"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -765,7 +774,8 @@
       "corrections": [
        "saucisses_cuisson"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -827,7 +837,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -909,7 +920,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -996,7 +1008,8 @@
        "légumes_portion",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -1074,7 +1087,8 @@
       "corrections": [
        "légumes_portion"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -1156,7 +1170,8 @@
        "accord",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -1225,7 +1240,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -1287,7 +1303,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -1358,7 +1375,8 @@
       "corrections": [
        "saucisses_cuisson"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -1441,7 +1459,8 @@
        "parenthèses",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -1520,7 +1539,8 @@
        "parenthèses",
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -1605,7 +1625,8 @@
        "légumes_portion",
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -1683,7 +1704,8 @@
        "ail_oublié",
        "légumes_portion"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -1767,7 +1789,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -1844,7 +1867,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -1922,7 +1946,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -1997,7 +2022,8 @@
       "corrections": [
        "ail_oublié"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -2070,7 +2096,8 @@
        "curry_poêle",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -2149,7 +2176,8 @@
        "parenthèses",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -2222,7 +2250,8 @@
        "curry_four",
        "légume_four"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -2293,7 +2322,8 @@
       "corrections": [
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -2379,7 +2409,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -2460,7 +2491,8 @@
        "ail_oublié",
        "légumes_portion"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -2535,7 +2567,8 @@
        "curry_poêle",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -2612,7 +2645,8 @@
        "quinoa",
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -2690,7 +2724,8 @@
       "corrections": [
        "légumes_portion"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -2775,7 +2810,8 @@
        "parenthèses",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -2856,7 +2892,8 @@
        "légumes_portion",
        "moutarde_four"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -2927,7 +2964,8 @@
       "corrections": [
        "curry_poêle"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -3001,7 +3039,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -3072,7 +3111,8 @@
       "corrections": [
        "curry_poêle"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -3153,7 +3193,8 @@
        "accord",
        "légumes_portion"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -3230,7 +3271,8 @@
        "accord",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -3311,7 +3353,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -3384,7 +3427,8 @@
        "ail_oublié",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -3463,7 +3507,8 @@
        "légume_four",
        "tomates_rôties"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -3534,7 +3579,8 @@
       "corrections": [
        "ail_oublié"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -3608,7 +3654,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -3687,7 +3734,8 @@
        "légume_four",
        "tomates_rôties"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -3764,7 +3812,8 @@
        "accord",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -3841,7 +3890,8 @@
        "sauce_tomate_a_part",
        "saucisses_cuisson"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -3916,7 +3966,8 @@
        "parenthèses",
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -3993,7 +4044,8 @@
        "ail_oublié",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -4078,7 +4130,8 @@
        "paprika_four",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -4149,7 +4202,8 @@
       "corrections": [
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -4225,7 +4279,8 @@
       "corrections": [
        "curry_poêle"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -4303,7 +4358,8 @@
       "corrections": [
        "légumes_portion"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -4374,7 +4430,8 @@
       "corrections": [
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -4445,7 +4502,8 @@
       "corrections": [
        "légumes_portion"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -4531,7 +4589,8 @@
        "quinoa",
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -4615,7 +4674,8 @@
        "parenthèses",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -4694,7 +4754,8 @@
        "moutarde_four",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -4759,7 +4820,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -4839,7 +4901,8 @@
        "curry_poêle",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -4919,7 +4982,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -4994,7 +5058,8 @@
       "corrections": [
        "accord"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -5065,7 +5130,8 @@
       "corrections": [
        "légumes_portion"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -5132,7 +5198,8 @@
       "corrections": [
        "curry_poêle"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -5211,7 +5278,8 @@
        "parenthèses",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -5292,7 +5360,8 @@
        "ail_oublié",
        "légume_four"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -5363,7 +5432,8 @@
       "corrections": [
        "curry_poêle"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -5439,7 +5509,8 @@
       "corrections": [
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -5521,7 +5592,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -5594,7 +5666,8 @@
        "ail_oublié",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -5667,7 +5740,8 @@
        "curry_poêle",
        "légumes_portion"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -5738,7 +5812,8 @@
       "corrections": [
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -5804,7 +5879,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -5881,7 +5957,8 @@
        "légume_four",
        "moutarde_four"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -5946,7 +6023,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -6022,7 +6100,8 @@
       "corrections": [
        "curry_poêle"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -6097,7 +6176,8 @@
        "curry_four",
        "légume_four"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -6174,7 +6254,8 @@
        "accord",
        "légumes_portion"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -6245,7 +6326,8 @@
       "corrections": [
        "saucisses_cuisson"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -6327,7 +6409,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -6410,7 +6493,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -6489,7 +6573,8 @@
        "parenthèses",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -6577,7 +6662,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -6642,7 +6728,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -6719,7 +6806,8 @@
        "accord",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -6790,7 +6878,8 @@
       "corrections": [
        "saucisses_cuisson"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -6875,7 +6964,8 @@
        "parenthèses",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -6954,7 +7044,8 @@
       "corrections": [
        "légumes_portion"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -7035,7 +7126,8 @@
        "légume_four",
        "paprika_four"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -7112,7 +7204,8 @@
        "légumes_portion",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -7190,7 +7283,8 @@
        "accord",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -7277,7 +7371,8 @@
        "moutarde_four",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -7346,7 +7441,8 @@
        "accord",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -7419,7 +7515,8 @@
        "quinoa",
        "saucisses_cuisson"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -7490,7 +7587,8 @@
       "corrections": [
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -7563,7 +7661,8 @@
       "corrections": [
        "curry_poêle"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -7646,7 +7745,8 @@
        "légume_four",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -7727,7 +7827,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -7813,7 +7914,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -7896,7 +7998,8 @@
        "légume_four",
        "paprika_four"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -7958,7 +8061,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -8024,7 +8128,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -8095,7 +8200,8 @@
       "corrections": [
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -8179,7 +8285,8 @@
        "parenthèses",
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -8262,7 +8369,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -8339,7 +8447,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -8421,7 +8530,8 @@
        "curry_poêle",
        "légumes_portion"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -8492,7 +8602,8 @@
       "corrections": [
        "curry_poêle"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -8571,7 +8682,8 @@
        "légumes_portion",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -8642,7 +8754,8 @@
       "corrections": [
        "saucisses_cuisson"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -8725,7 +8838,8 @@
        "parenthèses",
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -8796,7 +8910,8 @@
       "corrections": [
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -8875,7 +8990,8 @@
        "légume_four",
        "paprika_four"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -8944,7 +9060,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -9024,7 +9141,8 @@
       "corrections": [
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -9105,7 +9223,8 @@
        "légumes_portion",
        "moutarde_four"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -9182,7 +9301,8 @@
        "accord",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -9263,7 +9383,8 @@
        "quinoa",
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -9340,7 +9461,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -9423,7 +9545,8 @@
        "parenthèses",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -9504,7 +9627,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -9586,7 +9710,8 @@
        "parenthèses",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -9648,7 +9773,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -9735,7 +9861,8 @@
        "quinoa",
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -9820,7 +9947,8 @@
        "parenthèses",
        "saucisses_cuisson"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -9901,7 +10029,8 @@
        "parenthèses",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -9985,7 +10114,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -10060,7 +10190,8 @@
        "légume_four",
        "tomates_rôties"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -10134,7 +10265,8 @@
       "corrections": [
        "légumes_portion"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -10204,7 +10336,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -10285,7 +10418,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -10368,7 +10502,8 @@
        "quinoa",
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -10443,7 +10578,8 @@
        "légumes_portion",
        "saucisses_cuisson"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -10518,7 +10654,8 @@
       "corrections": [
        "ail_oublié"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -10584,7 +10721,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -10663,7 +10801,8 @@
        "curry_four",
        "légume_four"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -10815,7 +10954,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -10890,7 +11030,8 @@
       "corrections": [
        "légumes_portion"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -11040,7 +11181,8 @@
        "parenthèses",
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -11115,7 +11257,8 @@
       "corrections": [
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -11193,7 +11336,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -11279,7 +11423,8 @@
        "légume_four",
        "légumes_portion"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -11358,7 +11503,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -11440,7 +11586,8 @@
        "ail_oublié",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -11526,7 +11673,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -11608,7 +11756,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -11679,7 +11828,8 @@
       "corrections": [
        "saucisses_cuisson"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -11756,7 +11906,8 @@
        "accord",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -11821,7 +11972,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -11911,7 +12063,8 @@
        "légumes_portion",
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -11986,7 +12139,8 @@
       "corrections": [
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -12130,7 +12284,8 @@
        "légumes_portion",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -12192,7 +12347,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -12325,7 +12481,8 @@
       "corrections": [
        "curry_poêle"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -12407,7 +12564,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -12491,7 +12649,8 @@
        "moutarde_four",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -12570,7 +12729,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -12646,7 +12806,8 @@
       "corrections": [
        "ail_oublié"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -12711,7 +12872,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -12795,7 +12957,8 @@
        "parenthèses",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -12876,7 +13039,8 @@
        "sauce_tomate_a_part",
        "saucisses_cuisson"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -12949,7 +13113,8 @@
        "curry_poêle",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -13026,7 +13191,8 @@
        "accord",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -13111,7 +13277,8 @@
        "légumes_portion",
        "paprika_four"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -13190,7 +13357,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -13275,7 +13443,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -13352,7 +13521,8 @@
        "accord",
        "légume_four"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -13421,7 +13591,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -13501,7 +13672,8 @@
        "parenthèses",
        "saucisses_cuisson"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -13579,7 +13751,8 @@
        "curry_poêle",
        "légumes_portion"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -13648,7 +13821,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -13729,7 +13903,8 @@
        "légume_four",
        "paprika_four"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -13810,7 +13985,8 @@
        "légumes_portion",
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -13884,7 +14060,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -14030,7 +14207,8 @@
        "parenthèses",
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -14107,7 +14285,8 @@
        "légumes_portion",
        "saucisses_cuisson"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -14176,7 +14355,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -14242,7 +14422,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -14332,7 +14513,8 @@
        "légumes_portion",
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -14403,7 +14585,8 @@
       "corrections": [
        "curry_poêle"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -14483,7 +14666,8 @@
       "corrections": [
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -14563,7 +14747,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -14638,7 +14823,8 @@
       "corrections": [
        "ail_oublié"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -14723,7 +14909,8 @@
        "parenthèses",
        "saucisses_cuisson"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -14802,7 +14989,8 @@
        "parenthèses",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -14889,7 +15077,8 @@
        "quinoa",
        "sauce_tomate_a_part"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -14968,7 +15157,8 @@
        "moutarde_four",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -15042,7 +15232,8 @@
       "lot": 1,
       "date": "2026-12-08",
       "resultat": "ok"
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -15113,7 +15304,8 @@
       "corrections": [
        "ail_oublié"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -15184,7 +15376,8 @@
       "corrections": [
        "curry_poêle"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -15262,7 +15455,8 @@
        "légumes_portion",
        "parenthèses"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   },
@@ -15341,7 +15535,8 @@
        "parenthèses",
        "quinoa"
       ]
-     }
+     },
+     "statut": "relue_auto"
     }
    }
   }

@@ -103,7 +103,7 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Plats au four (cuisses, pois chiches) : plus de « baisse le feu » pour le paprika, de « hors du feu » pour la moutarde, ni de « frotte la viande » sur des pois chiches (21 recettes). Ail haché mais jamais utilisé : étape ajoutée (16).
 - Portions de légumes relevées pour 4 : épinards 300 → 600 g, haricots verts 350 → 600 g, courgettes 2 → 3 (84 recettes, nutrition et version allégée recalculées).
 - Phrases : accords (« émiette-la », signes de cuisson au pluriel), parenthèses de modèle retirées, températures 200/210 °C contradictoires des légumes au four, « porte à ébullition » pour le quinoa, « plus du tout rosées » pour les saucisses, poêle enfin mise à chauffer avant le curry (26).
-- Statut inchangé (pas encore `valide_personne`). Vérificateur : 0 erreur. Cache `swipe-repas-6980-beta`.
+- Les 195 recettes relues passent au statut `relue_auto` (distinct de `valide_personne` : elles ne passent pas devant les recettes validées à la main). Vérificateur : 0 erreur. Cache `swipe-repas-6980-beta`.
 
 ## 6.9.7 (08/12/2026) — partager une recette = lien seul
 - Le bouton 📤 Partager de la fiche recette envoyait tout le texte (titre, ingrédients, étapes) puis le lien. La cause : `js/ui6.js` attrapait le clic avant `js/partages.js` (6.5.5), qui devait déjà n'envoyer que le lien.
