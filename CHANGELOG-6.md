@@ -96,6 +96,10 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.9.10 (08/12/2026) — recettes relues à la main validées
+- Les 123 recettes n° 5435 à 5557 (relues une par une et corrigées en 6.9.5) passent de `propose` à `valide_personne`, sur décision de Jérémy : elles passent devant les recettes non relues au swipe, à profil égal. Les n° 5558 à 5618 (lots desserts, midis, entrées) restent `propose`.
+- Seul le champ statut change. Vérificateur : 0 erreur. Cache `swipe-repas-6991-beta`.
+
 ## 6.9.9 (08/12/2026) — relecture des recettes synthétiques : lots 2 à 15 (fin)
 - Les 2 603 dernières recettes synthétiques relues avec `tools/relecture/` (mêmes règles que le lot 1) : 2 227 corrigées, 321 bonnes telles quelles, 55 en quarantaine (« … et tomates à la sauce tomate »). Aucune ligne retirée, aucun numéro déplacé (5 619 lignes).
 - Avec le lot 1, les 2 803 synthétiques sont toutes relues : 2 743 au statut `relue_auto`, 60 en quarantaine.
