@@ -96,6 +96,12 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.12.8 (08/12/2026) — vitesse de swipe et suivi de Daily Prédit
+- Demande de Jérémy (« mets en place les outils ») : les deux pièces qui manquaient au parcours.
+- Vitesse de swipe (js/gout.js) : un geste net (moins de 1,5 s) compte 1,3 fois plus dans les goûts, une longue hésitation (plus de 8 s) 0,7 fois. Si la fiche a été ouverte avant de décider, ou au-delà de 60 s, la vitesse ne compte pas. Tout reste sur le téléphone ; compteur M.vit.
+- Admin, onglet « 🔮 Daily Prédit » : taux de paris justes (objectif 8 sur 10), plats reconstruits gardés, réponses (confirmé, « J'évite », Daily s'est trompé), vitesse de swipe médiane, et le détail par aliment. Fonction Supabase admin_predit (lecture seule du journal anonyme, réservée au staff), SQL dans tools/supabase/admin_predit.sql, appliquée le 08/12.
+- Cache `swipe-repas-7090-beta`, gout.js `?v=7090`.
+
 ## 6.12.7 (08/12/2026) — profil moyen franco-belge et plats repères pour démarrer
 - Demande de Jérémy : un nouvel utilisateur part d'un fichier commun « ce qu'aime un Européen moyen, franco-belge d'abord ». Les premiers swipes passent par les grandes familles de cuisine, puis on approfondit et Daily Prédit entre en jeu.
 - data/profil-moyen.json (nouveau) :
