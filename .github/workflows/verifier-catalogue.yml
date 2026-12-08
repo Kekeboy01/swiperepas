@@ -2,9 +2,9 @@ name: Vérifier le catalogue
 
 on:
   push:
-    paths: ["data/recettes.json", "data/ingredients.json", "tools/verifier_catalogue.py"]
+    paths: ["data/recettes.json", "data/ingredients.json", "data/substitutions.json", "js/assemblage.js", "tools/verifier_catalogue.py", "tools/assemblage/**"]
   pull_request:
-    paths: ["data/recettes.json", "data/ingredients.json", "tools/verifier_catalogue.py"]
+    paths: ["data/recettes.json", "data/ingredients.json", "data/substitutions.json", "js/assemblage.js", "tools/verifier_catalogue.py", "tools/assemblage/**"]
 
 jobs:
   verifier:
@@ -18,6 +18,11 @@ jobs:
           python-version: "3.12"
       - name: Tests du vérificateur
         run: python -m unittest tools/test_verifier_catalogue.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Tests de l'assemblage par composants
+        run: node tools/assemblage/test_assemblage.js
       - name: Vérifier data/recettes.json
         env:
           BASE_PR: ${{ github.event.pull_request.base.sha }}

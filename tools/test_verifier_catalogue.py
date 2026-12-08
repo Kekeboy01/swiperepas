@@ -120,6 +120,39 @@ class Tests(unittest.TestCase):
         rap, _ = v.verifier(self.cat, TABLE)
         self.assertEqual(regles(rap), ["sauces"])
 
+    def _plat_type(self, groupe="g1", titre="{acc} maison"):
+        self.cat.append(recette("Plat type", ings="riz;200;g;E|poulet;2;pce;E|sel;2;pincée;F",
+                                meta={"plat_type": {"titre": titre, "places": [{"role": "acc", "groupe": groupe}]}}))
+        return {"groupes": {"g1": {"options": [{"titre": "Poulet riz", "equip": []},
+                                               {"titre": "Poulet riz curry", "equip": ["four"]}]}}}
+
+    def test_substitutions_ok(self):
+        subs = self._plat_type()
+        rap, _ = v.verifier(self.cat, TABLE, None, subs)
+        self.assertEqual(regles(rap), [])
+
+    def test_substitutions_composant_absent(self):
+        subs = self._plat_type()
+        subs["groupes"]["g1"]["options"].append({"titre": "Ancien plat"})  # en quarantaine
+        rap, _ = v.verifier(self.cat, TABLE, None, subs)
+        self.assertEqual(regles(rap), ["substitutions"])
+
+    def test_substitutions_groupe_ou_place_inconnus(self):
+        subs = self._plat_type(groupe="g9", titre="{acc} et {sauce}")
+        rap, _ = v.verifier(self.cat, TABLE, None, subs)
+        msgs = [r["message"] for r in rap.remarques if r["regle"] == "substitutions"]
+        self.assertEqual(len(msgs), 2)
+
+    def test_quasi_doublon_meme_groupe_tolere(self):
+        a = recette("Potatoes four", ings="riz;100;g;E")
+        b = recette("Potatoes air fryer", ings="riz;120;g;E")
+        self.cat += [a, b]
+        rap, _ = v.verifier(self.cat, TABLE)
+        self.assertIn("quasi-doublon", regles(rap, "AVERTISSEMENT"))
+        subs = {"groupes": {"frites": {"options": [{"titre": "Potatoes four"}, {"titre": "Potatoes air fryer"}]}}}
+        rap, _ = v.verifier(self.cat, TABLE, None, subs)
+        self.assertNotIn("quasi-doublon", regles(rap, "AVERTISSEMENT"))
+
 
 if __name__ == "__main__":
     unittest.main()

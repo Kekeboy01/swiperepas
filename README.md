@@ -10,6 +10,7 @@ Site statique publié par GitHub Pages sur deliswipe.com. Pas de compilation : l
 | `admin.html` | administration |
 | `data/recettes.json` | catalogue (le numéro d'une recette = sa ligne : ne jamais retirer une ligne) |
 | `data/ingredients.json` | valeurs nutritionnelles des ingrédients |
+| `data/substitutions.json` | table de substitution des composants des plats types (voir `tools/assemblage/LISEZ-MOI.md`) |
 | `tools/` | vérificateurs et outil de relecture (voir leurs LISEZ-MOI) |
 | `tests6/` | tests de l'app (Node + Chrome) |
 | `v6/` | ancienne version de test 6.0 |

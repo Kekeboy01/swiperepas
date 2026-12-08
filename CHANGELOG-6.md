@@ -96,6 +96,15 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.10.0 (08/12/2026) — plats assemblés à partir de composants
+- Idée de Jérémy : un plat type (« Steak frites salade ») est rempli par des recettes de composants, choisies selon le profil au lieu d'être figées. Moteur dans `js/assemblage.js`, table de substitution dans `data/substitutions.json`, mode d'emploi dans `tools/assemblage/LISEZ-MOI.md`.
+- L'ordre du choix : d'abord le matériel (jamais de potatoes au four sans four, ni au air fryer sans air fryer), puis le choix fait à la main sur la fiche, puis l'objectif « plus léger » (steak sans matière grasse, potatoes, sauce au poivre allégée, vinaigrette légère), puis les goûts et les allergies.
+- Le plafond de kcal du profil : l'accompagnement et la sauce sont réduits (jusqu'à 50 %). Si ça ne suffit pas, l'app passe aux options légères. La viande ne bouge pas.
+- La fiche affiche « 🧩 Assemblé pour toi » : chaque élément choisi, la raison, et les autres possibilités (grisées s'il manque l'appareil). Ingrédients, kcal, étapes et courses suivent le choix.
+- Catalogue : n° 5619 Frites maison, 5620 Steak de bœuf sans matière grasse, 5621 Sauce au poivre allégée, 5622 Salade verte vinaigrette, 5623 Salade verte vinaigrette légère (statut `propose`), 5624 Steak frites salade (plat type). N° 5532 (steak, sauce au poivre, potatoes, salade, figée) en quarantaine `remplacee_par_plat_type` : c'est maintenant la version légère du plat type. 5 625 lignes, aucune retirée.
+- Vérificateur : nouvelle règle « substitutions ». Deux composants du même groupe (potatoes four / air fryer) ne sont plus signalés comme quasi-doublons. Tests du moteur (`tools/assemblage/test_assemblage.js`) lancés par l'action « Vérifier le catalogue ».
+- Cache `swipe-repas-6995-beta`, `js/assemblage.js?v=6995`, `data/substitutions.json?v=6995`.
+
 ## 6.9.12 (08/12/2026) — rangement du dépôt, vérification du site
 - Anciens fichiers plus chargés par l'app (scripts de patch 5.x, rapports, consignes d'envoi, `app5134.js`, `app584.css`, copies `.bak5191`…) rangés dans `archives/`. Rien n'est supprimé ; voir `archives/LISEZ-MOI.md`. `README.md` décrit le dépôt.
 - `js/predit.js` (Daily Prédit, 6.9.1) ajouté au cache hors ligne : il était chargé par `index.html` mais absent de la liste du service worker. Cache `swipe-repas-6993-beta`.
