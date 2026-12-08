@@ -96,6 +96,12 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.9.12 (08/12/2026) — rangement du dépôt, vérification du site
+- Anciens fichiers plus chargés par l'app (scripts de patch 5.x, rapports, consignes d'envoi, `app5134.js`, `app584.css`, copies `.bak5191`…) rangés dans `archives/`. Rien n'est supprimé ; voir `archives/LISEZ-MOI.md`. `README.md` décrit le dépôt.
+- `js/predit.js` (Daily Prédit, 6.9.1) ajouté au cache hors ligne : il était chargé par `index.html` mais absent de la liste du service worker. Cache `swipe-repas-6993-beta`.
+- Nouvelle vérification automatique du site (`tools/verifier_site.py`, onglet Actions) : fichiers cités par les pages présents, JavaScript sans erreur de syntaxe, JSON lisibles, liste du service worker à jour.
+- Historique : versions 6.4.0 à 6.9.1 ajoutées ci-dessous (reconstituées depuis l'historique GitHub). `data/recettes.json` inchangé.
+
 ## 6.9.11 (08/12/2026) — relecture des desserts, midis et entrées (n° 5558 à 5618)
 - 61 recettes relues une par une : 55 bonnes, 6 phrases retouchées (« plus du tout rose à cœur » ×4, onigiris, salade thaïe). Détail : `tools/relecture/corrections/propositions-5558-5618.md`.
 - Les 61 passent de `propose` à `valide_personne`. Plus aucune recette active au statut `propose`.
@@ -162,6 +168,115 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - ⚠️ Pour qui régénère `data/recettes.json` : ne jamais retirer une ligne (les numéros bougeraient) ; une recette mise en quarantaine garde sa place, allégée de la même façon. Copie complète d'avant : PC, `99_SAUVEGARDE\recettes_complet_avant_6.9.2.json`.
 - Vérifié : app.js + ui6.js avant / après, 11 contrôles identiques (nombre de recettes, titres de chaque recette active, recettes autorisées, ingrédients, nutrition, prep meal, bases, sauces, planning enregistré, planning auto, liste de courses), 0 erreur JS ; tests t2 à t5 : mêmes résultats qu'avant.
 - Cache `swipe-repas-6920-beta`.
+
+## Versions 6.4.0 à 6.9.1 (02/12 au 07/12/2026)
+Reconstituées le 08/12/2026 à partir des messages de l'historique GitHub (le changelog n'avait pas été tenu pendant ces envois). Le détail de chaque version est dans le commit indiqué.
+
+### 6.9.1 (07/12/2026) — Daily Désir, Daily Prédit en mode ombre, favori visible (`7535e1c`)
+- Daily Désir remplace Daily devine : temps en ordre d'idée (+50 %), questions de sensations, double vérification, départage des envies contradictoires, « Poursuivre » jusqu'à 9 questions, mots mal compris appris dans le téléphone.
+- Daily Prédit (mode ombre) : ingrédients principaux, 5 refus sur 2 familles, 2 bonnes prédictions, question J'aime / Je n'aime pas / J'évite, section dans le profil.
+- Favori : cœur en haut de la fiche et sur la carte, section « Mes favoris » toujours visible dans Découvrir.
+- `data/desire.json` : étiquettes d'envie du Desire Engine (export partiel).
+
+### 6.9.0 (07/12/2026) — confidentialité (`01f7b1d`)
+- Accord demandé avant les statistiques, polices hébergées chez nous, responsable du traitement et âge minimum (16 ans).
+- 06/12 : recettes intégrées à l'app (wraps, burritos…) publiées pour le script des photos (`eefdf87`).
+
+### 6.8.6 (05/12/2026) (`f47a3ff`)
+- « Envoyer un essai » envoie la notification tout de suite ; vibration (montres connectées).
+
+### 6.8.5 (05/12/2026) (`f189ac5`)
+- Envois du journal et du goût collectif plus fiables (keepalive, toutes les 20 s, dès 15 lignes).
+
+### 6.8.4 (04/12/2026) (`be5fa9c`)
+- Recherche tolérante aux fautes (steack → steak), suites des recherches (ouvert, programmé, cuisiné, favori), fautes de frappe repérées dans l'admin.
+
+### 6.8.3 (04/12/2026) (`a8d0e03`)
+- Temps de décision, substitutions détaillées (de → vers), « pourquoi » demandé rarement ; onglet admin Substitutions (tableur, export CSV, raisons, temps de décision).
+
+### 6.8.2 (04/12/2026) (`9b3edef`)
+- Favoris (fiche, Découvrir, profil, synchro compte).
+- Journal d'événements pseudonyme (impressions, gestes, recherches, version du moteur), effacé à 90 jours, avec interrupteur ; entonnoir par plat et recherches dans l'admin.
+
+### 6.8.1 (04/12/2026) (`004e26e`)
+- « Retour » annule vraiment le swipe (semaine, goûts, envies, file anonyme).
+- Goûts appris par épisodes : un plat = une observation sur 10 jours, plus de double comptage.
+
+### 6.8.0 (04/12/2026) (`9227dde`)
+- Goût collectif anonyme (oui, non, vue, cuisiné, modifié, retour), profil type utilisé par le moteur de goût, onglet admin « Ce qui plaît » avec pistes, « J'ai déjà un compte » au démarrage.
+
+### 6.7.2 (04/12/2026) (`8401064`)
+- « Programmer » en boutons (jour, repas, personnes) partout, sans double ajout aux courses.
+
+### 6.7.1 (04/12/2026) (`46e20c4`)
+- Daily devine : « Voir la recette » ouvre bien la fiche, et on revient sur la réponse.
+
+### 6.7.0 (04/12/2026) (`eb6da78`)
+- Zones verte, orange, rouge et combinaisons repérées dans le moteur de goût ; écran « Ce que Daily a compris ».
+
+### 6.6.1 (04/12/2026) (`e6fa1f7`)
+- Le goût apprend aussi des plats cuisinés et de leur note.
+
+### 6.6.0 (04/12/2026) (`68d91b0`)
+- Fonctions réglables (gratuit, pub, premium, éteint), limite de Daily devine, notes de courses, inviter, dissocier un compte, modérateurs, liens courts recette et semaine.
+
+### 6.5.7 (04/12/2026) (`0ab68c9`)
+- Interrupteurs des fonctions dans l'admin (gratuit, premium, éteint).
+
+### 6.5.6 (04/12/2026) (`b8e0657`)
+- Présentation en 5 questions, compte proposé après la 1re semaine, soirs par défaut, garde allergènes de Daily, entonnoir des testeurs.
+
+### 6.5.5 (04/12/2026) (`3fc954e`)
+- Liens courts pour les recettes (`/r/`) et la semaine (`/s/`), sans le contenu dans le message ; ouverture d'une semaine partagée.
+
+### 6.5.4 (04/12/2026) (`0939c30`, `0c40406`)
+- Installation : bouton « Installer maintenant » retiré (faux « installée » sur tablettes Lenovo et Samsung), on guide vers le menu ⋮ de Chrome. Manifeste à adresse fixe pour reconnaître l'app déjà installée.
+
+### 6.5.3 (04/12/2026) (`a90e9b2`)
+- Installation : identité de l'app fixée (id, scope), détection « déjà installée sur ce téléphone », aide Samsung et Chrome.
+
+### 6.5.2 (04/12/2026) (`1278ee1`)
+- Vie privée à jour, bouton « Signaler un souci » (et onglet admin), nouveau swipe, liste de courses épurée, accueil : prochain repas prévu.
+
+### 6.5.1 (04/12/2026) (`b93e638`)
+- Rappels par notification (heure de cuisiner, sortir la viande, préparer la semaine, courses) par Web Push et Supabase.
+
+### 6.5.0 (04/12/2026) (`a735c8e`)
+- Présentation 7 « carnet de cuisine » : nouvel accueil (ce soir, semaine, idées), menu Découvrir, profil rangé en groupes, recherche en grille de photos.
+
+### 6.4.9 (04/12/2026) (`9cde9a9`)
+- Daily devine (façon jeu de devinettes), semaine partagée en famille sans doublons dans la liste, correction du lien photo.
+
+### 6.4.8 (04/12/2026) (`2461a73`)
+- Synchro de la semaine et des courses entre appareils, avertissement pour les allergies propres à l'appareil, liste familiale et notes partagées.
+
+### 6.4.7 (03/12/2026) (`fc03ca2`)
+- Fin du tuto : écran « Crée ton compte » (Google, e-mail ou invité).
+- Conditions : protection de la base de recettes (extraction, réutilisation, IA, copie du code) et `robots.txt` (`d5ca700`).
+
+### 6.4.6 (03/12/2026) (`f934150`)
+- Recherche : signale une recette rangée dans une autre catégorie (ex. crêpes en Dessert).
+
+### 6.4.5 (03/12/2026) (`3e41b7a`)
+- Recherche : dit quelles recettes sont cachées par le profil et pourquoi (allergie, santé, régime, calories).
+
+### 6.4.4 (03/12/2026) (`843f1b5`)
+- Lien court pour la liste de courses (deliswipe.com/l/xxxx), sans la liste dans le message.
+- 02/12 : l'onglet Mon profil ne plante plus avec un profil incomplet (`e0a625b`, cache v6447).
+
+### 6.4.3 (02/12/2026) (`01753ef`)
+- Photos des plats faites par l'IA d'OVH (Supabase) dans les cartes.
+- Page conditions d'utilisation (`conditions.html`) et lien dans Mon compte (`8fbc1a7`, `39d0bf7`).
+
+### 6.4.2 (02/12/2026) (`88bb4d8`)
+- Nouvelle mascotte Daily (toque DeliSwipe) : cuillère, basilic, livre de recettes.
+
+### 6.4.1 (02/12/2026) (`e47784e`)
+- « Installer l'application » en haut du profil (bouton direct ou gestes selon le téléphone) et page dédiée dans la visite guidée de Daily.
+
+### 6.4.0 (02/12/2026) (`8a6213d`)
+- Fin du mode bêta pour les utilisateurs : écran de test réservé aux testeurs (`?beta=1`), remplacements d'ingrédients pour tous, plus de mention TEST.
+- Juste avant : 6.4.0-beta.41, connexion Google en priorité, lien e-mail en option (`a43934c`) ; 6.4.0-beta.40, branches de basilic discrètes dans le fond de l'app (`73346ae`). Les bêtas 9 à 39 ne sont pas dans l'historique GitHub (envoyées avant le premier commit conservé).
 
 ## 6.4.0-beta.8 (29/11/2026)
 - 50 recettes de poisson (lot 1, statut propose, nutrition calculée par l'app) ; poissons ajoutés à data/ingredients.json depuis DICT_1.1 / Ciqual 2020.

@@ -43,3 +43,15 @@ Kcal par portion hors 60 à 1 100 pour un plat, temps hors 3 à 300 min, `portio
 ```
 python3 -m unittest tools/test_verifier_catalogue.py
 ```
+
+## Vérification du site
+
+`tools/verifier_site.py` contrôle le reste du site, à chaque envoi sur GitHub (action « Vérifier le site ») :
+
+- **erreur** : un fichier cité par `index.html`, `admin.html`, les pages légales ou `service-worker.js` est absent (fichier oublié lors d'un « Upload files ») ; un JavaScript chargé par l'app a une erreur de syntaxe ; un JSON de `data/` ou le manifeste est illisible ;
+- **avertissement** : un script ou une feuille de style d'`index.html` manque dans la liste hors ligne du service worker, ou y figure avec un autre `?v=`.
+
+```
+python3 tools/verifier_site.py
+python3 -m unittest tools/test_verifier_site.py
+```
