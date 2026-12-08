@@ -98,6 +98,7 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 
 ## 6.9.3 (08/12/2026) — desserts, midis, entrées : lot 1 et tags
 - 32 recettes ajoutées en fin de catalogue (n° 5558 à 5589, statut propose, à relire) : 12 desserts, 10 midis (boîte à lunch, froids ou rapides), 10 entrées dont 6 soupes. Uniquement des ingrédients déjà dans `data/ingredients.json` : nutrition et liste de courses calculées par l'app. Aucun doublon de titre actif.
+- Lot 2 : 29 recettes de plus (n° 5590 à 5618, statut propose) : 12 desserts (dont galette des rois), 7 midis, 10 entrées dont 4 soupes. Mêmes règles que le lot 1.
 - Tag `potage` ajouté aux 18 soupes actives qui ne l'avaient pas : le créneau « Soupe du midi / du soir » ne trouvait qu'une recette, il en trouve maintenant 25.
 - Tag `midi` ajouté à 22 plats actifs adaptés au midi (quiches, frittatas, omelettes, wraps, salades composées, croque, galettes) : recherche et préférence du midi. Les midis piochent toujours dans tous les plats, comme avant.
 - Aucune ligne retirée, aucun numéro déplacé. Cache `swipe-repas-6930-beta`.
