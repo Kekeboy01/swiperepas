@@ -179,5 +179,5 @@ function idxDe(t){return S.recipes.findIndex(x=>x&&x[1]===t&&!(x[11]||{}).quaran
 if(root.SRAdapt){const A=root.SRAdapt,l0=A.ligne,b0=A.boxFiche,asm=r=>!!(r&&r[11]&&r[11].assemblage),al=r=>((r&&r._sr&&r._sr.changes)||[]).some(c=>c.raison==='allergie');
  A.ligne=r=>asm(r)?(al(r)?'<p class="muted adapt-l">⚠️ Adapté pour ton allergie : vérifie les étiquettes.</p>':''):l0(r);
  A.boxFiche=(r,i)=>asm(r)?(al(r)?'<p class="adapt-al">⚠️ Recette adaptée pour ton allergie : vérifie bien les étiquettes des produits.</p>':''):b0(r,i)}
-root.SRAssemblage={toutAssembler,box,_table:()=>TABLE,_manuel:()=>MANUEL};
+root.SRAssemblage={toutAssembler,box,base:r=>BASE.get(r),_table:()=>TABLE,_manuel:()=>MANUEL};
 })(typeof window!=='undefined'?window:globalThis);
