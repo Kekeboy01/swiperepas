@@ -96,6 +96,16 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.12.6 (08/12/2026) — Daily Prédit reconstruit le plat avant la carte
+- Demande de Jérémy : Daily Prédit devine le swipe, et si un refus est prévu à cause d'un ingrédient, le moteur de substitution reconstruit le plat avant de le montrer.
+- Ingrédients concernés : ceux que Prédit tient pour sûrs, soit une hypothèse vérifiée (2 prédictions justes, état « demander »), soit une confirmation de la personne (« Je n'aime pas », « J'évite », ou « Oui » à la bande). Une simple hypothèse (« à éviter ») passe d'abord par la bande de vérification.
+- Dans tous les plats, l'ingrédient est remplacé avec la même table que « Changer » (swapCands), titre compris (« … et haricots verts au paprika »). Les choix manuels passent avant. Si le nouveau titre existe déjà au catalogue, on garde le plat existant et on met la copie de côté (quarantaine runtime doublon_predit).
+- Vérification : un plat reconstruit gardé compte +1, refusé −1. Refusé 2 fois et plus souvent que gardé : Daily arrête de remplacer cet ingrédient (autoStop), et le plat revient tel quel. Journal : predit p=auto.
+- « ↩️ Recette d'origine » dans la fenêtre « Changer » désactive aussi la reconstruction pour ce plat (localStorage sr517_autoOff).
+- Test : épinards sûrs → 574 plats reconstruits, 0 doublon actif, adaptAll en 126 ms ; 2 refus de plats reconstruits → épinards rendus.
+- Après « Oui » à la bande, c'est la reconstruction qui remplace l'ingrédient (titre compris), plus un échange manuel.
+- Cache `swipe-repas-7070-beta`, app.js, predit.js et refus-ingredient.js `?v=7070`.
+
 ## 6.12.5 (08/12/2026) — la bande ne vient que pour vérifier une prédiction de Daily
 - Demande de Jérémy : pas à chaque swipe. La bande « Juste un ingrédient qui te gêne ? » de la 6.12.4 ne s'affiche plus après chaque refus.
 - Elle vient seulement quand le plat refusé contient un ingrédient que Daily Prédit soupçonne (état « à éviter » ou « à demander ») : « Daily soupçonne X. C'est ça qui te gêne ? ».
