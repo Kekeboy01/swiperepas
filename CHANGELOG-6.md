@@ -96,6 +96,12 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.9.3 (08/12/2026) — desserts, midis, entrées : lot 1 et tags
+- 32 recettes ajoutées en fin de catalogue (n° 5558 à 5589, statut propose, à relire) : 12 desserts, 10 midis (boîte à lunch, froids ou rapides), 10 entrées dont 6 soupes. Uniquement des ingrédients déjà dans `data/ingredients.json` : nutrition et liste de courses calculées par l'app. Aucun doublon de titre actif.
+- Tag `potage` ajouté aux 18 soupes actives qui ne l'avaient pas : le créneau « Soupe du midi / du soir » ne trouvait qu'une recette, il en trouve maintenant 25.
+- Tag `midi` ajouté à 22 plats actifs adaptés au midi (quiches, frittatas, omelettes, wraps, salades composées, croque, galettes) : recherche et préférence du midi. Les midis piochent toujours dans tous les plats, comme avant.
+- Aucune ligne retirée, aucun numéro déplacé. Cache `swipe-repas-6930-beta`.
+
 ## 6.9.2 (08/12/2026) — catalogue allégé (−3,9 Mo)
 - Les 2 316 recettes en quarantaine (1 697 doublons exacts, 500 desserts « modèle absurde », 65 modèles génériques, 47 « incontournables », 7 coquilles vides) ne transportent plus leurs étapes : `data/recettes.json` passe de 14,3 à 10,4 Mo.
 - Elles restent **à leur place** dans le fichier (mêmes numéros), avec titre, ingrédients, temps et calories : les plannings, favoris et historiques déjà enregistrés sur les téléphones (qui gardent le numéro de la recette) ne changent pas. Leurs étapes sont remplacées par « Cette recette a été retirée du catalogue. »
