@@ -96,6 +96,11 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.9.11 (08/12/2026) — relecture des desserts, midis et entrées (n° 5558 à 5618)
+- 61 recettes relues une par une : 55 bonnes, 6 phrases retouchées (« plus du tout rose à cœur » ×4, onigiris, salade thaïe). Détail : `tools/relecture/corrections/propositions-5558-5618.md`.
+- Les 61 passent de `propose` à `valide_personne`. Plus aucune recette active au statut `propose`.
+- Vérificateur : 0 erreur. Cache `swipe-repas-6992-beta`.
+
 ## 6.9.10 (08/12/2026) — recettes relues à la main validées
 - Les 123 recettes n° 5435 à 5557 (relues une par une et corrigées en 6.9.5) passent de `propose` à `valide_personne`, sur décision de Jérémy : elles passent devant les recettes non relues au swipe, à profil égal. Les n° 5558 à 5618 (lots desserts, midis, entrées) restent `propose`.
 - Seul le champ statut change. Vérificateur : 0 erreur. Cache `swipe-repas-6991-beta`.

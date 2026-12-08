@@ -1,0 +1,2595 @@
+{
+ "lot": "propositions-5558-5618",
+ "date": "2026-12-08",
+ "recettes": {
+  "5558": {
+   "titre": "Poires Belle-Hélène",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Épluche les poires en gardant la queue. Porte l’eau à ébullition avec le sucre et la gousse de vanille fendue.",
+       "timer": 5
+      },
+      {
+       "text": "Plonge les poires dans le sirop et laisse frémir 15 à 20 min : la pointe d’un couteau entre sans forcer. Laisse-les refroidir dans le sirop.",
+       "timer": 18
+      },
+      {
+       "text": "Fais chauffer la crème jusqu’au premier frémissement, verse-la sur le chocolat en morceaux et mélange jusqu’à obtenir une sauce lisse.",
+       "timer": 3
+      },
+      {
+       "text": "Égoutte les poires, pose-les dans des coupes et nappe de sauce chocolat tiède.",
+       "timer": 0
+      }
+     ],
+     "famille": "fruits",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5559": {
+   "titre": "Tarte au citron",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 8,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Préchauffe le four à 180 °C. Étale la pâte dans un moule, pique le fond, couvre de papier cuisson et de légumes secs, et fais cuire à blanc 20 min. Retire le papier et prolonge 5 min.",
+       "timer": 25
+      },
+      {
+       "text": "Râpe le zeste de 2 citrons et presse les 3. Dans une casserole, fouette les œufs avec le sucre, ajoute le jus et les zestes.",
+       "timer": 0
+      },
+      {
+       "text": "Fais épaissir à feu doux sans cesser de fouetter, 5 à 8 min, jusqu’à ce que la crème nappe la cuillère. Hors du feu, ajoute le beurre en morceaux.",
+       "timer": 6
+      },
+      {
+       "text": "Verse la crème sur le fond de tarte et laisse prendre au frigo au moins 2 heures.",
+       "timer": 120
+      }
+     ],
+     "famille": "tarte",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5560": {
+   "titre": "Gaufres de Bruxelles",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 8,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Fais fondre le beurre. Sépare les blancs des jaunes.",
+       "timer": 2
+      },
+      {
+       "text": "Mélange la farine, la levure, le sucre, le sucre vanillé et le sel. Ajoute les jaunes, le beurre fondu puis le lait petit à petit en fouettant pour éviter les grumeaux.",
+       "timer": 0
+      },
+      {
+       "text": "Monte les blancs en neige et incorpore-les délicatement à la pâte. Laisse reposer 15 min pendant que le gaufrier chauffe.",
+       "timer": 15
+      },
+      {
+       "text": "Graisse légèrement le gaufrier, verse une louche de pâte et fais cuire 3 à 4 min, jusqu’à ce que la gaufre soit dorée et croustillante. Sers avec du sucre impalpable ou des fruits.",
+       "timer": 4
+      }
+     ],
+     "famille": "pate",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5561": {
+   "titre": "Petits pots de crème au chocolat",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 6,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Préchauffe le four à 150 °C. Chauffe le lait et la crème jusqu’au frémissement, hors du feu ajoute le chocolat en morceaux et mélange.",
+       "timer": 4
+      },
+      {
+       "text": "Fouette les jaunes avec le sucre, puis verse dessus le mélange chocolaté en fouettant doucement.",
+       "timer": 0
+      },
+      {
+       "text": "Répartis dans 6 ramequins posés dans un plat. Verse de l’eau chaude dans le plat à mi-hauteur des ramequins.",
+       "timer": 0
+      },
+      {
+       "text": "Enfourne 30 min : les crèmes sont prises sur les bords et encore un peu tremblotantes au centre. Laisse refroidir puis mets au frigo au moins 3 heures.",
+       "timer": 30
+      }
+     ],
+     "famille": "creme",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5562": {
+   "titre": "Fromage blanc, fruits rouges et miel",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Si les fruits rouges sont surgelés, laisse-les décongeler au frigo ou 2 min au micro-ondes.",
+       "timer": 0
+      },
+      {
+       "text": "Répartis le fromage blanc dans 4 bols, ajoute les fruits rouges, arrose de miel et parsème d’amandes concassées.",
+       "timer": 0
+      }
+     ],
+     "famille": "frais",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5563": {
+   "titre": "Banana bread",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 8,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Préchauffe le four à 175 °C et beurre un moule à cake. Écrase les bananes bien mûres à la fourchette.",
+       "timer": 0
+      },
+      {
+       "text": "Fouette les œufs avec le sucre, ajoute le beurre fondu et les bananes. Incorpore la farine, la levure et la cannelle, puis les noix concassées.",
+       "timer": 0
+      },
+      {
+       "text": "Verse dans le moule et enfourne 50 à 55 min : la lame d’un couteau ressort sèche. Laisse tiédir avant de démouler.",
+       "timer": 52
+      }
+     ],
+     "famille": "gateau",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5564": {
+   "titre": "Pommes au four, cannelle et raisins secs",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Préchauffe le four à 180 °C. Retire le cœur des pommes avec un vide-pomme sans les percer jusqu’en bas.",
+       "timer": 0
+      },
+      {
+       "text": "Mélange les raisins secs, le sucre et la cannelle, remplis le centre des pommes et pose une noisette de beurre sur chacune.",
+       "timer": 0
+      },
+      {
+       "text": "Pose-les dans un plat avec un fond d’eau et enfourne 30 min : la peau se fripe et la chair est fondante.",
+       "timer": 30
+      }
+     ],
+     "famille": "fruits",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5565": {
+   "titre": "Île flottante",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 6,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Sépare les blancs des jaunes. Chauffe le lait avec la gousse de vanille fendue.",
+       "timer": 4
+      },
+      {
+       "text": "Fouette les jaunes avec 80 g de sucre, verse le lait chaud dessus, puis remets à feu doux en remuant sans arrêt jusqu’à ce que la crème nappe la cuillère (sans bouillir). Laisse refroidir.",
+       "timer": 8
+      },
+      {
+       "text": "Monte les blancs en neige ferme avec le sel en ajoutant le reste du sucre à la fin.",
+       "timer": 0
+      },
+      {
+       "text": "Poche des grosses cuillerées de blancs 1 min de chaque côté dans de l’eau frémissante, égoutte-les. Pose-les sur la crème anglaise bien froide.",
+       "timer": 2
+      }
+     ],
+     "famille": "creme",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5566": {
+   "titre": "Muffins aux fruits rouges",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 12,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Préchauffe le four à 190 °C et garnis 12 empreintes à muffins de caissettes.",
+       "timer": 0
+      },
+      {
+       "text": "Mélange la farine, le sucre et la levure. Dans un autre bol, fouette les œufs, le lait et le beurre fondu.",
+       "timer": 0
+      },
+      {
+       "text": "Verse le liquide sur les poudres et mélange juste assez pour humidifier (la pâte reste grumeleuse), puis ajoute les fruits rouges.",
+       "timer": 0
+      },
+      {
+       "text": "Remplis les caissettes aux deux tiers et enfourne 20 à 22 min : ils sont dorés et une pique ressort sèche.",
+       "timer": 21
+      }
+     ],
+     "famille": "gateau",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5567": {
+   "titre": "Gâteau moelleux à l’orange",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 8,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Préchauffe le four à 180 °C. Râpe le zeste des oranges et presse leur jus.",
+       "timer": 0
+      },
+      {
+       "text": "Fouette les œufs avec le sucre jusqu’à ce que le mélange blanchisse. Ajoute le beurre fondu, le zeste et le jus.",
+       "timer": 0
+      },
+      {
+       "text": "Incorpore la farine et la levure, verse dans un moule beurré et enfourne 30 à 35 min : une lame ressort sèche.",
+       "timer": 32
+      }
+     ],
+     "famille": "gateau",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5568": {
+   "titre": "Tarte Tatin",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 6,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Préchauffe le four à 200 °C. Épluche les pommes et coupe-les en quartiers.",
+       "timer": 0
+      },
+      {
+       "text": "Dans un moule allant sur le feu, fais fondre le sucre à sec jusqu’à un caramel blond, ajoute le beurre en morceaux et mélange (attention aux projections).",
+       "timer": 6
+      },
+      {
+       "text": "Range les quartiers serrés sur le caramel, côté bombé dessous, et laisse cuire 10 min à feu moyen.",
+       "timer": 10
+      },
+      {
+       "text": "Couvre avec la pâte en rentrant les bords à l’intérieur, pique-la et enfourne 25 min. Laisse reposer 5 min puis retourne sur un plat.",
+       "timer": 25
+      }
+     ],
+     "famille": "tarte",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5569": {
+   "titre": "Gâteau de semoule aux raisins",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 6,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Porte le lait à ébullition avec le sucre et le sucre vanillé, verse la semoule en pluie et laisse cuire 10 min à feu doux en remuant.",
+       "timer": 12
+      },
+      {
+       "text": "Hors du feu, ajoute les raisins puis les œufs battus en mélangeant vite.",
+       "timer": 0
+      },
+      {
+       "text": "Verse dans un moule beurré et enfourne 20 min à 180 °C. Sers tiède ou froid, avec un caramel si tu veux.",
+       "timer": 20
+      }
+     ],
+     "famille": "creme",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5570": {
+   "titre": "Wraps falafels, houmous et crudités",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "plat",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Réchauffe les falafels 8 à 10 min au four à 200 °C (ou mange-les froids s’ils sont prêts à consommer).",
+       "timer": 9
+      },
+      {
+       "text": "Râpe les carottes, coupe les tomates en dés.",
+       "timer": 0
+      },
+      {
+       "text": "Tartine chaque tortilla de houmous, ajoute la salade, les crudités et les falafels écrasés grossièrement. Roule en serrant et coupe en deux.",
+       "timer": 0
+      },
+      {
+       "text": "Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+       "timer": 0
+      }
+     ],
+     "famille": "wrap",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "species": "vegetarien",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5571": {
+   "titre": "Buddha bowl aux pois chiches rôtis et houmous",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "plat",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Préchauffe le four à 200 °C. Égoutte et sèche les pois chiches, mélange-les avec l’huile, le paprika et le sel, étale-les sur une plaque et enfourne 25 min : ils sont croustillants.",
+       "timer": 25
+      },
+      {
+       "text": "Pendant ce temps, fais cuire le quinoa selon le paquet et laisse-le tiédir.",
+       "timer": 12
+      },
+      {
+       "text": "Râpe les carottes, coupe le concombre en dés.",
+       "timer": 0
+      },
+      {
+       "text": "Répartis le quinoa dans 4 bols avec les jeunes pousses d’épinards, les crudités, les pois chiches et une belle cuillère de houmous. Arrose d’un filet de citron.",
+       "timer": 0
+      },
+      {
+       "text": "Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais. Garde les pois chiches à part pour qu’ils restent croquants.",
+       "timer": 0
+      }
+     ],
+     "famille": "bowl",
+     "proteine_slot": "pois chiches",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "species": "vegetarien",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5572": {
+   "titre": "Pan bagnat",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "plat",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Fais durcir les œufs 10 min, passe-les sous l’eau froide et coupe-les en rondelles.",
+       "timer": 10
+      },
+      {
+       "text": "Coupe les tomates en rondelles, le poivron et l’oignon en fines lamelles.",
+       "timer": 0
+      },
+      {
+       "text": "Ouvre les 4 pains ronds, arrose l’intérieur d’huile et de vinaigre. Garnis de tomates, poivron, oignon, thon émietté, œufs et olives, puis sale.",
+       "timer": 0
+      },
+      {
+       "text": "Referme, presse bien et laisse reposer 15 min au frais pour que le pain s’imbibe. Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+       "timer": 15
+      }
+     ],
+     "famille": "sandwich",
+     "proteine_slot": "thon",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "species": "poisson",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5573": {
+   "titre": "Salade César au poulet",
+   "verdict": "corrigee",
+   "corrections": [
+    "rose_a_coeur"
+   ],
+   "champs": {
+    "5": "Fais cuire les filets de poulet dans 1 c. à soupe d’huile, 6 à 8 min par face : plus du tout rose à cœur, jus clair. Coupe-les en lamelles. Coupe le pain en dés et fais-les dorer 3 min à la poêle avec 1 c. à soupe d’huile et l’ail écrasé. Sauce : mélange le yaourt, la moutarde, le jus d’un demi-citron, la moitié du parmesan râpé, le reste d’huile, sel et poivre. Mélange la romaine coupée avec la sauce, ajoute le poulet, les croûtons et le reste du parmesan en copeaux. Ajoute les croûtons au dernier moment s’il y a une boîte à lunch. Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "plat",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Fais cuire les filets de poulet dans 1 c. à soupe d’huile, 6 à 8 min par face : plus du tout rose à cœur, jus clair. Coupe-les en lamelles.",
+       "timer": 14
+      },
+      {
+       "text": "Coupe le pain en dés et fais-les dorer 3 min à la poêle avec 1 c. à soupe d’huile et l’ail écrasé.",
+       "timer": 3
+      },
+      {
+       "text": "Sauce : mélange le yaourt, la moutarde, le jus d’un demi-citron, la moitié du parmesan râpé, le reste d’huile, sel et poivre.",
+       "timer": 0
+      },
+      {
+       "text": "Mélange la romaine coupée avec la sauce, ajoute le poulet, les croûtons et le reste du parmesan en copeaux. Ajoute les croûtons au dernier moment s’il y a une boîte à lunch.",
+       "timer": 0
+      },
+      {
+       "text": "Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+       "timer": 0
+      }
+     ],
+     "famille": "salade",
+     "proteine_slot": "poulet",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "species": "volaille",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "corrigee",
+      "par": "Claude, relecture une par une",
+      "corrections": [
+       "rose_a_coeur"
+      ]
+     }
+    }
+   }
+  },
+  "5574": {
+   "titre": "Salade de pâtes au pesto, tomates et mozzarella",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "plat",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Fais cuire les pâtes dans l’eau salée selon le paquet, égoutte et rafraîchis-les.",
+       "timer": 10
+      },
+      {
+       "text": "Pesto : mixe le basilic, les pignons, le parmesan, l’ail et l’huile.",
+       "timer": 0
+      },
+      {
+       "text": "Mélange les pâtes avec le pesto, les tomates en dés et la mozzarella en cubes.",
+       "timer": 0
+      },
+      {
+       "text": "Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+       "timer": 0
+      }
+     ],
+     "famille": "salade",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "species": "vegetarien",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5575": {
+   "titre": "Bowl de riz au saumon, avocat et concombre",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "plat",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Fais cuire le riz selon le paquet et laisse-le tiédir.",
+       "timer": 15
+      },
+      {
+       "text": "Fais cuire le saumon à la poêle 4 min par face : la chair devient opaque et se détache en lamelles. Émiette-le.",
+       "timer": 8
+      },
+      {
+       "text": "Coupe l’avocat et le concombre en dés, râpe les carottes.",
+       "timer": 0
+      },
+      {
+       "text": "Répartis le riz dans 4 bols, dispose le saumon et les légumes, arrose de sauce soja, d’huile de sésame et d’un filet de citron vert.",
+       "timer": 0
+      },
+      {
+       "text": "Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+       "timer": 0
+      }
+     ],
+     "famille": "bowl",
+     "proteine_slot": "saumon",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "species": "poisson",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5576": {
+   "titre": "Club sandwich au poulet",
+   "verdict": "corrigee",
+   "corrections": [
+    "rose_a_coeur"
+   ],
+   "champs": {
+    "5": "Fais cuire les filets de poulet 6 à 8 min par face à la poêle : plus du tout rose à cœur, jus clair. Coupe-les en tranches. Fais griller le bacon à la poêle 2 à 3 min et fais toaster le pain. Tartine les toasts de sauce. Monte en 3 étages : toast, poulet, laitue, toast, bacon, tomate, toast. Coupe en triangles et maintiens avec des piques.",
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "plat",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Fais cuire les filets de poulet 6 à 8 min par face à la poêle : plus du tout rose à cœur, jus clair. Coupe-les en tranches.",
+       "timer": 14
+      },
+      {
+       "text": "Fais griller le bacon à la poêle 2 à 3 min et fais toaster le pain.",
+       "timer": 3
+      },
+      {
+       "text": "Tartine les toasts de sauce. Monte en 3 étages : toast, poulet, laitue, toast, bacon, tomate, toast.",
+       "timer": 0
+      },
+      {
+       "text": "Coupe en triangles et maintiens avec des piques.",
+       "timer": 0
+      }
+     ],
+     "famille": "sandwich",
+     "proteine_slot": "poulet",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "species": "volaille",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "corrigee",
+      "par": "Claude, relecture une par une",
+      "corrections": [
+       "rose_a_coeur"
+      ]
+     }
+    }
+   }
+  },
+  "5577": {
+   "titre": "Wraps au saumon fumé, fromage blanc et concombre",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "plat",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Mélange le fromage blanc avec la ciboulette ciselée, un trait de citron et le poivre.",
+       "timer": 0
+      },
+      {
+       "text": "Coupe le concombre en fins bâtonnets.",
+       "timer": 0
+      },
+      {
+       "text": "Tartine les tortillas, ajoute la laitue, le saumon fumé et le concombre. Roule serré et coupe en deux.",
+       "timer": 0
+      },
+      {
+       "text": "À garder au frigo et à manger dans la journée (saumon fumé : bien au froid jusqu’au repas).",
+       "timer": 0
+      }
+     ],
+     "famille": "wrap",
+     "proteine_slot": "saumon",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "species": "poisson",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5578": {
+   "titre": "Nouilles froides au poulet et sésame",
+   "verdict": "corrigee",
+   "corrections": [
+    "rose_a_coeur"
+   ],
+   "champs": {
+    "5": "Fais cuire les nouilles selon le paquet, rafraîchis-les sous l’eau froide et égoutte. Fais sauter le poulet 6 à 8 min à la poêle : plus du tout rose à cœur. Laisse tiédir. Taille les carottes et le concombre en fins bâtonnets. Mélange la sauce soja, l’huile de sésame, le miel et le gingembre râpé, puis mélange avec les nouilles, le poulet et les légumes. Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "plat",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Fais cuire les nouilles selon le paquet, rafraîchis-les sous l’eau froide et égoutte.",
+       "timer": 5
+      },
+      {
+       "text": "Fais sauter le poulet 6 à 8 min à la poêle : plus du tout rose à cœur. Laisse tiédir.",
+       "timer": 7
+      },
+      {
+       "text": "Taille les carottes et le concombre en fins bâtonnets.",
+       "timer": 0
+      },
+      {
+       "text": "Mélange la sauce soja, l’huile de sésame, le miel et le gingembre râpé, puis mélange avec les nouilles, le poulet et les légumes.",
+       "timer": 0
+      },
+      {
+       "text": "Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+       "timer": 0
+      }
+     ],
+     "famille": "nouilles",
+     "proteine_slot": "poulet",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "species": "volaille",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "corrigee",
+      "par": "Claude, relecture une par une",
+      "corrections": [
+       "rose_a_coeur"
+      ]
+     }
+    }
+   }
+  },
+  "5579": {
+   "titre": "Cake salé jambon et olives",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "plat",
+     "statut": "valide_personne",
+     "portions": 6,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Préchauffe le four à 180 °C et beurre un moule à cake.",
+       "timer": 0
+      },
+      {
+       "text": "Mélange la farine et la levure, ajoute les œufs un à un, puis l’huile et le lait chaud. Poivre.",
+       "timer": 0
+      },
+      {
+       "text": "Incorpore le jambon en dés, les olives coupées et le fromage.",
+       "timer": 0
+      },
+      {
+       "text": "Verse dans le moule et enfourne 45 min : la lame d’un couteau ressort sèche.",
+       "timer": 45
+      },
+      {
+       "text": "Se garde 3 jours au frigo, bien emballé. Parfait en tranches pour la boîte à lunch.",
+       "timer": 0
+      }
+     ],
+     "famille": "cake",
+     "proteine_slot": "jambon",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "species": "porc",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5580": {
+   "titre": "Velouté de butternut",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "entree",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Épluche la butternut, retire les graines et coupe la chair en cubes. Émince l’oignon.",
+       "timer": 0
+      },
+      {
+       "text": "Fais revenir l’oignon 3 min dans l’huile, ajoute la courge et le bouillon.",
+       "timer": 3
+      },
+      {
+       "text": "Laisse cuire 25 min à petit feu : la courge s’écrase facilement.",
+       "timer": 25
+      },
+      {
+       "text": "Mixe avec la crème et la muscade, goûte et sale.",
+       "timer": 0
+      },
+      {
+       "text": "Au frigo dans les 2 heures : 2 jours au plus, ou au congélateur.",
+       "timer": 0
+      }
+     ],
+     "famille": "soupe",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5581": {
+   "titre": "Minestrone",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "entree",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Coupe tous les légumes en petits dés et les haricots verts en tronçons.",
+       "timer": 0
+      },
+      {
+       "text": "Fais revenir l’oignon, la carotte et le céleri 5 min dans l’huile.",
+       "timer": 5
+      },
+      {
+       "text": "Ajoute la courgette, les haricots, les tomates et le bouillon, laisse mijoter 20 min.",
+       "timer": 20
+      },
+      {
+       "text": "Ajoute les petites pâtes et prolonge le temps indiqué sur le paquet. Sale et sers avec du parmesan râpé.",
+       "timer": 9
+      },
+      {
+       "text": "Au frigo dans les 2 heures : 2 jours au plus, ou au congélateur.",
+       "timer": 0
+      }
+     ],
+     "famille": "soupe",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5582": {
+   "titre": "Soupe de petits pois à la menthe",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "entree",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Émince l’oignon et coupe la pomme de terre en petits dés. Fais revenir l’oignon 3 min dans l’huile.",
+       "timer": 3
+      },
+      {
+       "text": "Ajoute la pomme de terre et le bouillon, laisse cuire 10 min, puis les petits pois (surgelés, c’est très bien) et cuis encore 5 min.",
+       "timer": 15
+      },
+      {
+       "text": "Mixe avec les feuilles de menthe et la crème, sale. Elle se mange chaude ou froide.",
+       "timer": 0
+      },
+      {
+       "text": "Au frigo dans les 2 heures : 2 jours au plus, ou au congélateur.",
+       "timer": 0
+      }
+     ],
+     "famille": "soupe",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5583": {
+   "titre": "Velouté de céleri-rave",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "entree",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Épluche le céleri et la pomme de terre, coupe-les en cubes. Émince l’oignon.",
+       "timer": 0
+      },
+      {
+       "text": "Fais revenir l’oignon 3 min dans le beurre, ajoute les légumes et le bouillon.",
+       "timer": 3
+      },
+      {
+       "text": "Laisse cuire 25 min : le céleri est bien tendre.",
+       "timer": 25
+      },
+      {
+       "text": "Mixe avec la crème, sale, poivre et parsème de noix concassées.",
+       "timer": 0
+      },
+      {
+       "text": "Au frigo dans les 2 heures : 2 jours au plus, ou au congélateur.",
+       "timer": 0
+      }
+     ],
+     "famille": "soupe",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5584": {
+   "titre": "Soupe de tomates au basilic",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "entree",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Émince l’oignon et l’ail, fais-les revenir 3 min dans l’huile.",
+       "timer": 3
+      },
+      {
+       "text": "Ajoute les tomates, le bouillon et la pincée de sucre, laisse mijoter 20 min.",
+       "timer": 20
+      },
+      {
+       "text": "Mixe avec le basilic, ajoute un trait de crème, goûte et sale.",
+       "timer": 0
+      },
+      {
+       "text": "Au frigo dans les 2 heures : 2 jours au plus, ou au congélateur.",
+       "timer": 0
+      }
+     ],
+     "famille": "soupe",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5585": {
+   "titre": "Gaspacho",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "entree",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Coupe grossièrement les tomates, le concombre épluché, le poivron, l’oignon et l’ail.",
+       "timer": 0
+      },
+      {
+       "text": "Mixe le tout avec le pain, l’huile, le vinaigre et le sel jusqu’à obtenir une soupe lisse. Passe-la au tamis si tu la veux très fine.",
+       "timer": 0
+      },
+      {
+       "text": "Mets au frigo au moins 2 heures et sers bien frais.",
+       "timer": 120
+      },
+      {
+       "text": "Au frigo : 2 jours au plus, bien couvert.",
+       "timer": 0
+      }
+     ],
+     "famille": "soupe",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5586": {
+   "titre": "Céleri rémoulade au yaourt",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "entree",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Épluche le céleri, râpe-le finement et arrose-le aussitôt de jus de citron pour qu’il ne noircisse pas.",
+       "timer": 0
+      },
+      {
+       "text": "Mélange le yaourt et la moutarde, sale et poivre.",
+       "timer": 0
+      },
+      {
+       "text": "Mélange la sauce au céleri et laisse 30 min au frais avant de servir.",
+       "timer": 30
+      },
+      {
+       "text": "Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+       "timer": 0
+      }
+     ],
+     "famille": "crudites",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5587": {
+   "titre": "Concombre à la crème et ciboulette",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "entree",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Épluche le concombre une bande sur deux et coupe-le en fines rondelles. Sale-le et laisse dégorger 10 min, puis égoutte.",
+       "timer": 10
+      },
+      {
+       "text": "Mélange la crème, le vinaigre, la ciboulette ciselée et le poivre, puis le concombre.",
+       "timer": 0
+      },
+      {
+       "text": "Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+       "timer": 0
+      }
+     ],
+     "famille": "crudites",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5588": {
+   "titre": "Poireaux vinaigrette",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "entree",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Garde le blanc et le vert tendre des poireaux, fends-les et lave-les bien entre les feuilles.",
+       "timer": 0
+      },
+      {
+       "text": "Fais-les cuire 15 à 20 min à l’eau salée ou à la vapeur : ils sont fondants. Égoutte-les bien et laisse tiédir. Fais durcir les œufs 10 min.",
+       "timer": 18
+      },
+      {
+       "text": "Vinaigrette : mélange la moutarde, le vinaigre, l’échalote hachée, sel et poivre, puis l’huile.",
+       "timer": 0
+      },
+      {
+       "text": "Nappe les poireaux de vinaigrette et parsème d’œuf dur écrasé.",
+       "timer": 0
+      },
+      {
+       "text": "Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+       "timer": 0
+      }
+     ],
+     "famille": "crudites",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5589": {
+   "titre": "Avocat aux crevettes, sauce cocktail",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT1_0.1",
+     "type": "entree",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Sauce cocktail : mélange le yaourt grec, le ketchup et un trait de jus de citron, sale.",
+       "timer": 0
+      },
+      {
+       "text": "Coupe les avocats en deux, retire le noyau et arrose-les de citron.",
+       "timer": 0
+      },
+      {
+       "text": "Mélange les crevettes décortiquées et cuites avec la sauce et garnis-en les demi-avocats. Sers sur un lit de salade, bien frais.",
+       "timer": 0
+      },
+      {
+       "text": "À manger tout de suite : l’avocat noircit et les crevettes ne se gardent pas.",
+       "timer": 0
+      }
+     ],
+     "famille": "crudites",
+     "proteine_slot": "crevettes",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "species": "poisson",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5590": {
+   "titre": "Crème caramel",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 6,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Préchauffe le four à 160 °C. Fais fondre 100 g de sucre à sec jusqu’à un caramel blond et verse-le aussitôt au fond de 6 ramequins (attention, il brûle).",
+       "timer": 6
+      },
+      {
+       "text": "Chauffe le lait avec la gousse de vanille fendue. Fouette les œufs avec le reste du sucre, puis verse le lait chaud dessus en fouettant.",
+       "timer": 4
+      },
+      {
+       "text": "Répartis dans les ramequins, pose-les dans un plat rempli d’eau chaude à mi-hauteur et enfourne 40 min : la crème est prise mais tremble encore un peu au centre.",
+       "timer": 40
+      },
+      {
+       "text": "Laisse refroidir puis mets au frigo au moins 3 heures. Démoule en passant une lame sur le bord.",
+       "timer": 180
+      }
+     ],
+     "famille": "creme",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5591": {
+   "titre": "Cake au citron",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 8,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Préchauffe le four à 170 °C et beurre un moule à cake. Râpe le zeste des 2 citrons et presse-les.",
+       "timer": 0
+      },
+      {
+       "text": "Fouette les œufs et 150 g de sucre jusqu’à ce que ça blanchisse, ajoute le beurre fondu, le zeste et la moitié du jus.",
+       "timer": 0
+      },
+      {
+       "text": "Incorpore la farine et la levure, verse dans le moule et enfourne 45 min : une lame ressort sèche.",
+       "timer": 45
+      },
+      {
+       "text": "Chauffe le reste du jus avec 20 g de sucre et arrose le cake encore chaud.",
+       "timer": 1
+      }
+     ],
+     "famille": "gateau",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5592": {
+   "titre": "Financiers aux amandes",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 12,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Préchauffe le four à 200 °C. Mixe les amandes en poudre fine. Sépare les blancs des jaunes (garde les jaunes pour une crème).",
+       "timer": 0
+      },
+      {
+       "text": "Fais chauffer le beurre jusqu’à ce qu’il devienne noisette (doré, odeur de noisette), puis laisse tiédir.",
+       "timer": 4
+      },
+      {
+       "text": "Mélange la poudre d’amandes, le sucre et la farine, ajoute les blancs non battus puis le beurre noisette.",
+       "timer": 0
+      },
+      {
+       "text": "Remplis 12 petits moules beurrés et enfourne 12 à 15 min : les bords sont dorés.",
+       "timer": 13
+      }
+     ],
+     "famille": "gateau",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5593": {
+   "titre": "Galette des rois à la frangipane",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 8,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Préchauffe le four à 200 °C. Mixe les amandes en poudre. Mélange-les avec le beurre mou, le sucre et 2 œufs.",
+       "timer": 0
+      },
+      {
+       "text": "Pose un disque de pâte sur une plaque, étale la frangipane en laissant 2 cm de bord, glisse la fève. Mouille le bord et couvre du second disque en appuyant bien.",
+       "timer": 0
+      },
+      {
+       "text": "Dore avec le dernier œuf battu, dessine des traits avec la pointe d’un couteau et fais 3 petites entailles.",
+       "timer": 0
+      },
+      {
+       "text": "Enfourne 30 à 35 min : la galette est bien dorée et gonflée. Sers tiède.",
+       "timer": 32
+      }
+     ],
+     "famille": "tarte",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "fete": [
+      "epiphanie"
+     ],
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5594": {
+   "titre": "Madeleines au citron",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 12,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Fouette les œufs avec le sucre, ajoute la farine, la levure, le zeste du citron puis le beurre fondu tiède.",
+       "timer": 0
+      },
+      {
+       "text": "Couvre et laisse reposer la pâte au moins 1 heure au frigo : c’est ce qui donne la bosse.",
+       "timer": 60
+      },
+      {
+       "text": "Préchauffe le four à 220 °C. Remplis aux trois quarts des moules à madeleines beurrés.",
+       "timer": 0
+      },
+      {
+       "text": "Enfourne 4 min, baisse à 180 °C et prolonge 6 min : elles sont dorées et bombées.",
+       "timer": 10
+      }
+     ],
+     "famille": "gateau",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5595": {
+   "titre": "Tarte aux fraises",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 8,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Préchauffe le four à 180 °C. Fais cuire la pâte à blanc 20 min sous du papier cuisson et des légumes secs, puis 5 min à découvert. Laisse refroidir.",
+       "timer": 25
+      },
+      {
+       "text": "Crème pâtissière : fouette les jaunes avec le sucre et la farine. Verse le lait chaud vanillé dessus, remets sur feu moyen et fouette jusqu’à épaississement, puis 1 min de plus.",
+       "timer": 6
+      },
+      {
+       "text": "Couvre la crème au contact d’un film et laisse-la refroidir au frigo.",
+       "timer": 60
+      },
+      {
+       "text": "Étale la crème froide sur le fond de tarte et range les fraises lavées, équeutées et coupées en deux. Garde au frais et mange dans la journée.",
+       "timer": 0
+      }
+     ],
+     "famille": "tarte",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5596": {
+   "titre": "Clafoutis aux poires",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 6,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Préchauffe le four à 180 °C et beurre un plat. Épluche les poires et coupe-les en lamelles, range-les dans le plat.",
+       "timer": 0
+      },
+      {
+       "text": "Fouette les œufs avec le sucre et le sucre vanillé, ajoute la farine puis le lait petit à petit.",
+       "timer": 0
+      },
+      {
+       "text": "Verse sur les poires et enfourne 35 à 40 min : le clafoutis est doré et pris au centre. Sers tiède.",
+       "timer": 37
+      }
+     ],
+     "famille": "fruits",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5597": {
+   "titre": "Crumble poires et chocolat",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 6,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Préchauffe le four à 180 °C. Coupe les poires épluchées en dés et mets-les dans un plat avec le chocolat en morceaux.",
+       "timer": 0
+      },
+      {
+       "text": "Sable du bout des doigts la farine, le sucre et le beurre froid en dés jusqu’à obtenir des grosses miettes.",
+       "timer": 0
+      },
+      {
+       "text": "Parsème sur les fruits et enfourne 30 min : le dessus est doré et croustillant.",
+       "timer": 30
+      }
+     ],
+     "famille": "fruits",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5598": {
+   "titre": "Bananes rôties au miel et à la cannelle",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Épluche les bananes et coupe-les en deux dans la longueur.",
+       "timer": 0
+      },
+      {
+       "text": "Fais fondre le beurre à la poêle, dore les bananes 2 min par face, ajoute le miel et la cannelle et laisse caraméliser 1 min.",
+       "timer": 5
+      },
+      {
+       "text": "Sers chaud avec une cuillère de yaourt grec bien froid.",
+       "timer": 0
+      }
+     ],
+     "famille": "fruits",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5599": {
+   "titre": "Carpaccio d’oranges à la cannelle",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Pèle les oranges à vif au couteau, en retirant toute la peau blanche, et coupe-les en fines rondelles.",
+       "timer": 0
+      },
+      {
+       "text": "Dispose-les dans les assiettes, arrose de miel, saupoudre de cannelle et parsème de menthe ciselée. Sers frais.",
+       "timer": 0
+      }
+     ],
+     "famille": "fruits",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5600": {
+   "titre": "Yaourt glacé aux fruits rouges",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Mixe les fruits rouges surgelés avec le yaourt et le miel jusqu’à obtenir une glace lisse.",
+       "timer": 0
+      },
+      {
+       "text": "Sers tout de suite (texture glace à l’italienne) ou mets 1 heure au congélateur pour plus de tenue.",
+       "timer": 0
+      }
+     ],
+     "famille": "frais",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5601": {
+   "titre": "Sablés au beurre",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "dessert",
+     "statut": "valide_personne",
+     "portions": 12,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Sable la farine, le sucre, le sucre vanillé, le sel et le beurre froid du bout des doigts, ajoute le jaune et forme une boule sans trop pétrir.",
+       "timer": 0
+      },
+      {
+       "text": "Filme et laisse reposer 30 min au frigo. Préchauffe le four à 180 °C.",
+       "timer": 30
+      },
+      {
+       "text": "Étale la pâte sur 5 mm, découpe des formes et pose-les sur une plaque avec du papier cuisson.",
+       "timer": 0
+      },
+      {
+       "text": "Enfourne 10 à 12 min : les bords sont à peine dorés. Laisse refroidir sur grille.",
+       "timer": 11
+      }
+     ],
+     "famille": "biscuits",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5602": {
+   "titre": "Onigiris au thon",
+   "verdict": "corrigee",
+   "corrections": [
+    "phrase"
+   ],
+   "champs": {
+    "5": "Rince le riz jusqu’à ce que l’eau soit claire, fais-le cuire selon le paquet (couvert, sans remuer), puis laisse reposer 10 min. Mélange le vinaigre et le sucre, verse sur le riz chaud et laisse tiédir. Mélange le thon égoutté avec la sauce yaourt et un trait de sauce soja. Mains mouillées et légèrement salées, prends une boule de riz, creuse-la, mets une cuillère de thon, referme et presse en triangle. Sers avec le concombre en bâtonnets et la sauce soja. Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "plat",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Rince le riz jusqu’à ce que l’eau soit claire, fais-le cuire selon le paquet (couvert, sans remuer), puis laisse reposer 10 min.",
+       "timer": 25
+      },
+      {
+       "text": "Mélange le vinaigre et le sucre, verse sur le riz chaud et laisse tiédir.",
+       "timer": 0
+      },
+      {
+       "text": "Mélange le thon égoutté avec la sauce yaourt et un trait de sauce soja.",
+       "timer": 0
+      },
+      {
+       "text": "Mains mouillées et légèrement salées, prends une boule de riz, creuse-la, mets une cuillère de thon, referme et presse en triangle. Sers avec le concombre en bâtonnets et la sauce soja.",
+       "timer": 0
+      },
+      {
+       "text": "Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+       "timer": 0
+      }
+     ],
+     "famille": "riz",
+     "proteine_slot": "thon",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "species": "poisson",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "corrigee",
+      "par": "Claude, relecture une par une",
+      "corrections": [
+       "phrase"
+      ]
+     }
+    }
+   }
+  },
+  "5603": {
+   "titre": "Tartines avocat, œuf et saumon fumé",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "plat",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Fais cuire les œufs 7 min dans l’eau bouillante (jaune encore moelleux), passe-les sous l’eau froide et écale-les.",
+       "timer": 7
+      },
+      {
+       "text": "Fais griller 8 belles tranches de pain.",
+       "timer": 3
+      },
+      {
+       "text": "Écrase l’avocat avec le jus du citron et le poivre, tartine le pain.",
+       "timer": 0
+      },
+      {
+       "text": "Ajoute le saumon fumé et l’œuf coupé en deux. À manger tout de suite.",
+       "timer": 0
+      }
+     ],
+     "famille": "tartine",
+     "proteine_slot": "saumon",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "species": "poisson",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5604": {
+   "titre": "Salade liégeoise",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "plat",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Fais cuire les pommes de terre en morceaux 20 min dans l’eau salée et les haricots verts 10 min dans une autre casserole. Égoutte.",
+       "timer": 20
+      },
+      {
+       "text": "Fais dorer les lardons 5 min à la poêle, ajoute l’oignon émincé et laisse fondre 3 min.",
+       "timer": 8
+      },
+      {
+       "text": "Déglace avec le vinaigre en grattant le fond, puis verse sur les pommes de terre et les haricots chauds.",
+       "timer": 1
+      },
+      {
+       "text": "Mélange, poivre, sale peu et parsème de persil. Se mange tiède. Restes : au frigo dans l’heure, à manger dans les 48 h, réchauffés une seule fois et bien chauds.",
+       "timer": 0
+      }
+     ],
+     "famille": "salade",
+     "proteine_slot": "porc",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "species": "porc",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5605": {
+   "titre": "Salade de chou rouge, pommes, noix et poulet",
+   "verdict": "corrigee",
+   "corrections": [
+    "rose_a_coeur"
+   ],
+   "champs": {
+    "5": "Émince très finement le chou rouge, sale-le et masse-le 1 min avec le vinaigre pour l’attendrir. Fais cuire le poulet en lanières dans 1 c. à soupe d’huile, 6 à 8 min : plus du tout rose à cœur. Laisse tiédir. Coupe les pommes en dés, concasse les noix. Mélange tout avec le reste d’huile et le miel. Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "plat",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Émince très finement le chou rouge, sale-le et masse-le 1 min avec le vinaigre pour l’attendrir.",
+       "timer": 0
+      },
+      {
+       "text": "Fais cuire le poulet en lanières dans 1 c. à soupe d’huile, 6 à 8 min : plus du tout rose à cœur. Laisse tiédir.",
+       "timer": 7
+      },
+      {
+       "text": "Coupe les pommes en dés, concasse les noix. Mélange tout avec le reste d’huile et le miel.",
+       "timer": 0
+      },
+      {
+       "text": "Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+       "timer": 0
+      }
+     ],
+     "famille": "salade",
+     "proteine_slot": "poulet",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "species": "volaille",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "corrigee",
+      "par": "Claude, relecture une par une",
+      "corrections": [
+       "rose_a_coeur"
+      ]
+     }
+    }
+   }
+  },
+  "5606": {
+   "titre": "Salade thaïe de vermicelles au bœuf",
+   "verdict": "corrigee",
+   "corrections": [
+    "phrase"
+   ],
+   "champs": {
+    "5": "Plonge les vermicelles dans l’eau bouillante hors du feu le temps indiqué, rince à l’eau froide et égoutte. Saisis le bœuf 2 à 3 min à feu vif dans l’huile. Sauce : mélange le jus des citrons verts, la sauce soja et le sucre. Mélange les vermicelles, le concombre et les carottes en bâtonnets, le bœuf, la menthe et la coriandre ciselées, et la sauce. Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "plat",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Plonge les vermicelles dans l’eau bouillante hors du feu le temps indiqué, rince à l’eau froide et égoutte.",
+       "timer": 4
+      },
+      {
+       "text": "Saisis le bœuf 2 à 3 min à feu vif dans l’huile.",
+       "timer": 3
+      },
+      {
+       "text": "Sauce : mélange le jus des citrons verts, la sauce soja et le sucre.",
+       "timer": 0
+      },
+      {
+       "text": "Mélange les vermicelles, le concombre et les carottes en bâtonnets, le bœuf, la menthe et la coriandre ciselées, et la sauce. Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+       "timer": 0
+      }
+     ],
+     "famille": "salade",
+     "proteine_slot": "boeuf",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "species": "boeuf",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "corrigee",
+      "par": "Claude, relecture une par une",
+      "corrections": [
+       "phrase"
+      ]
+     }
+    }
+   }
+  },
+  "5607": {
+   "titre": "Salade mexicaine aux haricots rouges",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "plat",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Rince et égoutte les haricots et le maïs.",
+       "timer": 0
+      },
+      {
+       "text": "Coupe le poivron, les tomates, l’oignon et l’avocat en dés.",
+       "timer": 0
+      },
+      {
+       "text": "Mélange tout avec le jus du citron vert, l’huile, le cumin et le sel. Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+       "timer": 0
+      }
+     ],
+     "famille": "salade",
+     "proteine_slot": "haricots rouges",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "species": "vegetarien",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5608": {
+   "titre": "Muffins salés courgette et feta",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "plat",
+     "statut": "valide_personne",
+     "portions": 6,
+     "entier": true,
+     "steps": [
+      {
+       "text": "Préchauffe le four à 180 °C. Râpe la courgette et presse-la dans un torchon pour retirer l’eau.",
+       "timer": 0
+      },
+      {
+       "text": "Mélange la farine et la levure, ajoute les œufs, le lait et l’huile, puis la courgette, la feta émiettée, la menthe et le poivre (pas de sel, la feta l’est).",
+       "timer": 0
+      },
+      {
+       "text": "Répartis dans 12 moules à muffins et enfourne 25 min : ils sont dorés et une pique ressort sèche.",
+       "timer": 25
+      },
+      {
+       "text": "Se gardent 3 jours au frigo dans une boîte : parfaits pour la boîte à lunch.",
+       "timer": 0
+      }
+     ],
+     "famille": "cake",
+     "proteine_slot": "oeufs",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "species": "vegetarien",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5609": {
+   "titre": "Betteraves à l’échalote",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "entree",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Coupe les betteraves cuites en dés, hache l’échalote.",
+       "timer": 0
+      },
+      {
+       "text": "Mélange le vinaigre, le sel et l’huile, verse sur les betteraves et parsème de persil. Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+       "timer": 0
+      }
+     ],
+     "famille": "crudites",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5610": {
+   "titre": "Coleslaw",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "entree",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Émince très finement le chou et râpe les carottes.",
+       "timer": 0
+      },
+      {
+       "text": "Mélange le yaourt, la moutarde, le vinaigre, le sucre et le sel, puis les légumes.",
+       "timer": 0
+      },
+      {
+       "text": "Laisse 30 min au frais avant de servir. Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+       "timer": 30
+      }
+     ],
+     "famille": "crudites",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5611": {
+   "titre": "Rillettes de thon au fromage blanc",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "entree",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Égoutte bien le thon et écrase-le à la fourchette.",
+       "timer": 0
+      },
+      {
+       "text": "Mélange avec le fromage blanc, le jus d’un demi-citron, la ciboulette et le poivre. Mets 30 min au frais et sers sur du pain grillé.",
+       "timer": 30
+      },
+      {
+       "text": "Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+       "timer": 0
+      }
+     ],
+     "famille": "tartinable",
+     "proteine_slot": "thon",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "species": "poisson",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5612": {
+   "titre": "Caviar d’aubergine",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "entree",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Préchauffe le four à 200 °C. Pique les aubergines et enfourne-les entières 40 min : elles sont toutes molles.",
+       "timer": 40
+      },
+      {
+       "text": "Récupère la chair à la cuillère et laisse-la égoutter 10 min dans une passoire.",
+       "timer": 10
+      },
+      {
+       "text": "Écrase-la avec l’ail râpé, le jus de citron, l’huile, le cumin et le sel. Parsème de persil et sers frais avec du pain.",
+       "timer": 0
+      },
+      {
+       "text": "Restes : au frigo dans l’heure, à manger dans les 24 h, bien frais.",
+       "timer": 0
+      }
+     ],
+     "famille": "tartinable",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5613": {
+   "titre": "Champignons à la grecque",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "entree",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Nettoie les champignons et coupe-les en quatre. Émince l’oignon.",
+       "timer": 0
+      },
+      {
+       "text": "Fais revenir l’oignon 3 min dans l’huile, ajoute les champignons, les tomates, le vin, le jus du citron et le laurier.",
+       "timer": 3
+      },
+      {
+       "text": "Laisse cuire 15 min à découvert, sale à la fin. Laisse refroidir et parsème de coriandre. Se sert froid.",
+       "timer": 15
+      },
+      {
+       "text": "Au frigo : 3 jours au plus, bien couvert.",
+       "timer": 0
+      }
+     ],
+     "famille": "crudites",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5614": {
+   "titre": "Salade de fenouil à l’orange",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "entree",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Émince le fenouil très finement (à la mandoline si tu en as une).",
+       "timer": 0
+      },
+      {
+       "text": "Pèle les oranges à vif, coupe-les en rondelles en récupérant le jus.",
+       "timer": 0
+      },
+      {
+       "text": "Mélange le fenouil, les oranges, les olives, le jus, l’huile, sel et poivre. À manger dans la journée.",
+       "timer": 0
+      }
+     ],
+     "famille": "crudites",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5615": {
+   "titre": "Soupe de panais à la pomme",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "entree",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Épluche et coupe les panais, la pomme et l’oignon.",
+       "timer": 0
+      },
+      {
+       "text": "Fais revenir l’oignon 3 min dans le beurre, ajoute les panais, la pomme et le bouillon.",
+       "timer": 3
+      },
+      {
+       "text": "Laisse cuire 25 min : les panais sont tendres.",
+       "timer": 25
+      },
+      {
+       "text": "Mixe avec la crème et la muscade, sale.",
+       "timer": 0
+      },
+      {
+       "text": "Au frigo dans les 2 heures : 2 jours au plus, ou au congélateur.",
+       "timer": 0
+      }
+     ],
+     "famille": "soupe",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5616": {
+   "titre": "Soupe paysanne au chou",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "entree",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Émince le chou et le poireau, coupe les carottes et les pommes de terre en dés.",
+       "timer": 0
+      },
+      {
+       "text": "Fais revenir les lardons et le poireau 5 min dans une grande casserole (sans lardons, avec 1 c. à soupe d’huile).",
+       "timer": 5
+      },
+      {
+       "text": "Ajoute le reste des légumes, le laurier et le bouillon, laisse mijoter 35 min.",
+       "timer": 35
+      },
+      {
+       "text": "Retire le laurier, poivre. Se sert en morceaux, sans mixer.",
+       "timer": 0
+      },
+      {
+       "text": "Au frigo dans les 2 heures : 2 jours au plus, ou au congélateur.",
+       "timer": 0
+      }
+     ],
+     "famille": "soupe",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5617": {
+   "titre": "Soupe thaïe coco et crevettes",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "entree",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Porte à frémissement l’eau avec le cube de bouillon, le lait de coco et le gingembre en fines lamelles.",
+       "timer": 5
+      },
+      {
+       "text": "Ajoute les champignons émincés et laisse cuire 5 min.",
+       "timer": 5
+      },
+      {
+       "text": "Ajoute les crevettes décortiquées et laisse 3 min : elles deviennent roses et opaques.",
+       "timer": 3
+      },
+      {
+       "text": "Hors du feu, ajoute le jus du citron vert, la sauce soja et la coriandre. Au frigo dans les 2 heures, à manger sous 24 h.",
+       "timer": 0
+      }
+     ],
+     "famille": "soupe",
+     "proteine_slot": "crevettes",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "species": "poisson",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  },
+  "5618": {
+   "titre": "Velouté de navets",
+   "verdict": "ok",
+   "corrections": [],
+   "champs": {
+    "11": {
+     "source": "claude-creation-2026-12-08",
+     "creation": "DESSERTS_MIDIS_ENTREES_LOT2_0.1",
+     "type": "entree",
+     "statut": "valide_personne",
+     "portions": 4,
+     "entier": false,
+     "steps": [
+      {
+       "text": "Épluche et coupe les navets, la pomme de terre et l’oignon.",
+       "timer": 0
+      },
+      {
+       "text": "Fais revenir l’oignon 3 min dans le beurre, ajoute les légumes et le bouillon.",
+       "timer": 3
+      },
+      {
+       "text": "Laisse cuire 25 min, puis mixe avec la crème. Sale et parsème de ciboulette.",
+       "timer": 25
+      },
+      {
+       "text": "Au frigo dans les 2 heures : 2 jours au plus, ou au congélateur.",
+       "timer": 0
+      }
+     ],
+     "famille": "soupe",
+     "proteine_slot": "",
+     "validation": null,
+     "note": "Recette proposée par Claude, à relire par la personne avant publication.",
+     "relecture": {
+      "date": "2026-12-08",
+      "resultat": "ok",
+      "par": "Claude, relecture une par une"
+     }
+    }
+   }
+  }
+ }
+}
