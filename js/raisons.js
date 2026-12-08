@@ -17,7 +17,7 @@ function demander(plat,apres,choix,question){if(root.SRJournal&&root.SRJournal.c
  b.dataset.plat=plat||'';b.dataset.apres=apres;doc.body.appendChild(b);minuteur=setTimeout(fermer,10000)}
 doc.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.raison7 [data-rs],.raison7 [data-rsnon]');if(!t)return;e.stopPropagation();const b=doc.querySelector('.raison7');
  if(t.dataset.rs&&b&&root.SRJournal)root.SRJournal.noter('raison',b.dataset.plat||null,{apres:b.dataset.apres,r:t.dataset.rs});
- if(t.dataset.rs&&typeof root.toast==='function')root.toast('Merci, c’est noté 🙏');fermer()},true);
+ const plat=b&&b.dataset.plat;fermer();if(t.dataset.rs==='ingredient'&&b&&b.dataset.apres==='refus'&&root.SRRefusIngredient){const r=(S.recipes||[]).find(x=>x&&x[1]===plat);if(r){root.SRRefusIngredient.demander(r);return}}if(t.dataset.rs&&typeof root.toast==='function')root.toast('Merci, c’est noté 🙏')},true);
 app.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!b.dataset)return;const D=b.dataset;
  if(D.swipe!==undefined){swipes++;if(D.swipe!=='no')return;refus++;const r=S.deck&&S.deck[S.deckIndex];
   if(r&&!demandeSession&&swipes>5&&refus%20===0){demandeSession=true;const plat=r[1];setTimeout(()=>demander(plat,'refus',APRES_REFUS,'Pas pour toi parce que…'),350)}return}
