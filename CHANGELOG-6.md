@@ -96,6 +96,12 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.9.6 (08/12/2026) — statut des recettes : priorité aux recettes relues
+- L'app lit enfin le statut des recettes. Relue = `valide_personne` ou `valide` (315 au 08/12). Non relue = `propose` (184) ou synthétique sans statut (2 803).
+- Rien n'est masqué, aucun badge : au swipe, à profil égal, une recette relue passe devant une non relue. Les goûts (« J'aime »), le temps et les kcal restent prioritaires. Mesuré sur un profil neutre : 75 % de recettes relues dans les 20 premières cartes du soir, contre 37 % avant.
+- Dès qu'un lot relu passe en `valide_personne`, ses recettes remontent toutes seules, sans autre changement de code.
+- `data/recettes.json` inchangé. Cache `swipe-repas-6960-beta`, `js/app.js?v=6960`.
+
 ## 6.9.5 (08/12/2026) — relecture des recettes de poisson, plats et fêtes (n° 5434 à 5557)
 - Relecture des 124 recettes proposées entre le 29/11 et le 01/12 : 34 lignes corrigées, aucune ligne retirée, aucun numéro déplacé (5 619 lignes).
 - Moules marinières (5533) : 1 kg de moules par personne. Dans `data/ingredients.json`, les valeurs des moules sont ramenées au poids avec coquilles (part comestible ≈ 25 %) : 520 kcal par portion au lieu de 700 (seule recette avec des moules).
