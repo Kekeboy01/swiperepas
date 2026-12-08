@@ -96,6 +96,18 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.12.7 (08/12/2026) — profil moyen franco-belge et plats repères pour démarrer
+- Demande de Jérémy : un nouvel utilisateur part d'un fichier commun « ce qu'aime un Européen moyen, franco-belge d'abord ». Les premiers swipes passent par les grandes familles de cuisine, puis on approfondit et Daily Prédit entre en jeu.
+- data/profil-moyen.json (nouveau) :
+  - goûts moyens par trait (protéines, féculents, cuissons, sauces, cuisines), sur 20 avis fictifs pour s'effacer vite devant les vrais swipes ;
+  - taux d'appréciation estimé des aliments clivants (champignons, chicons, olives, abats…) ;
+  - 16 plats repères, un par famille (belge mijoté, brasserie, volaille, italien, pizza, mer, poisson, oriental, crème, fromage, asiatique, indien, tex-mex, végétarien, œuf, gratin belge), plus 8 versions rapides. Chaque repère a ses règles : ce qu'il teste et les aliments à soupçonner s'il est refusé (si_refus).
+  - Les valeurs sont **estimées**, pas mesurées. Le profil type du journal anonyme s'additionne déjà et prendra le dessus avec les données.
+- js/gout.js : le profil moyen est additionné au profil type du serveur. Pendant la découverte (12 premiers plats jugés), le paquet commence par un repère de chaque famille pas encore vue ; si le plat principal ne passe pas (temps, matériel, régime), sa version rapide le remplace.
+- js/predit.js : un repère refusé pointe ses aliments si_refus. Seuil de soupçon selon le profil moyen : 4 refus pour un aliment souvent pas aimé, 5 normalement, 6 pour un aliment que presque tout le monde aime.
+- js/compte.js : la mémoire de Daily Prédit, les refus et les plats « recette d'origine » suivent le compte (changement de téléphone).
+- Cache `swipe-repas-7080-beta`, gout.js, predit.js, compte.js et profil-moyen.json `?v=7080`.
+
 ## 6.12.6 (08/12/2026) — Daily Prédit reconstruit le plat avant la carte
 - Demande de Jérémy : Daily Prédit devine le swipe, et si un refus est prévu à cause d'un ingrédient, le moteur de substitution reconstruit le plat avant de le montrer.
 - Ingrédients concernés : ceux que Prédit tient pour sûrs, soit une hypothèse vérifiée (2 prédictions justes, état « demander »), soit une confirmation de la personne (« Je n'aime pas », « J'évite », ou « Oui » à la bande). Une simple hypothèse (« à éviter ») passe d'abord par la bande de vérification.
