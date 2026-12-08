@@ -97,13 +97,14 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
 ## 6.9.5 (08/12/2026) — relecture des recettes de poisson, plats et fêtes (n° 5434 à 5557)
-- Relecture des 124 recettes proposées entre le 29/11 et le 01/12 : 30 lignes corrigées, aucune ligne retirée, aucun numéro déplacé (5 619 lignes).
+- Relecture des 124 recettes proposées entre le 29/11 et le 01/12 : 32 lignes corrigées, aucune ligne retirée, aucun numéro déplacé (5 619 lignes).
 - Moules marinières (5533) : 1 kg de moules par personne. Dans `data/ingredients.json`, les valeurs des moules sont ramenées au poids avec coquilles (part comestible ≈ 25 %) : 520 kcal par portion au lieu de 700 (seule recette avec des moules).
 - Pizza margherita (5508) : le basilic s'ajoute à la sortie du four (l'étape était placée avant la cuisson).
 - Cabillaud au four, citron et pommes de terre rôties (5434) : quasi-doublon de la n° 5177, mise en quarantaine à sa place (`doublon_proche`, allégée comme en 6.9.2).
 - Restes à 24 h pour le poisson et les crevettes (8 recettes) ; plats froids sans « réchauffés » (4 recettes).
 - Ingrédients notés deux fois fusionnés (huile d'olive ×5, beurre ×1) ; huile retirée de la pizza jambon (5509), ajoutée au cordon bleu (5538) ; cuisses de poulet comptées à la pièce (5550 : 610 kcal au lieu de 802, les os ne comptent plus).
 - Tag `leger` retiré de 5486 et 5518. Trois titres ajustés pour coller à la recette : 5442 (tomates), 5468 (rillettes de maquereau), 5526 (thym). Phrases reprises : 5450, 5495, 5529, 5535, 5538, 5542, 5550.
+- Feuilletés apéro (5524) et mini-quiches (5525) : `entier` à vrai, comme les autres recettes en parts ; l'app affichait 1,5 fois les kcal (calcul sur 4 portions au lieu de 6 parts).
 - Non corrigé : 5444 (lait de pochage) et 5534 (graisse du magret jetée) gardent des calories un peu hautes, la table ne sait pas compter ce qu'on jette.
 - Tests t8 89/89 et t12 inchangés. Cache `swipe-repas-6950-beta`.
 
