@@ -50,19 +50,19 @@ function carte(r0){let r=r0;if(!r){if(S.view!=='swipe'||!Array.isArray(S.deck))r
  const ings=principaux(r).filter(i=>['eviter','demander'].includes(etat(i)));attente=ings.length?{plat:r[1],ings}:{plat:r[1],ings:[]}}
 
 /* ---------- appelé par gout.js à chaque geste (épisode) ---------- */
-function geste(r,v,etape){if(!r||!r[1]||!v)return;const ings=principaux(r);if(!ings.length)return;const fam=famille(r),k=r[1];
+function geste(r,v,etape){if(!r||!r[1]||!v)return;auto(r,v,etape);const ings=principaux(r);if(!ings.length){sauver();rafraichir();return}const fam=famille(r),k=r[1];
  for(const i of ings){const h=fiche(i);
   if(v<0){h.r[k]=fam;delete h.a[k]}else if(v>0){h.a[k]=fam;delete h.r[k]}
   if(attente&&attente.plat===k&&attente.ings.includes(i)&&etape==='swipe'){const juste=v<0;if(juste)h.j++;else h.f++;
    journal('predit',r,{i:i.slice(0,40),p:'non',ok:juste?1:0})}
   majEtat(i)}
- if(attente&&attente.plat===k)attente=null;sauver();setTimeout(demander,1500)}
+ if(attente&&attente.plat===k)attente=null;sauver();rafraichir();setTimeout(demander,1500)}
 
 /* ---------- la question (bêta : à chaque hypothèse mûre) ---------- */
 const LIBEL={aime:'J’aime',naime:'Je n’aime pas',evite:'J’évite'};
 function repondre(i,rep,r){const h=fiche(i),avant=h.etat;h.etat=rep;h.quand=new Date().toISOString().slice(0,10);
  if(rep==='aime'){h.r={};h.j=0}   /* Daily s'est trompé : on repart de zéro pour cet ingrédient */
- sauver();journal('raison',null,{k:rep==='aime'?'erreur_daily':rep==='naime'?'predit_confirme':'predit_evite',i:i.slice(0,40),avant});
+ if(rep!=='aime')delete h.autoStop;sauver();rafraichir();journal('raison',null,{k:rep==='aime'?'erreur_daily':rep==='naime'?'predit_confirme':'predit_evite',i:i.slice(0,40),avant});
  if(typeof root.toast==='function')root.toast(rep==='aime'?'Merci ! Daily s’était trompé, c’est noté.':rep==='naime'?'C’est noté : Daily en tiendra compte.':'C’est noté : tu l’évites, Daily s’en souviendra.')}
 function demander(){if(doc.querySelector('.predit7,.accord7,.ingr7')||S.view==='daily'||S.modal!=null)return;const i=Object.keys(P).find(x=>P[x].etat==='demander');if(!i)return;
  const b=doc.createElement('div');b.className='predit7';
@@ -86,11 +86,20 @@ function profil(){if(S.view!=='profile'||app.querySelector('[data-sec="predit"]'
 
 const tout=()=>{carte();profil()};new MutationObserver(tout).observe(app,{childList:true});setInterval(tout,1000);
 setInterval(demander,6000);
+/* ---------- 6.12.6 : le moteur reconstruit le plat avant la carte (js/app.js, autoPredit) ----------
+   Ingrédients « sûrs » : hypothèse vérifiée (demander = 2 prédictions justes), ou confirmée par la personne (naime, evite).
+   Un plat reconstruit gardé = +1 ; refusé = −1. Refusé 2 fois et plus souvent que gardé : on arrête de remplacer cet ingrédient (autoStop). */
+const SURS=['demander','naime','evite'];
+function cibles(){return Object.keys(P).filter(i=>SURS.includes(P[i].etat)&&!P[i].autoStop)}
+function auto(r,v,etape){const L=(r[11]&&r[11].predit_auto)||[];if(!L.length||etape!=='swipe')return;
+ for(const[de]of L){const i=N(de),h=P[i];if(!h)continue;if(v>0)h.auto_ok=(h.auto_ok||0)+1;else{h.auto_ko=(h.auto_ko||0)+1;if(h.auto_ko>=2&&h.auto_ko>(h.auto_ok||0))h.autoStop=true}
+  journal('predit',r,{i:i.slice(0,40),p:'auto',ok:v>0?1:0})}}
+let sigC='';function rafraichir(){const c=cibles().sort().join(',');if(c===sigC)return;sigC=c;try{if(typeof root.adaptAll==='function')root.adaptAll()}catch(e){}}
 /* ---------- 6.12.5 : vérifier une hypothèse juste après un refus (bande de js/refus-ingredient.js) ---------- */
 function soupcons(r){return principaux(r).filter(i=>['eviter','demander'].includes(etat(i)))}
 function verifier(i,r,oui){const h=fiche(i),avant=h.etat;
  if(oui){h.etat='naime';h.quand=new Date().toISOString().slice(0,10);journal('raison',r,{k:'predit_confirme',i:i.slice(0,40),avant,par:'bande'})}
  else{h.f++;if(r&&r[1])delete h.r[r[1]];majEtat(i);journal('raison',r,{k:'predit_infirme',i:i.slice(0,40),avant,par:'bande'})}
- sauver()}
-root.SRPredit={geste,soupcons,verifier,_carte:carte,principaux,famille,etat,memoire:()=>P,_reset:()=>{P={};sauver()}};
+ sauver();rafraichir()}
+root.SRPredit={geste,soupcons,verifier,cibles,_carte:carte,principaux,famille,etat,memoire:()=>P,_reset:()=>{P={};sauver()}};
 })(typeof window!=='undefined'?window:globalThis);

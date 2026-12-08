@@ -27,11 +27,11 @@ function demander(r){const id=S.recipes.indexOf(r),L=principaux(r);if(id<0||L.le
  b.dataset.id=id;b._r=r}
 function remplacer(b,nom){const r=b._r,id=Number(b.dataset.id);
  const base=(ORIG||S.recipes)[id];if(!base)return fermer();const key=base[1],sw=S.swaps[key]||{},src=(Object.entries(sw).find(([a,v])=>v===nom)||[nom])[0];
- const to=(swapCands(nom,r)||[])[0];
+ try{adaptAll()}catch(e){}const cur=S.recipes[id],fait=cur&&((cur[11]&&cur[11].predit_auto)||[]).find(([a])=>a===nom);   /* 6.12.6 : déjà reconstruit par Daily Prédit */
+ const to=fait?fait[1]:(swapCands(nom,r)||[])[0];
  if(root.SRJournal)root.SRJournal.noter('raison',r[1],{apres:'refus',r:'ingredient',ing:nom,par:to||null});
  if(!to){bande(`<div><b style="font-size:.92rem">Je n’ai pas de remplaçant sûr pour ${esc(nom)}.</b> Le plat reste de côté.</div><div style="display:flex;gap:.35rem;margin-top:.45rem"><button class="chip" data-ingr7jamais="${esc(nom)}">Jamais ${esc(de(nom))}</button><button class="chip" data-ingr7ok>OK</button></div>`,8000);return}
- refusAnnuler(r);S.swaps[key]={...sw,[src]:to};try{localStorage.setItem(K+'swaps',JSON.stringify(S.swaps))}catch(e){}
- adaptAll(true);const neuf=S.recipes[id];
+ refusAnnuler(r);if(!fait){S.swaps[key]={...sw,[src]:to};try{localStorage.setItem(K+'swaps',JSON.stringify(S.swaps))}catch(e){}adaptAll(true)}const neuf=S.recipes[id];
  if(neuf&&S.deck){const reste=S.deck.slice(S.deckIndex+1).filter(x=>x!==neuf);S.deck=S.deck.slice(0,S.deckIndex+1).concat([neuf],reste)}
  bande(`<div><b style="font-size:.92rem">C’est noté : ${esc(to)} à la place ${esc(de(nom))}.</b> Je te remets le plat juste après.</div><div style="display:flex;gap:.35rem;margin-top:.45rem"><button class="chip" data-ingr7jamais="${esc(nom)}">Jamais ${esc(de(nom))}, nulle part</button><button class="chip" data-ingr7ok>OK</button></div>`,8000);
  if(typeof render==='function')render()}
