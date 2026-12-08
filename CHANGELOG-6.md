@@ -96,6 +96,13 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.9.13 (08/12/2026) — quasi-doublons reliés en variantes
+- Les 3 paires signalées par le vérificateur (mêmes ingrédients) ne sont pas des doublons : même plat, autre cuisson ou version prep meal. Elles sont reliées par `méta.variante_de`, comme les currys (5298…) : la fiche affiche « 🔁 Aussi possible avec : … » et le vérificateur ne les signale plus.
+  - 5416 Potatoes au air fryer → 5415 Potatoes au four.
+  - 5426 Pâtes à la bolognaise maison (prep meal) → 5157 Spaghetti bolognaise.
+  - 1043 Pavés de saumon, riz et courgettes au citron (poêle) → 5178 Saumon en papillote, courgettes et riz.
+- Aucune ligne retirée, aucune quarantaine, aucun numéro déplacé. Vérificateur : 0 erreur, 0 avertissement. Cache `swipe-repas-6994-beta`.
+
 ## 6.9.12 (08/12/2026) — rangement du dépôt, vérification du site
 - Anciens fichiers plus chargés par l'app (scripts de patch 5.x, rapports, consignes d'envoi, `app5134.js`, `app584.css`, copies `.bak5191`…) rangés dans `archives/`. Rien n'est supprimé ; voir `archives/LISEZ-MOI.md`. `README.md` décrit le dépôt.
 - `js/predit.js` (Daily Prédit, 6.9.1) ajouté au cache hors ligne : il était chargé par `index.html` mais absent de la liste du service worker. Cache `swipe-repas-6993-beta`.
