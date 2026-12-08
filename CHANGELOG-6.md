@@ -96,6 +96,13 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.12.0 (08/12/2026) — Suggestions de la communauté
+- Demande de Jérémy : dans la fenêtre « Changer <ingrédient> », sous les alternatives, une partie « 👥 Suggestions de la communauté » (ex. sanglier à la place du porc dans la carbonade) et un champ « Proposer » (js/communaute.js).
+- Serveur : tables suggestions_communaute et suggestions_votes, fonctions suggerer_ingredient, suggestions_recette, admin_suggestions, admin_suggestion_decider, réglage suggestions_mode (tools/supabase/suggestions_communaute.sql). Aucune donnée personnelle : la recette, les deux ingrédients et l'identifiant d'appareil tiré au hasard. Limites : 2 à 40 lettres, 20 propositions par appareil et par jour.
+- Admin : onglet « 👥 Suggestions » (accepter / refuser, choix de l'affichage : après validation, dès 3 personnes, ou tout de suite).
+- Un ingrédient proposé absent du dictionnaire reprend les valeurs nutritionnelles de celui qu'il remplace (approximation).
+- Cache `swipe-repas-7010-beta`, communaute.js `?v=7010`.
+
 ## 6.11.3 (08/12/2026) — plus de bloc « Remplacer un ingrédient », « Mes notes » sur chaque recette
 - Décision de Jérémy : le bloc « 🔄 Remplacer un ingrédient » (pilote serveur, ~50 recettes) n'apparaît plus sur les fiches. On change un ingrédient en le touchant dans la liste (fenêtre « Changer … », déjà là) ; sur un plat assemblé, toucher l'ingrédient principal d'un élément ouvre son choix.
 - Tutoriel mis à jour. L'écran Bêta moteur reste inchangé.
