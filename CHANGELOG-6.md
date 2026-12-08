@@ -96,6 +96,11 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.12.1 (08/12/2026) — règles de régime complétées
+- Analyse du moteur : des recettes passaient les filtres de régime. Végétarien : chorizo, bacon, magret de canard, bouillon de volaille, poissons (truite, colin, lieu noir, merlu, maquereau, dorade, bar), moules, gélatine. Sans porc : bacon, boudin noir, tout jambon sauf de dinde/poulet/volaille. Vegan : nouilles aux œufs, cheddar, emmental, raclette, sauce yaourt, pâtes brisée et feuilletée, mayonnaise.
+- DIET_RULES (js/app.js) complétées : viande, porc, poisson, animal. Végétarien 566 → 529 recettes possibles (0 fuite), vegan 421 → 404, sans porc 3 039 → 3 035 ; profil classique inchangé (3 282).
+- Cache `swipe-repas-7020-beta`, app.js `?v=7020`.
+
 ## 6.12.0 (08/12/2026) — Suggestions de la communauté
 - Demande de Jérémy : dans la fenêtre « Changer <ingrédient> », sous les alternatives, une partie « 👥 Suggestions de la communauté » (ex. sanglier à la place du porc dans la carbonade) et un champ « Proposer » (js/communaute.js).
 - Serveur : tables suggestions_communaute et suggestions_votes, fonctions suggerer_ingredient, suggestions_recette, admin_suggestions, admin_suggestion_decider, réglage suggestions_mode (tools/supabase/suggestions_communaute.sql). Aucune donnée personnelle : la recette, les deux ingrédients et l'identifiant d'appareil tiré au hasard. Limites : 2 à 40 lettres, 20 propositions par appareil et par jour.
