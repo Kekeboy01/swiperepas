@@ -253,7 +253,8 @@ app.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(!
  if(D.ingswap||D.sauce){state.sub6=null}
  if(D.recipe!==undefined){state.tab6='ing';state.sub6=null;state.cons6=null}
  if(D.add6r!==undefined){stop();program(Number(D.add6r));return}
- if(D.share6){stop();if(D.share6==='semaine')return partager('Ma semaine',texteSemaine());const i=Number(D.share6.slice(1));return partager(state.recipes[i][1],recipeText(i),recipeLink(i))}
+ // 6.9.7 : partage = lien seul. Si js/partages.js est chargé, on le laisse faire (lien court), sinon titre + lien, jamais le texte complet
+ if(D.share6){if(window.SRPartages)return;stop();if(D.share6==='semaine')return partager('Ma semaine','📅 Ma semaine de repas sur DeliSwipe :',location.origin+'/');const i=Number(D.share6.slice(1));return partager(state.recipes[i][1],'🍽️ '+state.recipes[i][1]+' :',recipeLink(i))}
  if(D.pnum){stop();const[k,dv]=D.pnum.split('|'),lim={people:[1,12]}[k]||[0,7];P()[k]=Math.max(lim[0],Math.min(lim[1],(Number(P()[k])||0)+Number(dv)));if(k==='people')syncPeople&&syncPeople();save();render();return}
  if(D.popt){stop();const[k,v]=D.popt.split('|');P()[k]=v==='true'?true:v==='false'?false:isNaN(v)?v:Number(v);if(k==='prepMeal'){P().mealprep=P().prepMeal?'oui':'non';P()._mp=P().mealprep}if(k==='mode'){P().goal=v==='allege'?'leger':v==='equilibre'?'equilibre':P().proteine?'muscle':'plaisir';P()._goal=P().goal}if(k==='proteine'&&P().mode==='normal'){P().goal=P().proteine?'muscle':'plaisir';P()._goal=P().goal}if(k==='mode'||k==='proteine'){const g=[P().mode==='allege'?'leger':P().mode==='equilibre'?'equilibre':null,P().proteine?'muscle':null].filter(Boolean);P().goals=g.length?g:['plaisir']}if(k==='cookTime')state.week.time=Math.max(20,Number(v));save();render();return}
 },true);

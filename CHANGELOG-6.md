@@ -96,6 +96,12 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.9.7 (08/12/2026) — partager une recette = lien seul
+- Le bouton 📤 Partager de la fiche recette envoyait tout le texte (titre, ingrédients, étapes) puis le lien. La cause : `js/ui6.js` attrapait le clic avant `js/partages.js` (6.5.5), qui devait déjà n'envoyer que le lien.
+- Maintenant `ui6.js` laisse `partages.js` faire : le message contient seulement « 🍽️ Titre — à découvrir sur DeliSwipe : » et le lien (court `/r/…` si le serveur répond, sinon `/#r=n°`). Même chose pour « Partager ma semaine » : plus la liste des plats, juste le lien.
+- Si `partages.js` n'est pas chargé : titre + lien, jamais le texte complet (fiche ui6 et ancien bouton de `app.js`).
+- Cache `swipe-repas-6970-beta`, `js/app.js?v=6970`, `js/ui6.js?v=6970`. `data/recettes.json` inchangé.
+
 ## 6.9.6 (08/12/2026) — statut des recettes : priorité aux recettes relues
 - L'app lit enfin le statut des recettes. Relue = `valide_personne` ou `valide` (315 au 08/12). Non relue = `propose` (184) ou synthétique sans statut (2 803).
 - Rien n'est masqué, aucun badge : au swipe, à profil égal, une recette relue passe devant une non relue. Les goûts (« J'aime »), le temps et les kcal restent prioritaires. Mesuré sur un profil neutre : 75 % de recettes relues dans les 20 premières cartes du soir, contre 37 % avant.
