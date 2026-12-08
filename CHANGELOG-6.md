@@ -97,11 +97,11 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
 ## 6.9.13 (08/12/2026) — quasi-doublons reliés en variantes
-- Les 3 paires signalées par le vérificateur (mêmes ingrédients) ne sont pas des doublons : même plat, autre cuisson ou version prep meal. Elles sont reliées par `méta.variante_de`, comme les currys (5298…) : la fiche affiche « 🔁 Aussi possible avec : … » et le vérificateur ne les signale plus.
-  - 5416 Potatoes au air fryer → 5415 Potatoes au four.
+- 2 des 3 paires signalées par le vérificateur (mêmes ingrédients) sont deux plats voisins, pas des doublons. Elles sont reliées par `méta.variante_de`, comme les currys (5298…) : la fiche affiche « 🔁 Aussi possible avec : … » et le vérificateur ne les signale plus.
   - 5426 Pâtes à la bolognaise maison (prep meal) → 5157 Spaghetti bolognaise.
   - 1043 Pavés de saumon, riz et courgettes au citron (poêle) → 5178 Saumon en papillote, courgettes et riz.
-- Aucune ligne retirée, aucune quarantaine, aucun numéro déplacé. Vérificateur : 0 erreur, 0 avertissement. Cache `swipe-repas-6994-beta`.
+- Potatoes au four (5415) et au air fryer (5416) : non reliées. Ce sont des recettes de base (accompagnement), jamais proposées comme plat ; le choix de la cuisson selon l'équipement sera traité à part. Elles restent signalées en avertissement.
+- Aucune ligne retirée, aucune quarantaine, aucun numéro déplacé. Vérificateur : 0 erreur, 2 avertissements (5415/5416). Cache `swipe-repas-6994-beta`.
 
 ## 6.9.12 (08/12/2026) — rangement du dépôt, vérification du site
 - Anciens fichiers plus chargés par l'app (scripts de patch 5.x, rapports, consignes d'envoi, `app5134.js`, `app584.css`, copies `.bak5191`…) rangés dans `archives/`. Rien n'est supprimé ; voir `archives/LISEZ-MOI.md`. `README.md` décrit le dépôt.
