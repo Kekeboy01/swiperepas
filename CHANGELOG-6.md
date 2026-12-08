@@ -96,6 +96,13 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.11.0 (08/12/2026) — plats populaires en plats types
+- 8 plats populaires servis avec des potatoes deviennent des plats types « plat + accompagnement » : burgers maison, burger au cheddar, carbonnade, vol-au-vent, poulet rôti compote, boulets liégeoise, moules, nuggets. Version classique : avec des frites maison. En « plus léger » : potatoes au four ou au air fryer, selon le matériel.
+- Les 4 burgers maison (bœuf, porc, poulet, dinde) ne font plus qu'un plat type, avec la viande au choix : bœuf par défaut, volaille en « plus léger », jamais de porc pour un profil sans porc.
+- Composants n° 5625 à 5635, repris mot pour mot des recettes relues, sans les pommes de terre. Plats types n° 5636 à 5643. Les 11 recettes figées d'origine (5340, 5360, 5361, 5362, 5484, 5527, 5528, 5529, 5531, 5533, 5537) passent en quarantaine `remplacee_par_plat_type`. 5 644 lignes, aucune retirée.
+- Moteur : la préparation d'un élément qui démarre tard (les frites d'une carbonnade) arrive juste avant sa cuisson, et plus au tout début. Les plats types peuvent finir par une phrase « Restes ». Un régime (sans porc…) s'applique aussi aux plats assemblés : l'app assemble avec les composants adaptés.
+- Vérificateur : 0 erreur, 0 avertissement. Tests du moteur : 15/15. Cache `swipe-repas-6997-beta`, `js/assemblage.js?v=6997`.
+
 ## 6.10.1 (08/12/2026) — deux quasi-doublons reliés comme variantes
 - N° 5426 « Pâtes à la bolognaise maison » devient une variante de n° 5157 « Spaghetti bolognaise », et n° 1043 « Pavés de saumon, riz et courgettes au citron » une variante de n° 5178 « Saumon en papillote, courgettes et riz » (`méta.variante_de`, mécanisme existant : la fiche affiche « Aussi possible avec »). Aucune ligne retirée, aucune quarantaine. Repris de l'ancienne PR 12, fermée ; le lien entre les deux potatoes est abandonné (ce sont deux composants du même groupe depuis 6.10.0).
 - Vérificateur : 0 erreur, 0 avertissement. Cache `swipe-repas-6996-beta`.

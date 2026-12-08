@@ -20,6 +20,7 @@ import sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(os.path.dirname(ICI))
 sys.path.insert(0, os.path.dirname(ICI))
+sys.path.insert(0, ICI)
 from verifier_catalogue import calculer_nutrition  # noqa: E402
 
 SOURCE = "claude-creation-2026-12-08"
@@ -134,8 +135,9 @@ def main(argv=None):
             raise SystemExit(f"nutrition impossible : {row[1]} : {problemes}")
         row[7], row[8], row[9], row[10] = n
 
+    import plats_populaires as pp
     nums = {}
-    for row in COMPOSANTS:
+    for row in COMPOSANTS + pp.COMPOSANTS:
         nutrition(row)
         nums[row[1]] = placer(row)
 
@@ -144,30 +146,39 @@ def main(argv=None):
     manque = titres - {r[1] for r in composants}
     if manque:
         raise SystemExit(f"composants absents du catalogue : {sorted(manque)}")
-    entree = json.dumps({"plat": PLAT_TYPE, "composants": composants, "table": table_sub, "ING": ing}, ensure_ascii=False)
-    res = subprocess.run(["node", os.path.join(ICI, "assembler_defaut.js")], input=entree, capture_output=True, text=True, check=True)
-    plat = json.loads(res.stdout)
-    nutrition(plat)
-    i_plat = None
-    for i, r in enumerate(cat):
-        if (r[11] or {}).get("plat_type", {}).get("id") == "STEAK_FRITES_SALADE":
-            cat[i] = plat
-            i_plat = i
-    if i_plat is None:
-        cat.append(plat)
-        i_plat = len(cat) - 1
-    nums[plat[1]] = i_plat
 
-    m = cat[REMPLACEE][11]
+    def assembler(plat_type, remplacees):
+        entree = json.dumps({"plat": plat_type, "composants": composants, "table": table_sub, "ING": ing}, ensure_ascii=False)
+        res = subprocess.run(["node", os.path.join(ICI, "assembler_defaut.js")], input=entree, capture_output=True,
+                             text=True, check=True)
+        plat = json.loads(res.stdout)
+        nutrition(plat)
+        pid = plat_type[11]["plat_type"]["id"]
+        i_plat = None
+        for i, r in enumerate(cat):
+            if ((r[11] or {}).get("plat_type") or {}).get("id") == pid:
+                cat[i] = plat
+                i_plat = i
+        if i_plat is None:
+            cat.append(plat)
+            i_plat = len(cat) - 1
+        nums[plat[1]] = i_plat
+        for n in remplacees:
+            m = cat[n][11]
+            if m.get("quarantaine") in (None, "remplacee_par_plat_type"):
+                m["quarantaine"] = "remplacee_par_plat_type"
+                m["remplace_par"] = i_plat
+                print(f"n° {n} en quarantaine : {cat[n][1]} (remplacée par le plat type n° {i_plat})")
+
     if cat[REMPLACEE][1].startswith("Steak, sauce au poivre, potatoes"):
-        m["quarantaine"] = "remplacee_par_plat_type"
-        m["remplace_par"] = i_plat
+        assembler(PLAT_TYPE, [REMPLACEE])
+    for plat_type, remplacees in pp.plats_types(cat):
+        assembler(plat_type, remplacees)
 
     with open(a.catalogue, "w", encoding="utf-8") as f:
         f.write(json.dumps(cat, ensure_ascii=False, separators=(",", ":")))
     for t, n in nums.items():
         print(f"n° {n} : {t}")
-    print(f"n° {REMPLACEE} en quarantaine (remplacée par le plat type n° {i_plat})")
 
 
 if __name__ == "__main__":

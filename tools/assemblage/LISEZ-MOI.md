@@ -1,4 +1,4 @@
-# Assemblage des plats par composants (6.10.0)
+# Assemblage des plats par composants (6.10.0, 6.11.0)
 
 Un **plat type** (ex. « Steak frites salade ») n'est pas une recette figée : il liste des **places** (viande, accompagnement, légume, sauce). Chaque place est remplie par un **composant**, c'est-à-dire une recette du catalogue (frites maison, potatoes au four, steak sans matière grasse, sauce au poivre allégée…). L'app choisit le composant au moment de l'affichage, selon le profil.
 
@@ -9,6 +9,7 @@ Un **plat type** (ex. « Steak frites salade ») n'est pas une recette figée : 
 | `data/substitutions.json` | la table de substitution : pour chaque groupe, les composants qui peuvent remplir la même place |
 | `js/assemblage.js` | le moteur : choix des composants, fusion des ingrédients, kcal, étapes ; et la carte « 🧩 Assemblé pour toi » de la fiche |
 | `tools/assemblage/generer_plats_types.py` | ajoute ou met à jour les composants et le plat type dans `data/recettes.json` |
+| `tools/assemblage/plats_populaires.py` | lot 2 (6.11.0) : burgers, carbonnade, vol-au-vent, poulet compote, boulets, moules, nuggets |
 | `tools/assemblage/assembler_defaut.js` | calcule la version classique enregistrée dans le catalogue (même moteur que l'app) |
 | `tools/assemblage/test_assemblage.js` | tests du moteur sur le vrai catalogue |
 
@@ -22,7 +23,9 @@ Pour chaque place, dans cet ordre :
 4. **Les goûts et les allergies.** Un composant qu'elle n'aime pas, ou qui contient un de ses allergènes, est écarté.
 5. **Le plafond de kcal** (`Profil → max kcal par repas`). Si le plat le dépasse, l'accompagnement et la sauce (places `ajustable`) sont réduits, jusqu'à 50 % au plus. Si ça ne suffit pas, l'app reprend les options légères, sauf si la personne a choisi à la main. La viande ne bouge jamais.
 
-Ensuite, les ingrédients sont fusionnés (mêmes nom et unité additionnés). Les étapes suivent cet ordre : d'abord les préparations, puis les cuissons rangées par heure de départ (« Quand il reste environ 10 min : … »), puis ce qui se fait à froid, et enfin la phrase de service du plat type.
+Un régime (sans porc, végétarien…) adapte d'abord les composants : l'app assemble avec les versions adaptées.
+
+Ensuite, les ingrédients sont fusionnés (mêmes nom et unité additionnés). Les étapes suivent cet ordre : d'abord les préparations, puis les cuissons rangées par heure de départ (« Quand il reste environ 10 min : … »), puis ce qui se fait à froid, et enfin la phrase de service du plat type (et `apres`, par exemple les restes). La préparation d'un élément qui démarre plus de 20 min après le début arrive juste avant sa cuisson.
 
 ## Ajouter un plat type
 

@@ -1,4 +1,4 @@
-/* DeliSwipe — ASSEMBLAGE DES PLATS PAR COMPOSANTS 0.1 (6.10.0).
+/* DeliSwipe — ASSEMBLAGE DES PLATS PAR COMPOSANTS 0.2 (6.11.0 ; 0.1 en 6.10.0).
    Idée de Jérémy (08/12/2026) : on garde des recettes de composants (frites maison, potatoes, steak avec ou sans
    matière grasse, sauce au poivre classique ou allégée, salade…) et des « plats types » (ex. steak frites salade).
    À l'affichage, le moteur choisit pour chaque place du plat le meilleur composant dans la table de substitution
@@ -52,12 +52,16 @@ const remplir=(tpl,choix,champ)=>String(tpl||'').replace(/\{(\w+)\}/g,(m,k)=>{co
    (la plus longue commence, les autres arrivent « quand il reste environ X min »), puis ce qui se fait à froid. */
 function ordonner(choix){const prep=[],chaud=[],froid=[];
  choix.forEach((c,ci)=>{const L=etapesDe(c.r);let k=0;while(k<L.length&&!L[k].timer)k++;
-  if(k===L.length){if(L.length>1){prep.push(L[0]);froid.push(...L.slice(1))}else froid.push(...L);return}
-  prep.push(...L.slice(0,k));const reste=L.slice(k),d=reste.reduce((a,x)=>a+x.timer,0);chaud.push({ci,d,L:reste})});
- const T=Math.max(0,...chaud.map(x=>x.d)),ev=[];
- chaud.sort((a,b)=>b.d-a.d||a.ci-b.ci).forEach((c,rang)=>{let t=T-c.d;c.L.forEach((x,n)=>{let text=x.text;if(n===0&&rang>0){const r=Math.max(5,Math.round(c.d/5)*5);text=`Quand il reste environ ${r} min : ${minu(text)}`}ev.push({t,rang,n,text,timer:x.timer});t+=x.timer})});
+  if(k===L.length){if(L.length>1){prep.push({r:1e9,ci,x:L[0]});froid.push(...L.slice(1))}else froid.push(...L);return}
+  const reste=L.slice(k),d=reste.reduce((a,x)=>a+x.timer,0);chaud.push({ci,d,P:L.slice(0,k),L:reste})});
+ const T=Math.max(0,...chaud.map(x=>x.d)),ev=[],r5=v=>Math.max(5,Math.round(v/5)*5);
+ chaud.sort((a,b)=>b.d-a.d||a.ci-b.ci).forEach((c,rang)=>{let t=T-c.d;
+  /* préparation : au début, sauf pour un élément qui démarre tard (plus de 20 min après le début) : juste avant sa cuisson */
+  if(t>20&&c.P.length)c.P.forEach((x,n)=>ev.push({t:t-10,rang,n:n-100,text:n===0?`Quand il reste environ ${r5(c.d+10)} min : ${minu(x.text)}`:x.text,timer:0}));else c.P.forEach(x=>prep.push({r:rang,ci:c.ci,x}));
+  c.L.forEach((x,n)=>{let text=x.text;if(n===0&&rang>0)text=`Quand il reste environ ${r5(c.d)} min : ${minu(text)}`;ev.push({t,rang,n,text,timer:x.timer});t+=x.timer})});
  ev.sort((a,b)=>a.t-b.t||a.rang-b.rang||a.n-b.n);
- const out=prep.map(x=>({text:x.text,timer:0})).concat(ev.map(x=>({text:x.text,timer:x.timer})));
+ /* préparations : celle de l'élément qui cuit en premier vient juste avant sa cuisson */
+ prep.sort((a,b)=>b.r-a.r||a.ci-b.ci);const out=prep.map(p=>({text:p.x.text,timer:0})).concat(ev.map(x=>({text:x.text,timer:x.timer})));
  froid.forEach((x,n)=>out.push({text:n===froid.length-1&&chaud.length?`Juste avant de servir : ${minu(x.text)}`:x.text,timer:0}));
  return out}
 function fusion(listes){const m=new Map(),ordre=[];for(const L of listes)for(const x of L){const k=x.name+'|'+x.unit;if(!m.has(k)){m.set(k,{...x});ordre.push(k);continue}const y=m.get(k);if(x.flag==='F'&&y.flag==='F')y.qty=Math.max(y.qty,x.qty);else{y.qty+=x.qty;if(x.flag==='E')y.flag='E'}}return ordre.map(k=>m.get(k))}
@@ -72,7 +76,7 @@ function assembler(plat,choix,ctx){const pt=plat[11].plat_type;let f=1,note='';
    note=`Portion de ${noms} ramenée à ${Math.round(f*100)} % pour rester ${f>0.5?'sous':'au plus près de'} ${max} kcal par repas.`}}
  const L=fusion(parts.map(p=>p.c.ajustable&&f<1?p.L.map(x=>x.unit==='pincée'?x:{...x,qty:x.qty*f}):p.L));
  const ings=ecrireIngs(L),n=nutrition(ings,ctx.ING,4)||{kcal:0,prot:0,gluc:0,lip:0};
- const st=ordonner(choix);st.push({text:remplir(pt.service,choix,'article'),timer:0});
+ const st=ordonner(choix);st.push({text:remplir(pt.service,choix,'article'),timer:0});for(const t of pt.apres||[])st.push({text:t,timer:0});
  const chauds=choix.filter(c=>etapesDe(c.r).some(x=>x.timer));
  const temps=Math.max(...choix.map(c=>Number(c.r[2])||0))+(chauds.length>1?5:0);
  const out=plat.slice();out[1]=remplir(pt.titre,choix,'nom').replace(/\s+/g,' ').trim();out[1]=out[1][0].toUpperCase()+out[1].slice(1);
@@ -95,29 +99,34 @@ const S=state,LS='swiperepas_substitutions',LSM='sr517_assemblage';
 let TABLE=null;try{const c=root.localStorage.getItem(LS);if(c)TABLE=JSON.parse(c)}catch(e){}
 let MANUEL={};try{MANUEL=JSON.parse(root.localStorage.getItem(LSM)||'{}')||{}}catch(e){}
 const saveM=()=>{try{root.localStorage.setItem(LSM,JSON.stringify(MANUEL))}catch(e){}};
-fetch('./data/substitutions.json?v=6995',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(!d||!d.groupes)return;const neuf=JSON.stringify(d)!==JSON.stringify(TABLE);TABLE=d;try{root.localStorage.setItem(LS,JSON.stringify(d))}catch(e){}if(neuf&&typeof root.render==='function')root.render()}).catch(()=>{});
+fetch('./data/substitutions.json?v=6997',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(!d||!d.groupes)return;const neuf=JSON.stringify(d)!==JSON.stringify(TABLE);TABLE=d;try{root.localStorage.setItem(LS,JSON.stringify(d))}catch(e){}if(neuf&&typeof root.render==='function')root.render()}).catch(()=>{});
 const P=()=>S.profile||{};
 const leger=()=>{const p=P();return p.mode==='allege'||(Array.isArray(p.goals)&&p.goals.includes('leger'))||p.goal==='leger'};
 const idPlat=r=>(r[11].plat_type&&r[11].plat_type.id)||r[11].base_id||'';
-/* le plat type d'origine (gardé à part : la ligne affichée est remplacée par la version assemblée) */
-const ORIG=new WeakMap();
-function parTitre(){const m=new Map();for(const r of S.recipes){if(!r||!r[1])continue;const o=ORIG.get(r)||r;if(o[11]&&o[11].plat_type)continue;if(!m.has(r[1]))m.set(r[1],r)}return m}
-function exclu(r){try{return !!allergyHit(r)||(typeof dislikeHit==='function'&&dislikeHit(r).length>0)}catch(e){return false}}
+/* le plat type d'origine (gardé à part : la ligne affichée est remplacée par la version assemblée).
+   L'app (adaptAll, régime) peut remplacer une ligne par une copie adaptée : on retrouve l'original par sa
+   position dans ORIG (app.js), et on assemble avec les composants adaptés (ex. sans porc). */
+const BASE=new WeakMap();
+const origApp=k=>{try{return (typeof ORIG!=='undefined'&&ORIG&&ORIG[k])||null}catch(e){return null}};
+const estType=r=>!!(r&&r[11]&&r[11].plat_type);
+function platDe(r,k){if(BASE.has(r))return BASE.get(r);const o=origApp(k);if(o&&o!==r){if(BASE.has(o))return BASE.get(o);if(estType(o))return o}return estType(r)?r:null}
+function parTitre(){const m=new Map();S.recipes.forEach((r,k)=>{if(!r||!r[1])return;const o=origApp(k),b=(o&&(BASE.get(o)||o))||BASE.get(r)||r;if(estType(b))return;const t=b[1];if(!m.has(t))m.set(t,r)});return m}
+function exclu(r){try{return !!allergyHit(r)||(typeof dislikeHit==='function'&&dislikeHit(r).length>0)||(typeof dietOk==='function'&&!dietOk(r))}catch(e){return false}}
 function kcalLigne(r){const n=nutrition(r[4],typeof ING!=='undefined'?ING:{},4);return n?n.kcal:null}
-function signature(i){const p=P();return JSON.stringify([TABLE&&TABLE.version,S.recipes.length,p.equipment||[],leger(),p.kcalMax||0,p.allergies||[],p.disliked||[],MANUEL[i]||{}])}
+function signature(i){const p=P();return JSON.stringify([TABLE&&TABLE.version,S.recipes.length,p.equipment||[],leger(),p.kcalMax||0,p.allergies||[],p.disliked||[],p.diet||'',p.adapt,MANUEL[i]||{}])}
 function toutAssembler(){if(!TABLE||!S.recipes||!S.recipes.length||typeof ING==='undefined'||!Object.keys(ING).length)return false;let pt=null,ch=false;
- S.recipes.forEach((r,i)=>{if(!r)return;const o=ORIG.get(r)||(r[11]&&r[11].plat_type?r:null);if(!o)return;const sig=signature(idPlat(o));if(r._asm===sig)return;
+ S.recipes.forEach((r,k)=>{if(!r)return;const o=platDe(r,k);if(!o)return;const sig=signature(idPlat(o));if(r._asm===sig)return;
   pt=pt||parTitre();const a=assemblerProfil(o,TABLE,pt,{eq:equipement(P().equipment),leger:leger(),manuel:MANUEL[idPlat(o)],exclu,kcal:kcalLigne,ING,kcalMax:P().kcalMax});if(!a)return;
   /* on écrit dans la même ligne (les autres modules gardent leurs références) */
-  if(!ORIG.has(r))ORIG.set(r,JSON.parse(JSON.stringify(r)));
-  if(r._sr)delete r._sr;for(let k=0;k<12;k++)r[k]=a[k];r._asm=sig;ch=true;try{_kcalCache.delete(r)}catch(e){}});
+  if(!BASE.has(r))BASE.set(r,o===r?JSON.parse(JSON.stringify(r)):o);
+  if(r._sr)delete r._sr;for(let j=0;j<12;j++)r[j]=a[j];r._asm=sig;ch=true;try{_kcalCache.delete(r)}catch(e){}});
  if(ch){S._qg=null;try{root.SRAdapt&&root.SRAdapt.toutAdapter(true)}catch(e){}}
  return ch}
 const render0=root.render;if(typeof render0==='function')root.render=function(){try{toutAssembler()}catch(e){console.warn('assemblage',e)}return render0.apply(this,arguments)};
 /* ------------------------------------------------------------------ FICHE : « Assemblé pour toi » */
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const RAISON={classique:'classique',manuel:'ton choix',leger:'plus léger',kcal:'pour ton plafond de kcal',equip:'selon ton matériel',gout:'selon tes goûts'};
-function box(r,i){const a=r&&r[11]&&r[11].assemblage;if(!a)return '';const id=idPlat(ORIG.get(r)||r),idx=t=>S.recipes.findIndex(x=>x&&x[1]===t),man=MANUEL[id]&&Object.keys(MANUEL[id]).length;
+function box(r,i){const a=r&&r[11]&&r[11].assemblage;if(!a)return '';const id=idPlat(BASE.get(r)||r),idx=t=>S.recipes.findIndex(x=>x&&x[1]===t),man=MANUEL[id]&&Object.keys(MANUEL[id]).length;
  const lignes=a.choix.map(c=>{const opts=c.options.map(o=>{const on=o.titre===c.titre,k=o.kcal!=null?` · ≈ ${o.kcal} kcal`:'';
    if(!o.ok)return `<button class="chip asm-off" disabled title="Il faut ${esc(o.manque)}">${esc(o.titre)} · il faut ${esc(o.manque)}</button>`;
    return `<button class="chip ${on?'on':''}" data-asm="${i}|${esc(c.role)}|${encodeURIComponent(o.titre)}">${on?'✓ ':''}${esc(o.titre)}${o.leger?' 🪶':''}${k}${o.exclu?' ⚠️':''}</button>`}).join('');
@@ -127,8 +136,8 @@ function box(r,i){const a=r&&r[11]&&r[11].assemblage;if(!a)return '';const id=id
 const modal0=root.modal;if(typeof modal0==='function')root.modal=function(i){const h=modal0.apply(this,arguments);try{const r=S.recipes[i],b=box(r,i);if(!b)return h;const k=h.indexOf('<div class="tabs6">');if(k>=0)return h.slice(0,k)+b+h.slice(k);const k2=h.indexOf('<h2>Ingrédients</h2>');return k2>=0?h.slice(0,k2)+b+h.slice(k2):h+b}catch(e){return h}};
 (typeof app!=='undefined'?app:document.body).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
  if(D.asm===undefined&&D.asmauto===undefined)return;e.stopPropagation();e.preventDefault();
- if(D.asmauto!==undefined){const r=S.recipes[Number(D.asmauto)];if(r)delete MANUEL[idPlat(ORIG.get(r)||r)]}
- else{const[i,role,t]=D.asm.split('|'),r=S.recipes[Number(i)];if(!r)return;const id=idPlat(ORIG.get(r)||r);(MANUEL[id]=MANUEL[id]||{})[role]=decodeURIComponent(t)}
+ if(D.asmauto!==undefined){const r=S.recipes[Number(D.asmauto)];if(r)delete MANUEL[idPlat(BASE.get(r)||r)]}
+ else{const[i,role,t]=D.asm.split('|'),r=S.recipes[Number(i)];if(!r)return;const id=idPlat(BASE.get(r)||r);(MANUEL[id]=MANUEL[id]||{})[role]=decodeURIComponent(t)}
  saveM();root.render()},true);
 const st=document.createElement('style');st.textContent='.asm-b h3{margin:.1rem 0 .3rem}.asm-l{margin:.35rem 0;border-top:1px solid rgba(0,0,0,.06);padding-top:.35rem}.asm-l summary{cursor:pointer;line-height:1.35}.asm-l .chips{margin-top:.4rem}.asm-l .chip{font-size:.85rem;padding:.3rem .6rem}.asm-off{opacity:.45}';document.head.appendChild(st);
 root.SRAssemblage={toutAssembler,box,_table:()=>TABLE,_manuel:()=>MANUEL};

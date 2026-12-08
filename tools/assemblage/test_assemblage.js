@@ -59,11 +59,21 @@ t('ingrédients fusionnés, sans doublon de nom et d\'unité',()=>{const L=A.lir
  assert.strictEqual(L.find(x=>x.name==='huile d’olive').qty,4,'1 (steak) + 3 (salade)')});
 
 t('étapes : préparations, cuissons dans l\'ordre, froid, service',()=>{const st=faire().a[11].steps.map(x=>x.text);
- assert.ok(/^Sors les steaks/.test(st[0]));assert.ok(/^Sers le steak bien chaud avec les frites et la salade, et la sauce au poivre à part\.$/.test(st[st.length-1]));
+ assert.ok(/^Lave la salade/.test(st[0]));assert.ok(/^Épluche les pommes de terre/.test(st[3])&&/150 °C/.test(st[4]),'la préparation des frites juste avant leur cuisson');assert.ok(/^Sers le steak bien chaud avec les frites et la salade, et la sauce au poivre à part\.$/.test(st[st.length-1]));
  assert.ok(/^Juste avant de servir : dans un saladier/.test(st[st.length-2]));
  const i150=st.findIndex(x=>/150 °C/.test(x)),i180=st.findIndex(x=>/180 °C/.test(x)),iSteak=st.findIndex(x=>/Quand il reste environ 5 min : chauffe un filet d’huile/.test(x));
  assert.ok(i150>=0&&iSteak>i150&&i180>iSteak,'frites 1re cuisson → steak → 2e cuisson');
  const sl=faire({leger:true}).a[11].steps.map(x=>x.text);assert.ok(sl.some(x=>/Préchauffe le four/.test(x)));assert.ok(sl.some(x=>/^Quand il reste environ 10 min : mets l’échalote/.test(x)))});
+
+t('plats populaires : plat + accompagnement, préparation tardive juste avant la cuisson',()=>{
+ const pt=id=>CAT.find(r=>r[11]&&r[11].plat_type&&r[11].plat_type.id===id);
+ const car=pt('CARBONNADE');assert.ok(car,'carbonnade');const st=car[11].steps.map(x=>x.text);
+ assert.ok(/^Coupe le bœuf/.test(st[0]));const ie=st.findIndex(x=>/^Quand il reste environ 20 min : épluche/.test(x)),im=st.findIndex(x=>/mijoter 2 h/.test(x));assert.ok(ie>im,'les frites s’épluchent pendant que ça mijote');
+ assert.ok(/^Restes/.test(st[st.length-1]));assert.strictEqual(car[1],'Carbonnade flamande et frites');
+ const bur=pt('BURGERS_MAISON');const sb=bur[11].steps.map(x=>x.text),ic=sb.findIndex(x=>/^Cuis-les/.test(x));assert.ok(/^Forme 4 steaks/.test(sb[ic-1]),'« Cuis-les » suit les steaks');
+ const m=new Map(parTitre);const choix=A.choisir(bur,TABLE,m,{eq:A.equipement([]),leger:true,manuel:null,exclu:()=>false,kcal});
+ assert.ok(/poulet|dinde/.test(choix[0].o.titre),'plus léger : burger de volaille');assert.ok(/Potatoes/.test(choix[1].o.titre));
+ for(const id of ['BURGER_CHEDDAR','VOL_AU_VENT','POULET_COMPOTE','BOULETS_LIEGEOISE','MOULES','NUGGETS'])assert.ok(/ et frites$/.test(pt(id)[1]),id)});
 
 t('équipement : orthographes du profil',()=>{assert.deepStrictEqual([...A.equipement(['Airfryer','Four'])].sort(),['air fryer','four','plaques']);assert.deepStrictEqual([...A.equipement([])].sort(),['four','plaques'])});
 
