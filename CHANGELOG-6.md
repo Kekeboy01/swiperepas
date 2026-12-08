@@ -96,6 +96,14 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.12.11 (09/12/2026) — Fin de partie du jeu avec des plats : les pistes ne disparaissent plus
+
+- Après la première partie de Jérémy (9/10), Daily avait deux bonnes pistes après 2 refus, mais la fin affichait « Pas encore de piste nette ».
+- Une piste compte maintenant dès 2 plats passés, même si un plat contenant l'ingrédient a été gardé (il faut au moins deux fois plus de passés que de gardés). Le nombre de plats gardés est affiché.
+- Ce que tu avais déjà dit à Daily dans le jeu des aliments n'est plus caché : « 🎯 Daily a retrouvé ce que tu lui avais dit ».
+- Sans conclusion, la fin nomme les pistes suivies pendant la partie.
+- Cache `swipe-repas-7130-beta`, jeu-daily.js `?v=7130`.
+
 ## 6.12.10 (09/12/2026) — « Entraîne Daily » avec de vrais plats
 - Demande de Jérémy (6/10 à sa première partie d'aliments) : il imaginait le jeu en swipant des recettes, Daily cherchant lui-même ce qu'il aime ou pas.
 - Nouveau mode « 🍽️ Jouer avec des plats » (js/jeu-daily.js), mis en avant dans le jeu :
