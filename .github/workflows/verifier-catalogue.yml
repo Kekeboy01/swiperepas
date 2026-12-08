@@ -1,0 +1,35 @@
+name: Vérifier le catalogue
+
+on:
+  push:
+    paths: ["data/recettes.json", "data/ingredients.json", "tools/verifier_catalogue.py"]
+  pull_request:
+    paths: ["data/recettes.json", "data/ingredients.json", "tools/verifier_catalogue.py"]
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests du vérificateur
+        run: python -m unittest tools/test_verifier_catalogue.py
+      - name: Vérifier data/recettes.json
+        env:
+          BASE_PR: ${{ github.event.pull_request.base.sha }}
+          AVANT: ${{ github.event.before }}
+        run: |
+          REF="${BASE_PR:-$AVANT}"
+          if [ -n "$REF" ] && [ "$REF" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$REF:data/recettes.json" 2>/dev/null; then
+            OPT="--git $REF"
+          else
+            OPT=""
+          fi
+          python tools/verifier_catalogue.py $OPT --rapport rapport.md --max 200
+      - name: Rapport dans le résumé
+        if: always()
+        run: '[ -f rapport.md ] && cat rapport.md >> "$GITHUB_STEP_SUMMARY" || true'
