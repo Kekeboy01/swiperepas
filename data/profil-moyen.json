@@ -487,7 +487,8 @@
   "refus_min_normal": 5,
   "refus_min_apprecie": 6,
   "seuil_clivant": 0.6,
-  "seuil_apprecie": 0.85
+  "seuil_apprecie": 0.85,
+  "appliquer_communaute": false
  },
  "jeu": [
   "champignons",
