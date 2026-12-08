@@ -40,8 +40,12 @@ function famille(r){const t=N(r[1]);try{const E=root.SREnvies&&root.SREnvies.ENV
 const fiche=i=>P[i]||(P[i]={r:{},a:{},j:0,f:0,etat:'inconnu',nom:NOMS[i]||i});
 function compte(h){return Math.max(0,Object.keys(h.r).length-Object.keys(h.a).length)}
 function familles(h){return new Set(Object.values(h.r)).size}
+/* 6.12.7 : seuil selon le profil moyen franco-belge (data/profil-moyen.json) : un aliment souvent pas aimé (champignons, chicons…)
+   est soupçonné dès 4 refus, un aliment que presque tout le monde aime (pommes de terre, poulet…) seulement après 6 */
+function refusMin(i){const PM=root.SRProfilMoyen,R=(PM&&PM.regles)||{},t=PM&&PM.ingredients&&PM.ingredients[i];if(t==null)return R.refus_min_normal||REFUS_MIN;
+ return t<=(R.seuil_clivant||0.6)?(R.refus_min_clivant||4):t>=(R.seuil_apprecie||0.85)?(R.refus_min_apprecie||6):(R.refus_min_normal||REFUS_MIN)}
 function majEtat(i){const h=fiche(i);if(['aime','naime','evite'].includes(h.etat))return;
- if(compte(h)>=REFUS_MIN&&familles(h)>=FAMILLES_MIN)h.etat=h.j>=JUSTES_MIN?'demander':'eviter';else h.etat='inconnu'}
+ if(compte(h)>=refusMin(i)&&familles(h)>=FAMILLES_MIN)h.etat=h.j>=JUSTES_MIN?'demander':'eviter';else h.etat='inconnu'}
 const etat=i=>(P[i]&&P[i].etat)||'inconnu';
 
 /* ---------- prédiction avant la carte (mode ombre : la carte ne change pas) ---------- */
@@ -50,7 +54,9 @@ function carte(r0){let r=r0;if(!r){if(S.view!=='swipe'||!Array.isArray(S.deck))r
  const ings=principaux(r).filter(i=>['eviter','demander'].includes(etat(i)));attente=ings.length?{plat:r[1],ings}:{plat:r[1],ings:[]}}
 
 /* ---------- appelé par gout.js à chaque geste (épisode) ---------- */
-function geste(r,v,etape){if(!r||!r[1]||!v)return;auto(r,v,etape);const ings=principaux(r);if(!ings.length){sauver();rafraichir();return}const fam=famille(r),k=r[1];
+/* 6.12.7 : un plat repère refusé pointe aussi ses ingrédients « si_refus », même s'ils ne sont pas principaux */
+function repereDe(r){const L=root.SRProfilMoyen&&root.SRProfilMoyen.reperes;if(!L)return null;const t=(r[11]&&r[11].titre0)||r[1];return L.find(x=>x.titre===t)||null}
+function geste(r,v,etape){if(!r||!r[1]||!v)return;auto(r,v,etape);const rp=repereDe(r);let ings=principaux(r);if(rp&&v<0)ings=[...new Set(ings.concat(rp.si_refus.map(N).filter(x=>!BANAL.test(x))))];if(!ings.length){sauver();rafraichir();return}for(const i of ings)if(rp&&!NOMS[i]){const o=rp.si_refus.find(x=>N(x)===i);if(o)NOMS[i]=o}const fam=famille(r),k=r[1];
  for(const i of ings){const h=fiche(i);
   if(v<0){h.r[k]=fam;delete h.a[k]}else if(v>0){h.a[k]=fam;delete h.r[k]}
   if(attente&&attente.plat===k&&attente.ings.includes(i)&&etape==='swipe'){const juste=v<0;if(juste)h.j++;else h.f++;

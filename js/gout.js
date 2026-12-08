@@ -72,7 +72,19 @@ function bonusZones(r){const f=traits(r),co=M.co||{};let z=0;
    Pour un nouvel utilisateur, on part de ce que les gens aiment en général (traits, paires, plats) ;
    plus la personne swipe, plus SES goûts prennent le dessus (le profil type s'efface trait par trait). */
 let PT=null,PTlu=0;
-function profilType(){if(Date.now()-PTlu>60000){PTlu=Date.now();try{PT=root.SRCollectif?root.SRCollectif.profil():null}catch(e){PT=null}}return PT}
+/* 6.12.7 : tant que le serveur a peu de données, on part du profil moyen franco-belge (data/profil-moyen.json), additionné au profil type */
+let SEED=null;try{fetch('./data/profil-moyen.json?v=7080').then(x=>x.json()).then(j=>{SEED=j;root.SRProfilMoyen=j;PTlu=0}).catch(()=>{})}catch(e){}
+function profilType(){if(Date.now()-PTlu>60000){PTlu=Date.now();let srv=null;try{srv=root.SRCollectif?root.SRCollectif.profil():null}catch(e){srv=null}
+  if(SEED&&SEED.traits){const T={};for(const[k,v]of Object.entries(SEED.traits))T[k]=v.slice();if(srv&&srv.traits)for(const[k,v]of Object.entries(srv.traits)){const x=T[k]||[0,0];T[k]=[x[0]+(v[0]||0),x[1]+(v[1]||0)]}PT=Object.assign({},srv||{},{traits:T})}else PT=srv}
+ return PT}
+/* 6.12.7 : DÉCOUVERTE — les premiers swipes passent par des plats repères (data/profil-moyen.json), une grande famille à la fois
+   (belge mijoté, brasserie, italien, mer, oriental, asiatique, végétarien…). Ensuite, le moteur approfondit les familles gardées. */
+let REPK=null;
+function reperes(){const L=SEED&&SEED.reperes;if(!L||!L.length)return null;const O=(typeof ORIG!=='undefined'&&ORIG)||S.recipes;
+ if(!REPK){REPK=[];for(const x of L){let k=x.n+20;if(!O[k]||O[k][1]!==x.titre)k=O.findIndex(r=>r&&r[1]===x.titre);if(k>=0)REPK.push([k,x])}}
+ const m=new Map();for(const[k,x]of REPK)if(S.recipes[k])m.set(S.recipes[k],x);return m}
+function enDecouverte(){const R=(SEED&&SEED.regles)||{};return Object.keys(M.ep||{}).length<(R.decouverte_max||12)}
+function famillesVues(){const L=(SEED&&SEED.reperes)||[],E=M.ep||{},v=new Set();for(const x of L)if(E[x.titre])v.add(x.famille);return v}
 function bonusProfilType(r){const P=profilType();if(!P||!P.traits)return 0;const T=P.traits,f=traits(r).filter(k=>PRINC.test(k)&&!/:aucun$/.test(k)).sort();let z=0;
  const val=(k,mien)=>{const x=T[k];if(!x)return 0;const o=x[0],n=x[1],tot=o+n,rate=(o+2)/(tot+4);return (rate-0.5)*3*Math.min(1,tot/30)/(1+mien/4)};
  for(const k of f)z+=val(k,(M.n[k]||0));
@@ -103,11 +115,14 @@ function choisir(L,cands,recents,bonusPop){phaseCourante();if(!cands.length)retu
  const rafale=refusSuite>=3,lambda=1/(1+0.5*refusSuite);   /* beaucoup de « non » d'affilée : on revient vers ce qu'elle aime, la variété attend */
  let best=cands[0],bs=-1e9;
  const recent=new Set((M.gardes||[]).slice(-30));
+ let REP=null,VUES=null;if(enDecouverte()){REP=reperes();if(REP&&REP.size){VUES=famillesVues();for(const x of (recents||[])){const q=REP.get(x);if(q)VUES.add(q.famille)}}else REP=null}
+ const BREP=((SEED&&SEED.regles)||{}).bonus_repere||4;
  for(const j of cands){const r=L[j];let s=score(r,bonusPop)+1.2*(1-(j-c0)/cN),pen=0;   /* le rangement de base (goûts déclarés, profil) reste un a priori */for(const x of R)pen+=0.6*ressemble(r,x);let pg=0;for(const x of garde)pg+=lassitude(r,x);
   const aime=Math.max(0,...traits(r).map(k=>(M.w[k]||0)+(MS.w[k]||0)));   /* un trait très aimé est moins pénalisé : on varie autour de ce qu'on aime */
   s-=pen/(1+0.15*aime)+pg*lambda;
   if(recent.has(r[1]))s-=1.0;   /* déjà gardé ces 2-3 dernières semaines : on laisse la place à autre chose */
   if(rafale)s+=0.6*Number(r[11]&&r[11].populaire||0)/100;
+  if(REP){const q=REP.get(r);if(q&&!VUES.has(q.famille))s+=BREP}
   if(s>bs){bs=s;best=j}}
  return best}
 /* apprentissage : nouveaux plats gardés (+1) et refus (−0,7) */
@@ -141,11 +156,18 @@ function apprendreHist(){const H=S.hist||[];if(!H.length)return;M.hv=M.hv||{};le
  if(ch){const K=Object.keys(M.hv);if(K.length>200)for(const k of K.slice(0,K.length-200))delete M.hv[k];sauver()}}
 const render0=root.render;root.render=function(){try{apprendreHist()}catch(e){}try{const L=S.saved||[];if(L.length<vus)vus=L.length;if(L.length>vus){for(const x of L.slice(vus)){const r=S.recipes[x.id];if(r&&x.type==='meal'){episode(r,1,'swipe',true);M.gardes=(M.gardes||[]).concat([r[1]]).slice(-30);sauver()}}vus=L.length}}catch(e){}return render0.apply(this,arguments)};
 if(typeof root.refuseSimilar==='function'){const rf=root.refuseSimilar;root.refuseSimilar=function(r){try{const p=S.phases&&S.phases[S.phaseIndex];if(!p||p.type==='meal'){phaseCourante();episode(r,-0.6,'swipe',true)}}catch(e){}return rf.apply(this,arguments)}}
+/* 6.12.7 : en découverte, le paquet commence par les plats repères encore jamais vus, une famille chacun */
+if(typeof root.phasePool==='function'){const pp=root.phasePool;root.phasePool=function(p){const a=pp.apply(this,arguments);
+ try{if(!Array.isArray(a)||!p||p.type!=='meal'||!enDecouverte())return a;const REP=reperes();if(!REP||!REP.size)return a;
+  const vues=famillesVues(),dans=new Map(),pris=[];for(const r of a){const q=REP.get(r);if(q)dans.set(q.titre,r)}
+  for(const x of SEED.reperes){if(vues.has(x.famille))continue;const r=dans.get(x.titre);if(r){pris.push(r);vues.add(x.famille)}}   /* le plat principal d'une famille d'abord, sa version rapide s'il ne passe pas (temps, matériel…) */
+  const n=Math.max(0,(((SEED&&SEED.regles)||{}).decouverte_max||12)-Object.keys(M.ep||{}).length);if(!pris.length||!n)return a;
+  const devant=pris.slice(0,n),D=new Set(devant);return devant.concat(a.filter(r=>!D.has(r)))}catch(e){return a}}}
 if(typeof root.startWeek==='function'){const sw=root.startWeek;root.startWeek=function(){try{nouvelleSemaine();MS={w:{},serie:[],phase:-1}}catch(e){}return sw.apply(this,arguments)}}
 /* pré-sélection : sur un grand paquet, on ramène devant les ~150 plats les mieux notés + 50 dans l'ordre de base (découverte) */
 function preselection(L,garder){if(!Array.isArray(L)||L.length<=220)return [L,[]];const n=L.length,sc=L.map((r,i)=>[score(r)+1.2*(1-i/n),i]).sort((a,b)=>b[0]-a[0]);
  const pris=new Set(sc.slice(0,150).map(x=>x[1]));for(let i=0;i<n&&pris.size<200;i++)pris.add(i);
  const devant=[],derriere=[];L.forEach((r,i)=>(pris.has(i)?devant:derriere).push(r));return [devant,derriere]}
 function pousser(k,d){M.w[k]=borne((M.w[k]||0)+d,-6,8);MS.w[k]=borne((MS.w[k]||0)+d,-6,8);sauver()}   /* demande explicite à Daily : « plus de poisson » */
-root.SRGout={episode,_instantane:()=>JSON.stringify({M,MS}),_restaurer:j=>{try{const o=JSON.parse(j);for(const k of Object.keys(M))delete M[k];Object.assign(M,o.M);for(const k of Object.keys(MS))delete MS[k];Object.assign(MS,o.MS);sauver()}catch(e){}},zones:()=>({co:M.co||{},pc:M.pc||{}}),zoneDe,correlation,taux,total,oublier:k=>{if(M.co)delete M.co[k];if(M.pc)for(const p in M.pc)if(p.split('&').includes(k))delete M.pc[p];if(M.pc)delete M.pc[k];delete M.w[k];sauver()},pousser,traits,score,choisir,preselection,ressemble,memoire:()=>M,moment:()=>MS,_apprendre:apprendre,_reset:()=>{M={w:{},n:{},semaine:''};MS={w:{},serie:[],phase:-1};sauver()}};
+root.SRGout={episode,reperes,enDecouverte,_instantane:()=>JSON.stringify({M,MS}),_restaurer:j=>{try{const o=JSON.parse(j);for(const k of Object.keys(M))delete M[k];Object.assign(M,o.M);for(const k of Object.keys(MS))delete MS[k];Object.assign(MS,o.MS);sauver()}catch(e){}},zones:()=>({co:M.co||{},pc:M.pc||{}}),zoneDe,correlation,taux,total,oublier:k=>{if(M.co)delete M.co[k];if(M.pc)for(const p in M.pc)if(p.split('&').includes(k))delete M.pc[p];if(M.pc)delete M.pc[k];delete M.w[k];sauver()},pousser,traits,score,choisir,preselection,ressemble,memoire:()=>M,moment:()=>MS,_apprendre:apprendre,_reset:()=>{M={w:{},n:{},semaine:''};MS={w:{},serie:[],phase:-1};sauver()}};
 })(window);
