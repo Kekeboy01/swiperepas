@@ -173,23 +173,11 @@ root.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.c
  if(D.sub6&&S.modal!=null){const r=S.recipes[S.modal],role=roleDeIngredient(r,D.sub6);if(role){e.stopPropagation();e.preventDefault();OUV={i:S.modal,role};root.render();setTimeout(()=>{const el=document.querySelector('.asm-b');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})},30);return}}},true);
 const render1=root.render;root.render=function(){if(OUV&&S.modal!==OUV.i)OUV=null;const out=render1.apply(this,arguments);setTimeout(centrer,0);return out};
 const st=document.createElement('style');st.textContent='.asm-ferme{margin:.4rem 0 .2rem;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}.asm-ko{border:0;background:none;color:#7a6f66;font:inherit;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:.3rem .1rem}.asm-b{position:relative}.asm-b h3{margin:.1rem 1.6rem .5rem 0;font-size:1.02rem}.asm-x{position:absolute;top:.45rem;right:.55rem;border:0;background:none;font-size:1rem;color:#7a6f66;cursor:pointer}.asm-els{display:flex;flex-direction:column;gap:.45rem;margin-bottom:.4rem}.asm-el{display:flex;align-items:center;gap:.7rem;padding:.6rem .75rem;border:1.5px solid #EADFD3;border-radius:14px;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer}.asm-el .asm-e{font-size:1.5rem}.asm-el span{display:flex;flex-direction:column}.asm-el small{color:#7a6f66;font-size:.78rem}.asm-ret{border:0;background:none;font:inherit;font-weight:600;cursor:pointer;padding:.1rem 0 .2rem;color:inherit}.asm-sc{display:flex;gap:.5rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.15rem .1rem .5rem;-webkit-overflow-scrolling:touch;scrollbar-width:none}.asm-sc::-webkit-scrollbar{display:none}.asm-c{flex:0 0 7.2rem;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.55rem .4rem;border:1.5px solid #EADFD3;border-radius:14px;background:#fff;font:inherit;color:inherit;cursor:pointer;text-align:center;position:relative}.asm-c .asm-e{font-size:1.7rem;line-height:1}.asm-c .asm-n{font-size:.8rem;font-weight:600;line-height:1.15}.asm-c small{font-size:.72rem;color:#7a6f66}.asm-c.on{border-color:#D8613F;background:#FFF1EA;box-shadow:0 2px 8px rgba(216,97,63,.18)}.asm-c.on::after{content:"✓";position:absolute;top:.25rem;right:.4rem;font-size:.75rem;color:#D8613F;font-weight:700}';document.head.appendChild(st);
-/* ------------------------------------------------------------------ « 🔄 Remplacer un ingrédient » (moteur-beta)
-   Les remplacements sont calculés par recette (titre + ingrédients) : un plat assemblé est nouveau pour le
-   serveur. On affiche donc ceux de ses composants, puis, à défaut, ceux de la recette figée d'origine ; sinon
-   rien (la carte « Assemblé pour toi » et « touche un ingrédient » servent à changer). */
+/* « 🔄 Remplacer un ingrédient » retiré des fiches en 6.11.3 (décision de Jérémy) : on change en touchant l'ingrédient. */
 function idxDe(t){return S.recipes.findIndex(x=>x&&x[1]===t&&!(x[11]||{}).quarantaine)}
-function boxRemplacer(box0,r,i){const a=r&&r[11]&&r[11].assemblage;if(!a)return box0(r,i);
- const cands=a.choix.map(c=>idxDe(c.titre)).filter(j=>j>=0);
- const base=BASE.get(r)||r,orig=((base[11]||{}).issu_de)||[];let dec=0;try{dec=typeof curated==='function'?curated().length:0}catch(e){}
- const parts=[];let attente=false;
- const essai=j=>{const x=S.recipes[j];if(!x)return;const h=box0(x,j);if(/pas encore disponible/.test(h))return;if(/Chargement|Je demande/.test(h)){attente=true;return}
-  parts.push(h)};
- cands.forEach(essai);if(!parts.length)[].concat(orig).forEach(n=>essai(Number(n)+dec));
- if(parts.length)return parts[0];if(attente)return `<div class="panel brec"><p class="muted">🔄 Je demande les remplacements au serveur…</p></div>`;return ''}
-if(root.SRBeta&&typeof root.SRBeta.boxRecette==='function'){const b0=root.SRBeta.boxRecette;root.SRBeta.boxRecette=(r,i)=>{try{return boxRemplacer(b0,r,i)}catch(e){return b0(r,i)}}}
 /* plats assemblés : pas de mention du moteur (seul l'avertissement allergie reste) */
 if(root.SRAdapt){const A=root.SRAdapt,l0=A.ligne,b0=A.boxFiche,asm=r=>!!(r&&r[11]&&r[11].assemblage),al=r=>((r&&r._sr&&r._sr.changes)||[]).some(c=>c.raison==='allergie');
  A.ligne=r=>asm(r)?(al(r)?'<p class="muted adapt-l">⚠️ Adapté pour ton allergie : vérifie les étiquettes.</p>':''):l0(r);
  A.boxFiche=(r,i)=>asm(r)?(al(r)?'<p class="adapt-al">⚠️ Recette adaptée pour ton allergie : vérifie bien les étiquettes des produits.</p>':''):b0(r,i)}
-root.SRAssemblage={toutAssembler,box,_table:()=>TABLE,_manuel:()=>MANUEL};
+root.SRAssemblage={toutAssembler,box,base:r=>BASE.get(r),_table:()=>TABLE,_manuel:()=>MANUEL};
 })(typeof window!=='undefined'?window:globalThis);

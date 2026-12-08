@@ -96,6 +96,12 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.11.3 (08/12/2026) — plus de bloc « Remplacer un ingrédient », « Mes notes » sur chaque recette
+- Décision de Jérémy : le bloc « 🔄 Remplacer un ingrédient » (pilote serveur, ~50 recettes) n'apparaît plus sur les fiches. On change un ingrédient en le touchant dans la liste (fenêtre « Changer … », déjà là) ; sur un plat assemblé, toucher l'ingrédient principal d'un élément ouvre son choix.
+- Tutoriel mis à jour. L'écran Bêta moteur reste inchangé.
+- Nouveau : « 📝 Mes notes » sur chaque fiche (js/notes-recette.js), pour noter soi-même ce qu'on a changé (ex. sanglier à la place du porc). Gardé sur le téléphone (sr517_notesRecettes), rien n'est envoyé ; un plat assemblé garde sa note quel que soit l'accompagnement.
+- Cache `swipe-repas-7000-beta`, ui6.js, tuto.js, assemblage.js et notes-recette.js `?v=7000`.
+
 ## 6.11.2 (08/12/2026) — assemblage en coulisses, bouton « Ne vous convient pas ? »
 - Décision de Jérémy : l'utilisateur ne voit plus ce que fait le moteur. Plus de carte « Assemblé pour toi », plus de liste « Adaptée pour toi par le moteur » ni de ligne « Adapté pour toi » au swipe, sur toutes les recettes (seul l'avertissement allergie reste).
 - Lien discret « Voir la recette originale » sur toute recette modifiée (et « Revenir à ma version »). Pour un plat assemblé, l'originale = le plat tel qu'écrit (choix classiques, sans profil).
