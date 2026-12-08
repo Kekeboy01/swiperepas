@@ -4,7 +4,10 @@ const app=document.getElementById('app'),K='sr517_';
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(K+k))??d}catch{return d}},norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),fmt=n=>Math.round(Number(n||0)*10)/10;
 const state={view:load('onboarded',false)?'home':'daily',dailyStep:0,recipes:[],profile:load('profile',{people:2,allergies:[],loved:[],disliked:[],equipment:[],family:['Moi']}),week:{midMeals:5,midPeople:load('profile',{}).people||2,midMode:'varied',midType:'',eveMeals:5,evePeople:load('profile',{}).people||2,time:30,desserts:0,detox:0,energy:0,wish:''},weekStep:0,phaseIndex:0,phases:[],deck:[],deckIndex:0,phasePicked:0,saved:[],planner:load('planner',{}),plannerPeople:load('plannerPeople',{}),skipNext:load('skip',[]),pantry:load('pantry',[]),stock:load('stock',[]),shopping:load('shop',{checked:{},edits:{},manual:[]}),light:load('light',{}),hist:load('hist',[]),swaps:load('swaps',{}),prep:load('prep',{}),sides:load('sides',{}),sauceChoix:load('sauce',{}),pretFait:load('pret',{}),ag:load('ag',null),ingEdit:null,search:{q:'',type:'all',time:90},now:{step:'people',people:load('profile',{}).people||2,protein:'',form:'',qty:'',unit:'g',qtyMode:'',time:0,noMeat:false,starches:[],vegetables:[],validationId:null,validationAdds:{},substitutions:{}},modal:null,short:null,cook:null,cookStep:0,manualPlanning:false};
 const save=()=>{for(const[k,v]of[['profile',state.profile],['planner',state.planner],['skip',state.skipNext],['pantry',state.pantry],['stock',state.stock],['shop',state.shopping],['light',state.light],['hist',state.hist]])localStorage.setItem(K+k,JSON.stringify(v))};
-const text=r=>norm([r[1],r[3],r[4],r[5]].join(' ')),meta=r=>r?.[11]||{};function emojiImg(e){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#fff4e6"/><text x="200" y="190" font-size="140" text-anchor="middle">${e||'🥣'}</text></svg>`)}
+const text=r=>norm([r[1],r[3],r[4],r[5]].join(' ')),meta=r=>r?.[11]||{};
+/* 6.9.5 : statut des recettes. Relue = statut « valide_personne » (validée par la personne) ou « valide » (ajoutée et validée). Les autres (« propose », synthétiques sans statut) restent visibles, mais passent après les relues au swipe. */
+const RELUE=new Set(['valide_personne','valide']),releue=r=>RELUE.has(meta(r).statut);
+function emojiImg(e){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#fff4e6"/><text x="200" y="190" font-size="140" text-anchor="middle">${e||'🥣'}</text></svg>`)}
 // ---- 6.0.1 : images DESSINÉES à partir des vrais ingrédients du plat (plus de photos qui ne correspondent pas)
 const PLATE_CACHE=new Map();
 function plateRng(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%10000)/10000}}
@@ -372,7 +375,8 @@ const malus=r=>{let m=0;if(bof.some(b=>b===r))m+=3;else if(bof.some(b=>deckKey(b
 const over=r=>(state.overKcal.has(r)||state.overTime.has(r)?1:0)+malus(r);
 // « J'aime » : les plats qui contiennent ce que la personne adore passent devant (sans exclure le reste)
 const LOV=(state.profile.loved||[]).map(x=>String(x).trim()).filter(Boolean),lov=r=>{if(!LOV.length)return 0;const t=String((isLight(r)?meta(r).allege.ings:r[4])||'').split('|').map(x=>x.split(';')[0]).concat([r[1]]);return Math.min(2,LOV.filter(d=>t.some(n=>degoutTouche(n,d))).length)};state.lovedHit=new Set(a.filter(r=>lov(r)>0));
-const rk=r=>over(r)*2-lov(r)*1.5;
+// 6.9.5 : à profil égal, les recettes relues passent devant (+1 pour une non relue : moins que « J'aime » ou que les limites de temps / kcal, qui restent prioritaires)
+const rk=r=>over(r)*2-lov(r)*1.5+(releue(r)?0:1);
 // alterne les familles ; dans chaque famille, les plats qui respectent l'objectif passent d'abord
 const g=new Map();for(const r of a.sort(()=>Math.random()-.5)){const k=deckKey(r);if(!g.has(k))g.set(k,[]);g.get(k).push(r)}
 const groups=[...g.values()].map(x=>x.sort((u,v)=>rk(u)-rk(v))).sort((x,y)=>rk(x[0])-rk(y[0])||Math.random()-.5),out=[];let left=true;while(left){left=false;for(const x of groups){if(x.length){out.push(x.shift());left=true}}}return out}
