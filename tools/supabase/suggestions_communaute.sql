@@ -4,6 +4,7 @@
 -- reglages.suggestions_mode : 'validation' (défaut : seulement après accord dans l'admin), 'auto3' (dès 3 appareils
 -- différents, sauf refus), 'direct' (tout de suite, sauf refus). Aucune donnée personnelle : un identifiant d'appareil
 -- tiré au hasard (celui du journal) sert seulement à compter les personnes.
+-- Appliqué sur le projet le 08/12/2026 (migrations suggestions_communaute + suggestions_communaute_fix_ambiguite).
 
 create table if not exists public.suggestions_communaute(
   id bigserial primary key,
@@ -31,16 +32,18 @@ insert into public.reglages(cle, valeur) values ('suggestions_mode', '"validatio
 
 create or replace function public.suggerer_ingredient(recette text, de text, vers text, appareil text)
 returns text language plpgsql security definer set search_path to '' as $$
-declare v text; sid bigint; begin
-  v := lower(regexp_replace(trim(coalesce(vers,'')), '\s+', ' ', 'g'));
+#variable_conflict use_column
+declare v text; r text; d text; a text; sid bigint; begin
+  r := left(trim(coalesce(suggerer_ingredient.recette,'')),140); d := left(trim(coalesce(suggerer_ingredient.de,'')),60); a := left(coalesce(suggerer_ingredient.appareil,''),64);
+  v := lower(regexp_replace(trim(coalesce(suggerer_ingredient.vers,'')), '\s+', ' ', 'g'));
   if length(v) < 2 or length(v) > 40 or v !~ '^[a-zà-öø-ÿœæ'' -]+$' then return 'invalide'; end if;
-  if length(coalesce(recette,'')) < 2 or length(coalesce(de,'')) < 2 or length(coalesce(appareil,'')) < 8 then return 'invalide'; end if;
-  if lower(trim(de)) = v then return 'invalide'; end if;
-  if (select count(*) from public.suggestions_votes where cree_le > now() - interval '1 hour') > 300 then return 'trop'; end if;
-  if (select count(*) from public.suggestions_votes where suggestions_votes.appareil = suggerer_ingredient.appareil and cree_le > now() - interval '1 day') >= 20 then return 'trop'; end if;
-  insert into public.suggestions_communaute as s(recette, de, vers) values (left(trim(recette),140), left(trim(de),60), v)
+  if length(r) < 2 or length(d) < 2 or length(a) < 8 then return 'invalide'; end if;
+  if lower(d) = v then return 'invalide'; end if;
+  if (select count(*) from public.suggestions_votes x where x.cree_le > now() - interval '1 hour') > 300 then return 'trop'; end if;
+  if (select count(*) from public.suggestions_votes x where x.appareil = a and x.cree_le > now() - interval '1 day') >= 20 then return 'trop'; end if;
+  insert into public.suggestions_communaute as s(recette, de, vers) values (r, d, v)
     on conflict (recette, de, lower(vers)) do update set maj = now() returning s.id into sid;
-  insert into public.suggestions_votes(suggestion_id, appareil) values (sid, left(appareil,64)) on conflict do nothing;
+  insert into public.suggestions_votes(suggestion_id, appareil) values (sid, a) on conflict do nothing;
   update public.suggestions_communaute s set personnes = (select count(*) from public.suggestions_votes x where x.suggestion_id = sid) where s.id = sid;
   return 'ok'; end $$;
 
