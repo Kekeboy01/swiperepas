@@ -96,6 +96,14 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.13.3 (09/12/2026) — Moteur : le gibier entre dans les remplacements
+
+- Point 7 de l'analyse du moteur. 9 ingrédients ajoutés (valeurs approchées Ciqual) : sauté, haché et saucisses de sanglier, sauté et pavé de chevreuil, pavé de biche, magret et cuisses de canard, cuisses de pintade.
+- `data/cuisine.json` : ces viandes et celles des lots 3-4 (agneau, lapin, poitrine demi-sel, saucisses fumées, sole, haricots blancs) ont leur groupe de cuisson et leur consigne de sécurité ; elles s'échangent donc comme les autres (porc en morceaux → sauté de sanglier, porc haché → haché de sanglier, steak → pavé de chevreuil ou magret, cuisses de poulet → cuisses de canard ou de pintade). Le sanglier est toujours cuit à cœur.
+- `NP` (espèces) complété pour que deux gibiers différents ne se masquent pas dans la liste des remplacements.
+- Nouveau test `tests6/t13_gibier.js` (dans l'action « Vérifier le site ») : remplacements proposés, régimes sans porc et végétarien respectés.
+- ingredients/cuisine/app.js `?v=7180`, cache `swipe-repas-7180-beta`.
+
 ## 6.13.2 (09/12/2026) — Lots 3 et 4 validés
 
 - Décision de Jérémy (09/12) : les 54 recettes du corpus libre (n° 5651 à 5704) passent en `valide_personne` (méta.validation : date, par). Elles passent devant à profil égal au swipe.
