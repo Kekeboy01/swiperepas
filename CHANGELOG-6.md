@@ -96,6 +96,13 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.16.1 (10/12/2026) — chargement du catalogue sécurisé
+
+- Signalé par Jérémy : « Erreur de catalogue — Failed to execute 'json' on 'Response': Unexpected end of JSON input ». Cette erreur veut dire que `data/recettes.json` (11,5 Mo, 0,9 Mo compressé) est arrivé **vide**. Vérifié le 10/12 à 0 h 40 depuis son PC : les 5 fichiers de données répondent 200, JSON complets. La panne était donc passagère : coupure réseau pendant le téléchargement, ou réponse vide de l'hébergeur pendant une mise en ligne.
+- `js/app.js` : nouvelle fonction `chargerJSON()` pour les 5 fichiers de démarrage. Elle vérifie le statut HTTP, lit le texte avant de le décoder, et en cas de réponse vide ou coupée fait un nouvel essai sans cache, jusqu'à 3 essais pour les recettes. Si tout échoue, un écran clair s'affiche : « Le catalogue n'a pas pu se charger », avec un bouton 🔄 Réessayer et un détail technique repliable. Les erreurs d'affichage ne sont plus confondues avec les erreurs de téléchargement.
+- `service-worker.js` : seules les réponses 200 non vides sont mises en cache. Hors ligne, un fichier JSON absent du cache renvoie une vraie erreur réseau au lieu de la page d'accueil en HTML. Cache `swipe-repas-7261-beta`.
+- Tests : 5 cas simulés (normal ; vide une fois → rattrapé au 2e essai ; toujours vide, coupé, HTTP 503 → message + bouton) ; app avant / après : 11 contrôles identiques, 0 erreur JS.
+
 ## 6.16.0 (09/12/2026) — Prix des plats (€ / €€ / €€€) et petit budget
 
 - Doc 26, étape 3. Prix tirés du veilleur de Jérémy lancé le 09/12 (Open Prices + Open Food Facts, ODbL). Nouveau fichier `data/prix.json` : prix moyen €/kg pour les 255 ingrédients. 166 viennent du veilleur. 89 sont des repères estimés, utilisés quand le prix manque, repose sur moins de 3 relevés ou sort d'une fourchette plausible : pâtes à 13 €/kg, œufs à 26 €/kg, viandes hachées et émincés absents, bouillon compté au prix du cube au kilo, eau du robinet à 0 €.
