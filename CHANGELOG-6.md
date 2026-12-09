@@ -96,6 +96,14 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.14.1 (09/12/2026) — Les plats relus automatiquement sont validés
+
+- Demande de Jérémy : passer les 2 743 plats « relue_auto » au vérificateur, relire ce qui ressort, mettre de côté ce qui est étrange, valider le reste.
+- Vérificateur du catalogue : 0 erreur. Contrôles en plus (`/propositions/validation-synthetiques/audit.py` : ingrédients et unités connus, kcal recalculées, portions, ingrédient absent des étapes, titre sans ingrédient, sucré dans un plat salé, minuteurs, étapes en double) : seules les 2 boissons ressortent (peu caloriques, c'est normal).
+- Relecture des associations protéine × assaisonnement : 233 plats mis de côté (quarantaine `combinaison_etrange`, `meta.quarantaine_detail`, réversible) : saucisses et chipolatas au citron (65), bœuf au citron (72), steak de bœuf ou de veau au curry (56), tofu (21) et pois chiches (19) à la moutarde. Liste : `/propositions/validation-synthetiques/mises-de-cote.json`.
+- Les 2 510 autres passent en `valide_personne` (`validation.note` : validées en bloc après contrôles) : elles passent devant au swipe comme les autres recettes validées.
+- `recettes.json?v=7210`, cache `swipe-repas-7210-beta`.
+
 ## 6.14.0 (09/12/2026) — Journée complète sous kcal
 
 - Idée de Jérémy : composer une journée entière dans un total de kcal.
