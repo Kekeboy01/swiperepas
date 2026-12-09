@@ -96,6 +96,15 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.16.1 (09/12/2026) — Vérification d'ensemble : 3 corrections
+
+- Question de Jérémy : « toutes les briques fonctionnent ensemble ? ». Tous les tests passent (t2 à t19, vérificateurs). Nouveau parcours complet dans un téléphone simulé (`tests6/t20_parcours_navigateur.js`) : présentation, jeu au swipe, profil (journée complète, 2 000 kcal, petit budget, « fromage » détesté, allergie), semaine de 29 plats, planning, sauce « tout fait », courses, fiche, mode cuisine, recherche par prix, rechargement. Aucune erreur JavaScript. Le parcours a montré 3 soucis :
+  1. **La bande « Aider DeliSwipe à s'améliorer ? » couvrait le bouton « Je garde »** pendant le swipe. Elle n'apparaît plus pendant un swipe ni en mode cuisine.
+  2. **Courses : « tomates concassées » et « sauce tomate » devenaient des « tomates »** (fraîches) dans la liste. Seules les vraies tomates sont regroupées maintenant.
+  3. **Journée sous kcal : les extras faisaient déborder la journée** (ex. guacamole à 370 kcal en entrée, jusqu'à 2 560 kcal pour 2 000 visées). Chaque extra reste maintenant dans sa part de la journée (part × 1,3 : petit-déj 430, collation 210, entrée 200, dessert 365, soupe 260 kcal), et les soupes comptent dans le budget. Sur 3 semaines tirées au hasard, les jours avec deux repas restent entre 1 780 et 2 350 kcal.
+- t15 vérifie les plafonds et les tomates.
+- app/journal `?v=7270`, cache `swipe-repas-7270-beta`.
+
 ## 6.16.0 (09/12/2026) — Prix des plats (€ / €€ / €€€) et petit budget
 
 - Doc 26, étape 3. Prix tirés du veilleur de Jérémy lancé le 09/12 (Open Prices + Open Food Facts, ODbL). Nouveau fichier `data/prix.json` : prix moyen €/kg pour les 255 ingrédients. 166 viennent du veilleur. 89 sont des repères estimés, utilisés quand le prix manque, repose sur moins de 3 relevés ou sort d'une fourchette plausible : pâtes à 13 €/kg, œufs à 26 €/kg, viandes hachées et émincés absents, bouillon compté au prix du cube au kilo, eau du robinet à 0 €.

@@ -78,7 +78,7 @@ app.addEventListener('change',e=>{if(e.target&&e.target.matches&&e.target.matche
 new MutationObserver(interrupteur).observe(app,{childList:true});setInterval(interrupteur,1200);
 
 /* ---------- 6.9.0 : demande d'accord, une seule fois, après l'accueil (jamais pendant l'accueil de Daily) ---------- */
-function demanderAccord(){if(lire(KOK)==='1'||lire(KOK)==='0'||doc.querySelector('.accord7'))return;if(S.view==='daily'||S.modal!=null)return;
+function demanderAccord(){if(lire(KOK)==='1'||lire(KOK)==='0'||doc.querySelector('.accord7'))return;if(S.view==='daily'||S.modal!=null||S.view==='swipe'||S.view==='replaceSwipe'||S.cook!=null)return;   /* 6.16.1 : jamais pendant un swipe ni en cuisine (la bande couvrait « Je garde ») */
  const b=doc.createElement('div');b.className='accord7';
  b.style.cssText='position:fixed;left:8px;right:8px;bottom:84px;z-index:71;background:var(--card,#fff);border:1px solid #E9DCC3;border-radius:16px;padding:.8rem .9rem;box-shadow:0 6px 24px rgba(0,0,0,.12)';
  b.innerHTML=`<b style="font-size:.95rem">Aider DeliSwipe à s’améliorer ?</b><p style="margin:.35rem 0 .6rem;font-size:.85rem;line-height:1.4">On aimerait noter, de façon anonyme, les plats que tu gardes, refuses ou cuisines, pour mieux proposer à tout le monde. Jamais ton nom, ton e-mail, tes allergies ni ta santé. Effacé après 90 jours. <a href="./confidentialite.html" target="_blank" rel="noopener">En savoir plus</a></p><div style="display:flex;gap:.5rem;justify-content:flex-end"><button class="chip" data-accord="non">Non merci</button><button class="chip on" data-accord="oui">D’accord</button></div>`;
