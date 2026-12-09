@@ -44,7 +44,7 @@ let MS={w:{},serie:[],phase:-1};   /* mémoire du moment */
 const sauver=()=>{try{root.localStorage.setItem(LS,JSON.stringify(M))}catch(e){}};
 const borne=(x,a,b)=>Math.max(a,Math.min(b,x));
 function apprendre(r,signe){const f=traits(r).filter(k=>!/^[dk]:|:aucun$/.test(k));   /* on n'apprend que les traits qui distinguent un plat */if(!f.length)return;const lr=1/Math.sqrt(f.length),tot=Object.values(M.n).reduce((a,b)=>a+b,0),vite=tot<60?1.6:1;
- for(const k of f){M.w[k]=borne((M.w[k]||0)+signe*lr*vite,-6,8);M.n[k]=(M.n[k]||0)+1;MS.w[k]=borne((MS.w[k]||0)+signe*lr*2,-6,8)}
+ for(const k of f){const w0=M.w[k]||0;M.w[k]=borne(w0+signe*lr*vite,-6,8);M.n[k]=(M.n[k]||0)+1;if(apprendre.jeu){M.jd=M.jd||{};M.jd[k]=(M.jd[k]||0)+M.w[k]-w0;M.jn=M.jn||{};M.jn[k]=(M.jn[k]||0)+1}   /* 6.12.12 : part du jeu, pour pouvoir l'effacer */MS.w[k]=borne((MS.w[k]||0)+signe*lr*2,-6,8)}
  if(!apprendre.silencieux){MS.serie.push(signe>0?1:-1);if(MS.serie.length>6)MS.serie.shift()}sauver()}
 function nouvelleSemaine(){const id=new Date().toISOString().slice(0,10);if(M.semaine===id)return;M.semaine=id;for(const k in M.w)M.w[k]=Math.round(M.w[k]*0.9*100)/100;sauver()}
 function phaseCourante(){if(MS.phase!==S.phaseIndex){MS={w:{},serie:[],phase:S.phaseIndex}}}
@@ -144,7 +144,7 @@ function distinctifs(r){return traits(r).filter(k=>!/^[dk]:|:aucun$/.test(k))}
 function episode(r,v,etape,swipe){if(!r||!r[1])return;M.ep=M.ep||{};const k=r[1],now=Date.now();let e=M.ep[k];
  if(e&&now-e.t>FEN)e=null;
  if(e&&e.etape==='cuisine'&&etape!=='cuisine')return;   /* déjà cuisiné : le swipe ne compte plus */
- const prev=e?e.v:0,d=v-prev;apprendre.silencieux=!swipe;if(Math.abs(d)>1e-9)apprendre(r,d);apprendre.silencieux=false;
+ const prev=e?e.v:0,d=v-prev;apprendre.silencieux=!swipe;apprendre.jeu=etape==='jeu';if(Math.abs(d)>1e-9)apprendre(r,d);apprendre.silencieux=false;apprendre.jeu=false;
  const f=distinctifs(r);if(f.length){const avant=e?(prev>0):null,apres=v>0;
   if(avant===null)compterOuiNon(f,apres,1);else if(avant!==apres){compterOuiNon(f,avant,-1);compterOuiNon(f,apres,1)}}
  M.ep[k]={t:e?e.t:now,v,etape};const K=Object.keys(M.ep);if(K.length>400){K.sort((a,b)=>M.ep[a].t-M.ep[b].t).slice(0,K.length-400).forEach(x=>delete M.ep[x])}sauver();
@@ -185,5 +185,9 @@ function preselection(L,garder){if(!Array.isArray(L)||L.length<=220)return [L,[]
  const pris=new Set(sc.slice(0,150).map(x=>x[1]));for(let i=0;i<n&&pris.size<200;i++)pris.add(i);
  const devant=[],derriere=[];L.forEach((r,i)=>(pris.has(i)?devant:derriere).push(r));return [devant,derriere]}
 function pousser(k,d){M.w[k]=borne((M.w[k]||0)+d,-6,8);MS.w[k]=borne((MS.w[k]||0)+d,-6,8);sauver()}   /* demande explicite à Daily : « plus de poisson » */
-root.SRGout={episode,reperes,enDecouverte,_instantane:()=>JSON.stringify({M,MS}),_restaurer:j=>{try{const o=JSON.parse(j);for(const k of Object.keys(M))delete M[k];Object.assign(M,o.M);for(const k of Object.keys(MS))delete MS[k];Object.assign(MS,o.MS);sauver()}catch(e){}},zones:()=>({co:M.co||{},pc:M.pc||{}}),zoneDe,correlation,taux,total,oublier:k=>{if(M.co)delete M.co[k];if(M.pc)for(const p in M.pc)if(p.split('&').includes(k))delete M.pc[p];if(M.pc)delete M.pc[k];delete M.w[k];sauver()},pousser,traits,score,choisir,preselection,ressemble,memoire:()=>M,moment:()=>MS,_apprendre:apprendre,_reset:()=>{M={w:{},n:{},semaine:''};MS={w:{},serie:[],phase:-1};sauver()}};
+/* 6.12.12 : « Réinitialiser le jeu » : on retire ce que les plats swipés en jouant avaient appris. */
+function oublierJeu(){const E=M.ep||{};for(const k of Object.keys(E)){const e=E[k];if(e.etape!=='jeu')continue;const r=S.recipes.find(y=>y&&y[1]===k);
+  if(r){const f=distinctifs(r);if(f.length)compterOuiNon(f,e.v>0,-1)}delete E[k]}
+ for(const k in (M.jd||{}))M.w[k]=Math.round(((M.w[k]||0)-M.jd[k])*1e6)/1e6;for(const k in (M.jn||{})){M.n[k]=Math.max(0,(M.n[k]||0)-M.jn[k]);if(!M.n[k])delete M.n[k]}delete M.jd;delete M.jn;sauver()}
+root.SRGout={episode,oublierJeu,reperes,enDecouverte,_instantane:()=>JSON.stringify({M,MS}),_restaurer:j=>{try{const o=JSON.parse(j);for(const k of Object.keys(M))delete M[k];Object.assign(M,o.M);for(const k of Object.keys(MS))delete MS[k];Object.assign(MS,o.MS);sauver()}catch(e){}},zones:()=>({co:M.co||{},pc:M.pc||{}}),zoneDe,correlation,taux,total,oublier:k=>{if(M.co)delete M.co[k];if(M.pc)for(const p in M.pc)if(p.split('&').includes(k))delete M.pc[p];if(M.pc)delete M.pc[k];delete M.w[k];sauver()},pousser,traits,score,choisir,preselection,ressemble,memoire:()=>M,moment:()=>MS,_apprendre:apprendre,_reset:()=>{M={w:{},n:{},semaine:''};MS={w:{},serie:[],phase:-1};sauver()}};
 })(window);

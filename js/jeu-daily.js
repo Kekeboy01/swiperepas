@@ -60,7 +60,7 @@ function nomI(i){const h=PR().memoire()[i];return NOMS7[i]||(h&&h.nom)||i}
 function vuePlats(){const d=JP.dernier;const retour=d?`<p class="muted" style="margin:.2rem 0 .5rem">${d.juste?'✅ Daily avait vu juste':'❌ Raté, Daily retient'} pour « ${esc(d.t)} ».${JP.serie>=3?' Daily chauffe 🔥':''}</p>`:'';
  if(JP.fini){const T=JP.trouves||[],RT=JP.retrouves||[],SV=JP.suivis||[];return `${retour}<p style="margin:.2rem 0 .5rem"><b>Partie terminée : Daily a deviné ${JP.score} plats sur ${JP.k}.</b> Record : ${STAT.recordPlats||0}/${NB_PLATS}.</p>
   ${T.length?`<p style="margin:.3rem 0"><b>🔎 Ce que Daily a trouvé</b></p>${T.map(i=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;padding:.3rem 0;border-bottom:1px solid #EFE4CF"><span>Tu n’aimes pas <b>${esc(nomI(i))}</b> ? <small class="muted">(${JP.refus[i]} plats passés${JP.garde[i]?`, ${JP.garde[i]} gardé`:''})</small></span><span style="display:flex;gap:.3rem"><button class="chip" data-jeu7tr="${esc(i)}|naime">Oui</button><button class="chip" data-jeu7tr="${esc(i)}|aime">Non</button></span></div>`).join('')}`:''}${RT.length?`<p style="margin:.4rem 0">🎯 Daily a retrouvé ce que tu lui avais dit : tu n’aimes pas <b>${RT.map(i=>esc(nomI(i))).join('</b>, <b>')}</b>.</p>`:''}${!T.length&&!RT.length?(SV.length?`<p class="muted">Pistes suivies : ${SV.map(i=>esc(nomI(i))).join(', ')}. Pas encore assez de plats pour conclure : rejoue, Daily garde ce qu’il a appris.</p>`:'<p class="muted">Pas encore de piste nette : rejoue, Daily affine à chaque partie.</p>'):''}
-  <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem"><button class="chip" data-jeu7="plats">🍽️ Rejouer</button><button class="chip" data-jeu7="tab">📋 Mon tableau</button></div>`}
+  <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem"><button class="chip" data-jeu7="plats">🍽️ Rejouer</button><button class="chip" data-jeu7="tab">📋 Mon tableau</button></div>${boutonRaz()}`}
  const r=JP.carte;if(!r)return '<p class="muted">Plus de plats à proposer.</p>';const P=princ(r).slice(0,4).map(nomI);
  return `${retour}<div style="display:flex;justify-content:space-between"><small class="muted">Plat ${JP.k+1} sur ${NB_PLATS}</small><small><b>Daily : ${JP.score}</b></small></div>
  <p class="muted" style="margin:.3rem 0;font-size:.85rem">🔎 ${JP.motif}</p>
@@ -93,9 +93,13 @@ function vueTableau(){const L=liste(),P=PR().memoire(),oui=[],non=[];
  return `${tete}<p class="muted small" style="margin:.2rem 0 .5rem">✓ = ce que tu as dit · en italique = ce que Daily suppose. Touche un aliment mal classé pour le corriger.</p>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem"><div><b>👍 J’aime (${oui.length})</b><div style="display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.35rem">${oui.map(chip).join('')}</div></div>
  <div><b>👎 Je n’aime pas (${non.length})</b><div style="display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.35rem">${non.map(chip).join('')}</div></div></div>
- <p style="margin:.7rem 0 0"><button class="chip" data-jeu7="go">🎯 ${STAT.parties?'Rejouer':'Jouer'} (10 aliments)</button></p>`}
+ <p style="margin:.7rem 0 0"><button class="chip" data-jeu7="go">🎯 ${STAT.parties?'Rejouer':'Jouer'} (10 aliments)</button></p>${boutonRaz()}`}
 function vueAccueil(){return `<p style="margin:.2rem 0 .5rem">Swipe 10 plats : Daily parie avant chaque plat et mène l’enquête pour trouver ce que tu aimes ou pas. Ou réponds directement sur des aliments. Tes réponses l’aident à te proposer des plats qui te plaisent (anonyme, rien n’est affiché ailleurs).${STAT.parties?` <small class="muted">Record de Daily : ${STAT.record}/10.</small>`:''}</p>
- <div style="display:flex;gap:.4rem;flex-wrap:wrap"><button class="chip" data-jeu7="plats">🍽️ Jouer avec des plats</button><button class="chip" data-jeu7="go">🎯 Deviner des aliments</button><button class="chip" data-jeu7="tab">📋 Mon tableau</button></div>`}
+ <div style="display:flex;gap:.4rem;flex-wrap:wrap"><button class="chip" data-jeu7="plats">🍽️ Jouer avec des plats</button><button class="chip" data-jeu7="go">🎯 Deviner des aliments</button><button class="chip" data-jeu7="tab">📋 Mon tableau</button></div>${boutonRaz()}`}
+let RAZ=false;   /* 6.12.12 : deux touches pour effacer (pas de fenêtre de confirmation) */
+function boutonRaz(){return `<p style="margin:.8rem 0 0;text-align:right"><button data-jeu7="raz" style="border:0;background:none;font:inherit;font-size:.85rem;color:${RAZ?'#B3261E':'#777'};text-decoration:underline">${RAZ?'Sûr ? Touche encore pour tout effacer':'🗑️ Réinitialiser les données du jeu'}</button></p>`}
+function reinitialiser(){try{PR().oublierJeu&&PR().oublierJeu()}catch(e){}try{root.SRGout&&root.SRGout.oublierJeu&&root.SRGout.oublierJeu()}catch(e){}
+ STAT={record:0,parties:0};try{root.localStorage.removeItem(KS)}catch(e){}J=null;JP=null;RAZ=false;dessiner();try{toast('Jeu remis à zéro : Daily repart du profil de base.')}catch(e){}}
 function contenu(){if(!PR()||!PR().croyance||!PM()||!PM().jeu)return '<p class="muted">Le jeu se charge…</p>';if(JP&&!J)return vuePlats();return !J?vueAccueil():J.tableau?vueTableau():vueQuestion()}
 function dessiner(){const d=app.querySelector('[data-sec="jeu7"]');if(d){d.querySelector('.jeu7')&&(d.querySelector('.jeu7').innerHTML=contenu())}}
 function inserer(){if(S.view!=='profile'||app.querySelector('[data-sec="jeu7"]'))return;
@@ -107,6 +111,7 @@ doc.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[da
  const a=t.dataset.jeu7;if(t.dataset.jeu7fix!==undefined)return corriger(t.dataset.jeu7fix);
  if(t.dataset.jeu7p!==undefined)return swipePlat(t.dataset.jeu7p==='1');
  if(t.dataset.jeu7tr!==undefined){const[i,rep]=t.dataset.jeu7tr.split('|');PR().reponseJeu(i,rep,nomI(i));JP.trouves=(JP.trouves||[]).filter(x=>x!==i);return dessiner()}
+ if(a==='raz'){if(RAZ)return reinitialiser();RAZ=true;dessiner();setTimeout(()=>{if(RAZ){RAZ=false;dessiner()}},5000);return}
  if(a==='plats')return demarrerPlats();if(a==='go'||a==='tab'||a==='stop')JP=null;
  if(a==='go')return demarrer();if(a==='tab'||a==='stop'){J={tableau:true};return dessiner()}if(['aime','naime','neutre'].includes(a))return repondre(a)},true);
 new MutationObserver(inserer).observe(app,{childList:true});setInterval(inserer,1000);

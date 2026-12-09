@@ -58,6 +58,7 @@ function carte(r0){let r=r0;if(!r){if(S.view!=='swipe'||!Array.isArray(S.deck))r
 function repereDe(r){const L=root.SRProfilMoyen&&root.SRProfilMoyen.reperes;if(!L)return null;const t=(r[11]&&r[11].titre0)||r[1];return L.find(x=>x.titre===t)||null}
 function geste(r,v,etape){if(!r||!r[1]||!v)return;auto(r,v,etape);const rp=repereDe(r);let ings=principaux(r);if(rp&&v<0)ings=[...new Set(ings.concat(rp.si_refus.map(N).filter(x=>!BANAL.test(x))))];if(!ings.length){sauver();rafraichir();return}for(const i of ings)if(rp&&!NOMS[i]){const o=rp.si_refus.find(x=>N(x)===i);if(o)NOMS[i]=o}const fam=famille(r),k=r[1];
  for(const i of ings){const h=fiche(i);
+  if(etape==='jeu'){h.jt=h.jt||{};if(!(k in h.jt))h.jt[k]=h.r[k]!==undefined?['r',h.r[k]]:h.a[k]!==undefined?['a',h.a[k]]:0}   /* 6.12.12 : trace du jeu, pour pouvoir l'effacer */
   if(v<0){h.r[k]=fam;delete h.a[k]}else if(v>0){h.a[k]=fam;delete h.r[k]}
   if(attente&&attente.plat===k&&attente.ings.includes(i)&&etape==='swipe'){const juste=v<0;if(juste)h.j++;else h.f++;
    journal('predit',r,{i:i.slice(0,40),p:'non',ok:juste?1:0})}
@@ -113,8 +114,15 @@ function croyance(i){const h=P[i],PM=root.SRProfilMoyen,t=PM&&PM.ingredients&&PM
   if(['eviter','demander'].includes(h.etat))return{aime:false,sur:0.75,source:'swipes'};
   const r=Object.keys(h.r||{}).length,a=Object.keys(h.a||{}).length;if(r+a>=3){const x=(a+1)/(r+a+2);return{aime:x>=0.5,sur:Math.min(0.9,Math.abs(x-0.5)*2+0.3),source:'swipes'}}}
  return{aime:t>=0.6,sur:Math.round(Math.min(0.85,Math.abs(t-0.6)*2+0.5)*100)/100,source:'moyenne'}}
-function reponseJeu(i,rep,nom){const h=fiche(i),avant=h.etat,c=croyance(i);if(nom)h.nom=nom;
+function reponseJeu(i,rep,nom){const h=fiche(i),avant=h.etat,c=croyance(i);if(nom)h.nom=nom;if(!h.pj){h.pj=1;h.av=avant||null;h.avr=JSON.stringify({r:h.r||{},j:h.j||0})}
  if(rep==='neutre'){h.jeu='neutre'}else{h.etat=rep;h.quand=new Date().toISOString().slice(0,10);delete h.jeu;if(rep!=='aime')delete h.autoStop;if(rep==='aime'){h.r={};h.j=0}}
  journal('predit',null,{i:i.slice(0,40),p:'jeu',rep,ok:rep==='neutre'?null:((rep==='aime')===c.aime?1:0),src:c.source});sauver();rafraichir();return c}
-root.SRPredit={geste,soupcons,verifier,cibles,croyance,reponseJeu,N,_carte:carte,principaux,famille,etat,memoire:()=>P,_reset:()=>{P={};sauver()}};
+/* 6.12.12 : « Réinitialiser le jeu » : efface les réponses données dans le jeu et les plats swipés en jouant.
+   Ce qui vient des vrais swipes reste. */
+function oublierJeu(){for(const i of Object.keys(P)){const h=P[i];let ch=0;
+  if(h.jt){for(const k in h.jt){const x=h.jt[k];delete h.r[k];delete h.a[k];if(x)(x[0]==='r'?h.r:h.a)[k]=x[1]}delete h.jt;ch++}
+  if(h.pj){if(h.av)h.etat=h.av;else delete h.etat;try{const o=JSON.parse(h.avr||'{}');if(o.r&&!Object.keys(h.r||{}).length)h.r=o.r;if(o.j!=null)h.j=o.j}catch(e){}delete h.pj;delete h.av;delete h.avr;delete h.jeu;ch++}
+  if(ch)majEtat(i)}
+ sauver();rafraichir()}
+root.SRPredit={geste,oublierJeu,soupcons,verifier,cibles,croyance,reponseJeu,N,_carte:carte,principaux,famille,etat,memoire:()=>P,_reset:()=>{P={};sauver()}};
 })(typeof window!=='undefined'?window:globalThis);
