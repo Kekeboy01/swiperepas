@@ -12,11 +12,11 @@ setTimeout(async()=>{
  const i=R("state.recipes.findIndex(r=>r&&!meta(r).quarantaine&&searchType(r)==='meal'&&prixClasse(r)==='€€€')");
  ok(/💶 ≈ [0-9]+,[0-9]{2} € · €€€/.test(R(`modal(${i})`)),'la fiche affiche le prix par portion et sa classe');
  R("state.tab6='nut'");ok(/par portion/.test(R(`modal(${i})`))&&/Open Prices/.test(R(`modal(${i})`)),'onglet Nutrition : prix détaillé et source');R("state.tab6='ing'");
- // recherche « petit prix »
+ // recherche : filtre par classe de prix
  R("state.search={q:'',type:'meal',time:90}");const tous=R("searchRows().length");
- await click({'data-petitprix':''});ok(R("state.search.petitPrix===true"),'bouton « Petit prix »');
- ok(R("searchRows().every(r=>prixClasse(r)==='€')")&&R("searchRows().length")>0,'« Petit prix » ne garde que les plats €');
- await click({'data-petitprix':''});ok(R("searchRows().length")===tous,'on peut l’enlever');
+ ok(/data-prixfiltre="€€€"/.test(R("search()"))&&/€ moins de [0-9],[0-9]{2} €/.test(R("search()")),'recherche : boutons Tous / € / €€ / €€€ avec les seuils');
+ for(const c of ['€','€€','€€€']){await click({'data-prixfiltre':c});ok(R("searchRows().length")>0&&R(`searchRows().every(r=>prixClasse(r)===${JSON.stringify(c)})`),`filtre ${c} : seulement des plats ${c}`)}
+ await click({'data-prixfiltre':''});ok(R("searchRows().length")===tous&&!R("state.search.prix"),'« Tous » enlève le filtre');
  // petit budget : les plats € passent devant au swipe
  const deck=()=>JSON.parse(R("(()=>{Object.assign(state.week,{midMeals:0,eveMeals:7,petitdej:0,collations:0,entrees:0,desserts:0,detox:0,energy:0,potage:0,potageMid:0,antigaspi:0});state.saved=[];startWeek();return JSON.stringify(state.deck.slice(0,20).map(r=>prixClasse(r)))})()"));
  R("state.profile.budget=''");const d0=deck();R("state.profile.budget='petit'");const d1=deck();
