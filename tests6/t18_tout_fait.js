@@ -14,6 +14,7 @@ setTimeout(async()=>{
  const h=R(`toutFaitBox(state.recipes[${st}],${st})`);
  ok(/fait maison reste le mieux/.test(h)&&/fait très bien l’affaire/.test(h)&&/Vérifie toujours l’étiquette/.test(h)&&/plutôt transformé/.test(h),'texte : maison d’abord, « fait l’affaire », transformé, étiquette');
  ok(!/meilleur/i.test(h),'jamais « meilleur »');
+ ok(/Je le prends tout fait/.test(R(`modal(${st})`)),'l’astuce apparaît bien sur la fiche (affichage 6)');
  // je le prends tout fait
  const kc0=R(`nutri(state.recipes[${q}],4).kcal`);
  await click({'data-toutfait':q+'|pate_brisee_quiche'});

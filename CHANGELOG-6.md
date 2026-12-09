@@ -96,6 +96,17 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.16.0 (09/12/2026) — Prix des plats (€ / €€ / €€€) et petit budget
+
+- Doc 26, étape 3. Prix tirés du veilleur de Jérémy lancé le 09/12 (Open Prices + Open Food Facts, ODbL). Nouveau fichier `data/prix.json` : prix moyen €/kg pour les 255 ingrédients. 166 viennent du veilleur. 89 sont des repères estimés, utilisés quand le prix manque, repose sur moins de 3 relevés ou sort d'une fourchette plausible : pâtes à 13 €/kg, œufs à 26 €/kg, viandes hachées et émincés absents, bouillon compté au prix du cube au kilo, eau du robinet à 0 €.
+- Prix par portion calculé dans l'app à partir des ingrédients, donc il suit les échanges d'ingrédients et le « tout fait ». Il n'apparaît que si au moins 80 % du poids a un prix.
+- Classes € / €€ / €€€ à seuils fixes (choix de Jérémy) : € jusqu'à 5 € par portion, €€ de 5 à 7,50 €, €€€ au-delà. Au 09/12 : 2 761 repas €, 145 €€, aucun €€€. Elles apparaissent sur la carte de swipe, dans la recherche et sur la fiche (« 💶 ≈ 2,40 € · € »). Le détail et la source sont dans l'onglet Nutrition.
+- Profil → « 💶 Petit budget » : les plats € passent devant au swipe, et rien n'est interdit. Recherche (demande de Jérémy) : filtre « 💶 Prix par portion » avec les boutons Tous / € (jusqu'à 5 €) / €€ / €€€ (plus de 7,50 €).
+- Correctif 6.15.0 : l'astuce « ça existe tout fait » n'apparaissait pas sur la fiche, parce que l'affichage 6 remplace la fiche d'origine. Elle est maintenant sous les onglets.
+- Mention Open Prices / Open Food Facts (ODbL) dans les conditions.
+- Nouveau test `tests6/t19_prix.js`, ajouté à « Vérifier le site ». t18 vérifie aussi l'astuce sur la vraie fiche.
+- app/ui6/prix `?v=7260`, cache `swipe-repas-7260-beta`. Générateur : `/mnt/project-files/propositions/prix/gen_prix.py`.
+
 ## 6.15.1 (09/12/2026) — Le jeu de la présentation se joue en swipant
 
 - Demande de Jérémy : la présentation est validée, mais le jeu doit se jouer au vrai geste, pour l'apprendre à ceux qui le connaissent moins.
