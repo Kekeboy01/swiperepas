@@ -104,12 +104,13 @@ function swipe7(){if(S.view!=='swipe'||S.modal!=null||app.querySelector('.swh7')
 function options7(){if(S.view!=='weekSetup'||app.querySelector('.opt7'))return;const ok=app.querySelector('[data-envok]');if(!ok)return;const w=S.week||{};
  const c=(k,l,on)=>`<button class="chip ${on?'on':''}" data-u7opt="${k}" aria-pressed="${on}">${on?'✓ ':'+ '}${l}</button>`;
  const d=root.document.createElement('div');d.className='opt7 panel';
- d.innerHTML=`<p class="eyebrow7" style="margin:0 0 8px">Cette semaine, je prépare</p><div class="chips">${c('eve','Les soirs',(w.eveMeals||0)>0)}${c('mid','Les midis',(w.midMeals||0)>0)}${c('des','Des desserts',(w.desserts||0)>0)}${c('pot','Des soupes',(w.potage||0)>0)}</div>`;
+ d.innerHTML=`<p class="eyebrow7" style="margin:0 0 8px">Cette semaine, je prépare</p><div class="chips">${c('eve','Les soirs',(w.eveMeals||0)>0)}${c('mid','Les midis',(w.midMeals||0)>0)}${c('ent','Des entrées',(w.entrees||0)>0)}${c('des','Des desserts',(w.desserts||0)>0)}${c('pot','Des soupes',(w.potage||0)>0)}</div>`;
  const h=app.querySelector('h1,h2');(h&&h.parentNode===ok.closest('section,div')?h:ok.closest('section')||ok.parentNode).before(d)}
 app.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-u7opt]');if(!b)return;e.stopPropagation();const w=S.week,k=b.dataset.u7opt,p=(S.profile&&S.profile.people)||2;
  if(k==='eve'){w.eveMeals=w.eveMeals>0?0:5;w.eveOn=w.eveMeals>0;w.evePeople=w.evePeople||p}
  if(k==='mid'){w.midMeals=w.midMeals>0?0:5;w.midOn=w.midMeals>0;w.midPeople=w.midPeople||p}
  if(k==='des')w.desserts=w.desserts>0?0:3;
+ if(k==='ent')w.entrees=w.entrees>0?0:3;
  if(k==='pot')w.potage=w.potage>0?0:2;
  if(!(w.eveMeals>0)&&!(w.midMeals>0)){w.eveMeals=5;w.eveOn=true}
  const o=app.querySelector('.opt7');if(o)o.remove();options7()},true);

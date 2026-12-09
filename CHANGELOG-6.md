@@ -96,6 +96,16 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.13.4 (09/12/2026) — Moteur : un créneau « Entrée » dans la semaine
+
+- Point 6 de l'analyse du moteur. Les 17 entrées du catalogue (carottes râpées, poireaux vinaigrette, œufs mimosa, céleri rémoulade…) n'étaient jamais proposées : les repas les excluent et aucune phase ne les prenait.
+- « Préparer ma semaine » : nouvelle option « Des entrées » (3 par défaut), aussi dans la question « Un petit plus » et dans le profil (« Ma semaine habituelle » → Entrées).
+- Nouvelle phase de swipe « 🥗 Entrée » : seulement les plats tagués `entree`, hors soupes (elles gardent leur créneau « Soupe »), sauces, bases et desserts (`isEntree`).
+- Planning : créneau `7` affiché juste avant le soir, « + Entrée » dans les cases libres, « Changer », « Déplacer » et « Programmer » le connaissent ; le partage de la semaine le liste.
+- Desserts (59) et soupes (41) avaient déjà leur créneau : rien à changer. Toujours pas de petit-déjeuner (à faire avec la journée complète).
+- Nouveau test `tests6/t14_entrees.js` dans l'action « Vérifier le site ».
+- app/ui6/ui7/programmer.js `?v=7190`, cache `swipe-repas-7190-beta`.
+
 ## 6.13.3 (09/12/2026) — Moteur : le gibier entre dans les remplacements
 
 - Point 7 de l'analyse du moteur. 9 ingrédients ajoutés (valeurs approchées Ciqual) : sauté, haché et saucisses de sanglier, sauté et pavé de chevreuil, pavé de biche, magret et cuisses de canard, cuisses de pintade.

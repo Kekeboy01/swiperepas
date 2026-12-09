@@ -22,7 +22,7 @@ jobs:
           rm -f /tmp/s.json /tmp/s9.json
           for t in t2 t3 t4 t5 t6; do echo "== $t"; STORE=/tmp/s.json node tests6/$t.js ./; done
           for t in t9_sante_app t10_sante_rechargement; do echo "== $t"; STORE=/tmp/s9.json node tests6/$t.js ./; done
-          for t in t7_surgeles t8_sante_noyau t12_sante_profils t13_gibier; do echo "== $t"; node tests6/$t.js ./; done
+          for t in t7_surgeles t8_sante_noyau t12_sante_profils t13_gibier t14_entrees; do echo "== $t"; node tests6/$t.js ./; done
       - name: Fichiers, JavaScript, JSON, service worker
         run: python tools/verifier_site.py | tee site.txt
       - name: Résumé
