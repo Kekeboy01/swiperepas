@@ -96,6 +96,11 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.13.2 (09/12/2026) — Lots 3 et 4 validés
+
+- Décision de Jérémy (09/12) : les 54 recettes du corpus libre (n° 5651 à 5704) passent en `valide_personne` (méta.validation : date, par). Elles passent devant à profil égal au swipe.
+- recettes.json et app.js `?v=7171`, cache `swipe-repas-7171-beta`.
+
 ## 6.13.1 (09/12/2026) — 12 soupes et 12 desserts tirés du corpus libre
 
 - Numéros 5681 à 5704 (statut « propose », à relire par Jérémy).
