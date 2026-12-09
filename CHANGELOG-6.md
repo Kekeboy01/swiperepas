@@ -96,6 +96,17 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.14.0 (09/12/2026) — Journée complète sous kcal
+
+- Idée de Jérémy : composer une journée entière dans un total de kcal.
+- **Lot 5** (n° 5705-5729, statut `propose`, à relire) : 15 petits-déjeuners (tartines, porridges, flocons de la veille, Bircher, œufs, omelette, pancakes, crêpes, pain perdu) et 10 collations (fruits, laitages, bâtonnets de légumes, boules d'énergie, muffins). Recettes du quotidien écrites par Claude, pour 4. 4 ingrédients ajoutés (confiture, pain complet, kiwis, beurre de cacahuète ; Ciqual approché). Générateur : `/propositions/lot5-journee/`.
+- Tags `petit_dejeuner` / `collation` : jamais proposés comme midi ou soir, ni avec une sauce ; filtres « Petit-déj » et « Collations » dans la recherche.
+- « Préparer ma semaine » : options « Les petits-déj » (7 jours) et « Des collations » (5), aussi dans « Un petit plus » et dans le profil. Phases de swipe 🥐 et 🍎, avec « Pour combien de jours ? » (un même petit-déj peut couvrir la semaine).
+- Planning : créneaux `8` (petit-déj, en tête de journée) et `9` (collation, après le midi) ; « + », Changer, Déplacer, Programmer et le partage les connaissent.
+- **Objectif de kcal par jour** (profil → Mes objectifs, facultatif). Le budget d'un midi ou d'un soir = objectif − part moyenne du petit-déj (330), de la collation (160), de l'entrée (150) et du dessert (280) prévus, divisé par le nombre de repas principaux par jour (`kcalMaxRepas`). Le « maximum par repas » reste prioritaire s'il est plus strict. Chaque jour du planning affiche « 🔥 Journée : ≈ X kcal par personne sur Y » : au-dessus de 10 % → changer un plat ou version légère ; très en dessous → place pour une entrée, un dessert ou une collation.
+- Nouveau test `tests6/t15_journee.js` dans l'action « Vérifier le site ».
+- recettes/ingredients/app/ui6/ui7/programmer `?v=7200`, cache `swipe-repas-7200-beta`.
+
 ## 6.13.4 (09/12/2026) — Moteur : un créneau « Entrée » dans la semaine
 
 - Point 6 de l'analyse du moteur. Les 17 entrées du catalogue (carottes râpées, poireaux vinaigrette, œufs mimosa, céleri rémoulade…) n'étaient jamais proposées : les repas les excluent et aucune phase ne les prenait.

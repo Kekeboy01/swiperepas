@@ -10,9 +10,10 @@ function debut(){let s='';try{s=JSON.parse(root.localStorage.getItem('sr517_week
  if(!s){const t=new Date();t.setHours(12);t.setDate(t.getDate()-((t.getDay()+6)%7));s=t.toISOString().slice(0,10)}return new Date(s+'T12:00:00')}
 const estDessert=r=>{try{return typeof searchType==='function'&&searchType(r)==='dessert'}catch(e){return false}};
 const estEntree=r=>{try{return typeof searchType==='function'&&searchType(r)==='entree'}catch(e){return false}};
+const slotSpecial=r=>{try{const t=searchType(r);return t==='petitdej'?[8,'🥐 Petit-déj']:t==='collation'?[9,'🍎 Collation']:null}catch(e){return null}};
 let F=null;
 function fiche(){const r=S.recipes[F.i];if(!r)return fermer();const d0=debut(),auj=new Date();auj.setHours(12,0,0,0);
- const slots=estDessert(r)?[[2,'🍰 Dessert']]:estEntree(r)?[[7,'🥗 Entrée']]:[[0,'☀️ Midi'],[1,'🌙 Soir']];if(!slots.some(s=>s[0]===F.s))F.s=slots[slots.length-1][0];
+ const slots=slotSpecial(r)?[slotSpecial(r)]:estDessert(r)?[[2,'🍰 Dessert']]:estEntree(r)?[[7,'🥗 Entrée']]:[[0,'☀️ Midi'],[1,'🌙 Soir']];if(!slots.some(s=>s[0]===F.s))F.s=slots[slots.length-1][0];
  const jours=[...Array(7)].map((_,k)=>{const d=new Date(d0);d.setDate(d.getDate()+k);return [k,JOURS[d.getDay()]+' '+d.getDate(),+d<+auj-864e5/2]});
  const cle=F.d+'-'+F.s,occ=S.planner&&S.planner[cle]!=null&&S.recipes[S.planner[cle]];
  const el=doc.querySelector('.prog7m');el.innerHTML=`<article class="sheet"><button class="chip" data-pgclose style="float:right">✕</button><h2 style="margin:.2rem 0 .1rem">📅 Programmer</h2><p class="muted" style="margin:0 0 .8rem">${esc(r[1])}</p>
@@ -23,7 +24,7 @@ function fiche(){const r=S.recipes[F.i];if(!r)return fermer();const d0=debut(),a
  <p class="muted" style="margin:.2rem 0 1rem"><small>🛒 Les ingrédients s’ajoutent tout seuls à ta liste de courses.</small></p>
  <button class="btn wide" data-pgok ${F.d==null?'disabled':''}>${F.d==null?'Choisis un jour':'✅ Programmer'}</button></article>`}
 function ouvrir(i){const r=S.recipes[i];if(!r)return;const p=S.profile||{};
- F={i,d:null,s:estDessert(r)?2:estEntree(r)?7:1,p:Math.max(1,Math.min(12,Number(p.people)||2))};
+ F={i,d:null,s:slotSpecial(r)?slotSpecial(r)[0]:estDessert(r)?2:estEntree(r)?7:1,p:Math.max(1,Math.min(12,Number(p.people)||2))};
  let el=doc.querySelector('.prog7m');if(!el){el=doc.createElement('div');el.className='modal prog7m';el.style.zIndex='60';doc.body.appendChild(el)}fiche()}
 function fermer(){F=null;const el=doc.querySelector('.prog7m');if(el)el.remove()}
 function valider(){const k=F.d+'-'+F.s,i=F.i,p=F.p;S.planner=S.planner||{};S.planner[k]=i;S.plannerPeople=S.plannerPeople||{};S.plannerPeople[k]=p;
