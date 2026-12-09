@@ -96,6 +96,15 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.15.1 (09/12/2026) — Le jeu de la présentation se joue en swipant
+
+- Demande de Jérémy : la présentation est validée, mais le jeu doit se jouer au vrai geste, pour l'apprendre à ceux qui le connaissent moins.
+- La carte du plat se glisse au doigt (ou à la souris) : à droite = garder, à gauche = passer. Tampons « GARDÉ 👍 » / « 👎 PASSÉ » pendant le geste, la carte part sur le côté. Un petit glissement (moins de 60 px) remet la carte en place.
+- Sur les 2 premiers plats : « 👉 Glisse la carte avec ton doigt : à droite pour garder, à gauche pour passer. C'est le geste de toute l'app ! ». Sur le 1er plat, la carte se balance seule à droite puis à gauche pour montrer le geste.
+- Les boutons « Je passe » / « Je garde » restent (« ou glisse »), pour qui ne peut pas faire le geste. Même chose dans « Jouer avec des plats » du profil.
+- Testé sur un téléphone simulé (vrais gestes tactiles) ; t17 vérifie la carte, l'explication et l'animation.
+- jeu-daily `?v=7250`, cache `swipe-repas-7250-beta`.
+
 ## 6.15.0 (09/12/2026) — Daily astuce « ça existe tout fait »
 
 - Doc 26 de Jérémy, étape 1. Sur la fiche, Daily rappelle que le fait maison reste le mieux, puis : « Pas le temps ? … fait très bien l'affaire ». Bouton **🛒 Je le prends tout fait** : le produit remplace les ingrédients de la brique (courses comprises), les étapes de la brique sont remplacées, le temps est recalculé. « 🏠 Revenir au fait maison » annule. Le choix est gardé par recette.

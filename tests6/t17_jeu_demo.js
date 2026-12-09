@@ -11,6 +11,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  ok(R("state.demoJeu===true&&state.view==='daily'"),'« C’est parti » lance d’abord le jeu de démo');
  let h=T(H());console.log('   ',h.slice(0,200));
  ok(/Voyons si j’ai bien compris/.test(h)&&/Plat 1 sur 10/.test(h)&&/Daily parie/.test(h),'écran : Daily explique, plat 1 sur 10, pari');
+ ok(/data-jpcarte/.test(H())&&/Glisse la carte/.test(h)&&/jp-montre/.test(H()),'la carte se glisse au doigt, avec l’explication du geste et l’animation sur le 1er plat');
  const titres=[];
  for(let k=0;k<10;k++){const c=R("SRJeuDaily._plats().carte&&SRJeuDaily._plats().carte[1]");if(!c)break;titres.push(c);R('SRJeuDaily._swipe('+(k%3?'true':'false')+')');}
  console.log('    plats :',titres.join(' | '));
