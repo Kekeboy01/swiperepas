@@ -96,6 +96,15 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.13.0 (09/12/2026) — 30 plats franco-belges tirés du corpus libre
+
+- Numéros 5651 à 5680 (statut « propose », à relire par Jérémy) : stoemps (chou frisé, chicorée, choucroute), hete bliksem, hutspot, asperges à la flamande, waterzooi de poisson, lapin aux pruneaux, bœuf à la mode, pot-au-feu, potée, lentilles au petit salé, sole meunière, truite aux amandes, chou farci…
+- Chaque plat est adapté d'une recette ancienne libre de droits (Open Recipe Archive, domaine public ; METRO France, CC BY 4.0) : quantités pour 4, cuissons et sécurité d'aujourd'hui. La source est gardée dans `méta.inspiration`.
+- 13 ingrédients ajoutés à `data/ingredients.json` (agneau, lapin, sole, chou frisé, choux de Bruxelles, chou-fleur, asperges blanches, choucroute, pruneaux, haricots blancs, poitrine demi-sel, saucisses fumées, chicorée frisée ; valeurs approchées Ciqual, à vérifier).
+- conditions.html : mention des sources des recettes et de Ciqual.
+- Générateur et fiche de relecture : `/mnt/project-files/propositions/lot3-corpus/` (hors dépôt).
+- Vérificateur catalogue : 0 erreur, 0 avertissement. recettes/ingredients `?v=7160`, app.js `?v=7160`, cache `swipe-repas-7160-beta`.
+
 ## 6.12.13 (09/12/2026) — Les tests de l'app repassent au vert, et tournent à chaque modification
 
 - Les 5 échecs connus de tests6 (t3, t4) et 2 de t6 venaient surtout de tests restés sur d'anciennes règles :
