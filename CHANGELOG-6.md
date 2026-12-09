@@ -96,6 +96,16 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.14.3 (09/12/2026) — Lot 6 (entrées, boissons) et meilleure étude des goûts
+
+- **Bug signalé par Jérémy** : une tartine au fromage blanc proposée au petit-déj alors que « fromage » est dans « Je n'aime pas ». Cause : quand il restait moins de plats « sûrs » que de jours à remplir (7 petits-déj), le filtre lâchait tout et les plats détestés se mélangeaient aux autres. Désormais : un seul plat sûr suffit pour les créneaux qui couvrent plusieurs jours (petit-déj, collation), et sinon les plats détestés passent tous en fin de paquet, jamais au milieu.
+- « Je n'aime pas » = le profil **et** ce que tu as dit à Daily (jeu, bande « C'est ça qui te gêne ? » : états `naime` / `evite`) — `degoutsTous()`.
+- Le goût appris par `gout.js` (ingrédients, familles, cuissons gardés ou passés, vitesse de swipe) classe maintenant le paquet de swipe (`SRGout.score` dans `phasePool`), en plus de « J'aime », des limites et du statut relu. Avant, il ne servait qu'aux envies et à l'assistant.
+- `gout.js` apprend aussi des petits-déj, collations, entrées, desserts et soupes (poids moitié de celui d'un repas).
+- **Lot 6** (n° 5730-5754, statut `propose`) : 15 entrées (crudités, salades de légumineuses, melon-jambon cru, œufs mayonnaise, cocktail de crevettes, asperges à la flamande…) et 10 boissons (5 eaux aromatisées, 5 smoothies). 6 ingrédients ajoutés (radis, melon, jambon cru, chèvre frais, mangue, ananas). Fiche : `/propositions/lot6-entrees-boissons/lot6-a-relire.md`.
+- Nouveau test `tests6/t16_degouts.js`.
+- recettes/ingredients/app/gout `?v=7220`, cache `swipe-repas-7220-beta`.
+
 ## 6.14.2 (09/12/2026) — Lot 5 validé
 
 - Jérémy valide le lot 5 (n° 5705-5729, 15 petits-déjeuners et 10 collations) : statut `valide_personne`.
