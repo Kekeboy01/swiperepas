@@ -96,6 +96,11 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.14.2 (09/12/2026) — Lot 5 validé
+
+- Jérémy valide le lot 5 (n° 5705-5729, 15 petits-déjeuners et 10 collations) : statut `valide_personne`.
+- `recettes.json?v=7211`, cache `swipe-repas-7211-beta`.
+
 ## 6.14.1 (09/12/2026) — Les plats relus automatiquement sont validés
 
 - Demande de Jérémy : passer les 2 743 plats « relue_auto » au vérificateur, relire ce qui ressort, mettre de côté ce qui est étrange, valider le reste.
