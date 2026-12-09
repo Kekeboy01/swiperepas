@@ -96,6 +96,14 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.13.1 (09/12/2026) — 12 soupes et 12 desserts tirés du corpus libre
+
+- Numéros 5681 à 5704 (statut « propose », à relire par Jérémy).
+- Soupes (tag « potage », créneau « Soupe du midi/soir » : 29 → 41) : soupe tomates boulettes, potage au cerfeuil, veloutés de chou-fleur et d'asperges, soupe julienne, soupe de bœuf aux légumes, bouillon aux œufs pochés…
+- Desserts (47 → 59) : tarte au riz, beignets aux pommes, pommes en chausson, charlotte aux pommes, blanc-manger, gâteau de Savoie, gâteau de riz, poires au vin, pets-de-nonne, riz au lait aux pruneaux…
+- Adaptés de recettes anciennes du domaine public (Open Recipe Archive), source dans `méta.inspiration`. 3 ingrédients ajoutés : cerfeuil, vermicelles, prunes.
+- Vérificateur catalogue : 0 erreur, 0 avertissement. recettes/ingredients/app.js `?v=7170`, cache `swipe-repas-7170-beta`.
+
 ## 6.13.0 (09/12/2026) — 30 plats franco-belges tirés du corpus libre
 
 - Numéros 5651 à 5680 (statut « propose », à relire par Jérémy) : stoemps (chou frisé, chicorée, choucroute), écrasé aux pommes et lardons, purées de carottes et oignons, asperges à la flamande, waterzooi de poisson, lapin aux pruneaux, bœuf à la mode, pot-au-feu, potée, lentilles au petit salé, sole meunière, truite aux amandes, chou farci…
