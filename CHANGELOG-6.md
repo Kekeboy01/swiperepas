@@ -96,6 +96,14 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.12.12 (09/12/2026) — Bouton « Réinitialiser les données du jeu »
+
+- Demande de Jérémy : pouvoir recommencer le jeu à zéro.
+- Dans « 🎯 Entraîne Daily » : lien « 🗑️ Réinitialiser les données du jeu » (accueil, tableau, fin de partie). Il faut toucher deux fois (« Sûr ? Touche encore »), sans fenêtre de confirmation ; le second toucher doit venir dans les 5 s.
+- Efface les réponses données dans le jeu (aliments et corrections du tableau), les plats swipés en jouant (Daily Prédit : trace `jt` ; goûts : épisodes `jeu` retirés de l'apprentissage), le record et le nombre de parties. Ce qui vient des vrais swipes reste.
+- Les réponses anonymes déjà envoyées au journal ne sont pas retirées.
+- predit.js/gout.js/jeu-daily.js `?v=7140`, cache `swipe-repas-7140-beta`.
+
 ## 6.12.11 (09/12/2026) — Fin de partie du jeu avec des plats : les pistes ne disparaissent plus
 
 - Après la première partie de Jérémy (9/10), Daily avait deux bonnes pistes après 2 refus, mais la fin affichait « Pas encore de piste nette ».
