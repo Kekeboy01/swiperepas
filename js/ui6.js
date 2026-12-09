@@ -24,7 +24,7 @@ const tip=(html,pose='conseils')=>`<div class="daily-tip small">${window.dailyFi
 function profil6(){const p=P();let ch=false;const d=(k,v)=>{if(p[k]===undefined){p[k]=v;ch=true}};
  /* la présentation de Daily (objectif, meal prep) reste la source : si elle change, le profil suit */
  if(p.goal!==p._goal){p.mode=p.goal==='leger'?'allege':p.goal==='equilibre'?'equilibre':'normal';p.proteine=p.goal==='muscle'||(Array.isArray(p.goals)&&p.goals.includes('muscle'));p._goal=p.goal;ch=true}
- if(p.mealprep!==p._mp){p.prepMeal=p.mealprep==='oui';p._mp=p.mealprep;ch=true}d('people',2);for(const k of ['allergies','loved','disliked','equipment','sensible'])if(!Array.isArray(p[k])){p[k]=[];ch=true}if(!Array.isArray(p.family)){p.family=['Moi'];ch=true}d('prepRepas',3);d('semaines',1);d('midis',0);d('soirs',5);d('desserts',0);d('smoothies',0);d('eaux',0);
+ if(p.mealprep!==p._mp){p.prepMeal=p.mealprep==='oui';p._mp=p.mealprep;ch=true}d('people',2);for(const k of ['allergies','loved','disliked','equipment','sensible'])if(!Array.isArray(p[k])){p[k]=[];ch=true}if(!Array.isArray(p.family)){p.family=['Moi'];ch=true}d('prepRepas',3);d('semaines',1);d('midis',0);d('soirs',5);d('desserts',0);d('entrees',0);d('smoothies',0);d('eaux',0);
  if(ch)save();}
 window.profil6=profil6;
 
@@ -64,7 +64,7 @@ const flocon=(r,where)=>congelable(r)?`<button class="flake" data-cons6="${state
 /* ---------- Partage (navigateur) ---------- */
 async function partager(titre,texte,url){try{if(navigator.share){await navigator.share({title:titre,text:texte,url});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(texte+(url?'\n'+url:''));toast('Copié : colle-le où tu veux')}catch(e){toast('Partage indisponible sur cet appareil')}}
-function texteSemaine(){const lignes=[];for(let d=0;d<7;d++){const L=[['0','Midi'],['1','Soir'],['2','Dessert'],['4','Smoothie'],['3','Eau']].map(([s,l])=>{const id=state.planner[d+'-'+s];return id==null?null:`  ${l} : ${state.recipes[id][1]}`}).filter(Boolean);if(L.length)lignes.push(`${J[d]} ${dateDe(state.wk,d).getDate()}\n`+L.join('\n'))}return `🗓️ Ma semaine DeliSwipe (semaine ${state.wk+1})\n\n`+lignes.join('\n\n')}
+function texteSemaine(){const lignes=[];for(let d=0;d<7;d++){const L=[['0','Midi'],['7','Entrée'],['1','Soir'],['2','Dessert'],['4','Smoothie'],['3','Eau']].map(([s,l])=>{const id=state.planner[d+'-'+s];return id==null?null:`  ${l} : ${state.recipes[id][1]}`}).filter(Boolean);if(L.length)lignes.push(`${J[d]} ${dateDe(state.wk,d).getDate()}\n`+L.join('\n'))}return `🗓️ Ma semaine DeliSwipe (semaine ${state.wk+1})\n\n`+lignes.join('\n\n')}
 
 /* ---------- Rappels de Daily (calculés sur les vraies dates du planning) ---------- */
 function rappels(){const out=[],t=idxAujourdhui();
@@ -116,7 +116,7 @@ window.profile=function(){profil6();const p=P();const sec=(id,titre,html)=>`<det
  return `<h1 class="h6">Mon profil</h1><p class="muted">Ce que tu règles ici, Daily s’en souvient : il ne te repose plus les questions chaque semaine.</p>
  ${sec('foyer','👪 Mon foyer',n('people','Personnes habituelles',1,12)+`<div class="field"><label>Allergies</label>${dChips('allergies',ALLERG,true)}</div><div class="field"><label>Régime / interdictions</label>${dChips('diet',DIETS,false)}</div><div class="field"><label>Personnes à protéger (cuissons)</label>${dChips('sensible',SENSIBLE,true)}</div>`)}
  ${sec('gouts','😋 Mes goûts',f('loved','J’aime')+f('disliked','Je n’aime pas'))}
- ${sec('semaine','🗓️ Ma semaine habituelle',n('midis','Midis',0,7)+n('soirs','Soirs',0,7)+n('desserts','Desserts',0,7)+n('smoothies','Smoothies',0,7)+n('eaux','Eaux aromatisées',0,7)+`<div class="row6"><span>Planifier</span>${opt('semaines',[[1,'1 semaine'],[2,'2 semaines']])}</div>`)}
+ ${sec('semaine','🗓️ Ma semaine habituelle',n('midis','Midis',0,7)+n('soirs','Soirs',0,7)+n('entrees','Entrées',0,7)+n('desserts','Desserts',0,7)+n('smoothies','Smoothies',0,7)+n('eaux','Eaux aromatisées',0,7)+`<div class="row6"><span>Planifier</span>${opt('semaines',[[1,'1 semaine'],[2,'2 semaines']])}</div>`)}
  ${sec('orga','🍱 Mon organisation',`<div class="row6"><span>Prep meal</span>${opt('prepMeal',[[true,'Oui'],[false,'Non']])}</div>${p.prepMeal?`<div class="row6"><span>Repas par base</span>${opt('prepRepas',[[2,'2 repas'],[3,'3 repas']])}</div>`:''}<div class="row6"><span>Temps pour cuisiner</span>${opt('cookTime',[[20,'20 min'],[30,'30 min'],[45,'45 min'],[60,'1 h']])}</div>`)}
  ${sec('cuisine','🔥 Ma cuisine',`<div class="field">${dChips('equipment',['Four','Plaques','Friteuse','Airfryer','Wok','Micro-ondes','Robot','Mixeur','Cuiseur vapeur'],true)}</div>`)}
  ${sec('modes','🎯 Mes objectifs · modes',`${opt('mode',MODES)}<div class="row6"><span>Plus protéiné</span>${opt('proteine',[[true,'Oui'],[false,'Non']])}</div><p class="muted small">Normal = les recettes classiques telles quelles (frites à la friteuse comprises). Les adaptations ne s’appliquent qu’en Équilibré, Allégé ou Plus protéiné.</p><div class="field"><label>Maximum de kcal par repas (facultatif)</label><input type="number" min="200" max="2000" step="50" data-dkcal value="${p.kcalMax||''}" placeholder="ex. 600"></div><div class="field"><label>Niveau en cuisine</label>${dChips('niveau',NIVEAUX,false)}</div>`)}
@@ -124,7 +124,7 @@ window.profile=function(){profil6();const p=P();const sec=(id,titre,html)=>`<det
  <details class="sec6"><summary>Tous les réglages (ancienne page)</summary><div>${profile0()}</div></details>`};
 
 /* ---------- Préparer ma semaine : sans questions déjà connues ---------- */
-function semaineDepuisProfil(){const p=P(),w=state.week;w.midMeals=p.midis;w.midOn=p.midis>0;w.eveMeals=p.soirs;w.eveOn=p.soirs>0;w.midPeople=w.evePeople=p.people||2;w.desserts=p.desserts;w.energy=p.smoothies;w.detox=p.eaux;if(p.cookTime)w.time=Math.max(20,Number(p.cookTime));}
+function semaineDepuisProfil(){const p=P(),w=state.week;w.midMeals=p.midis;w.midOn=p.midis>0;w.eveMeals=p.soirs;w.eveOn=p.soirs>0;w.midPeople=w.evePeople=p.people||2;w.desserts=p.desserts;w.entrees=p.entrees||0;w.energy=p.smoothies;w.detox=p.eaux;if(p.cookTime)w.time=Math.max(20,Number(p.cookTime));}
 /* la semaine préparée commence le lundi qui vient (ou aujourd'hui si on est lundi) : c'est la base des rappels de Daily */
 function debutSemaine(){if(state.wk!==0)return;const t=aujourd(),k=(t.getDay()+6)%7;if(k)t.setDate(t.getDate()+7-k);saveKey('weekStart',t.toISOString().slice(0,10))}
 function preparer(){profil6();semaineDepuisProfil();debutSemaine();if(P().prepMeal){state.p6={step:'base',n:0,bases:[],refus:[]};state.view='prep6'}else{state.view='weekSetup';state.weekStep=99}render();window.scrollTo(0,0)}
@@ -160,7 +160,7 @@ window.loadPhase=function(){const p=state.phases[state.phaseIndex],prev=state.ph
  const r=loadPhase0.apply(this,arguments);if(!state.phases[state.phaseIndex]&&state.view==='planning'){equilibre();state.dayIdx=0}return r};
 
 /* ---------- Planning : Semaine 1 | Semaine 2, la journée comme unité ---------- */
-const LIGNES=[['0','☀️','Midi'],['6','🥣','Soupe du midi'],['1','🌙','Soir'],['5','🥣','Soupe du soir'],['2','🍰','Dessert'],['4','🥤','Smoothie'],['3','💧','Eau aromatisée']];
+const LIGNES=[['0','☀️','Midi'],['6','🥣','Soupe du midi'],['7','🥗','Entrée'],['1','🌙','Soir'],['5','🥣','Soupe du soir'],['2','🍰','Dessert'],['4','🥤','Smoothie'],['3','💧','Eau aromatisée']];
 const planning0=window.planning;window.planning0=planning0;
 window.planning=function(){profil6();const d=state.dayIdx??Math.max(0,Math.min(6,state.wk===0?idxAujourdhui():0));state.dayIdx=d;const date=dateDe(state.wk,d);
  const deux=P().semaines>=2||Object.keys(state.plans[1]||{}).length;
