@@ -101,7 +101,7 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Doc 26, étape 3. Prix tirés du veilleur de Jérémy lancé le 09/12 (Open Prices + Open Food Facts, ODbL). Nouveau fichier `data/prix.json` : prix moyen €/kg pour les 255 ingrédients. 166 viennent du veilleur. 89 sont des repères estimés, utilisés quand le prix manque, repose sur moins de 3 relevés ou sort d'une fourchette plausible : pâtes à 13 €/kg, œufs à 26 €/kg, viandes hachées et émincés absents, bouillon compté au prix du cube au kilo, eau du robinet à 0 €.
 - Prix par portion calculé dans l'app à partir des ingrédients, donc il suit les échanges d'ingrédients et le « tout fait ». Il n'apparaît que si au moins 80 % du poids a un prix.
 - Classes € / €€ / €€€ = tiers des repas : environ 2,50 € et 3,30 € par portion. Elles apparaissent sur la carte de swipe, dans la recherche et sur la fiche (« 💶 ≈ 2,40 € · €€ »). Le détail et la source sont dans l'onglet Nutrition.
-- Profil → « 💶 Petit budget » : les plats € passent devant au swipe, et rien n'est interdit. Recherche : bouton « 💶 Petit prix ».
+- Profil → « 💶 Petit budget » : les plats € passent devant au swipe, et rien n'est interdit. Recherche (demande de Jérémy) : filtre « 💶 Prix par portion » avec les boutons Tous / € (moins de 2,50 €) / €€ / €€€ (plus de 3,30 €).
 - Correctif 6.15.0 : l'astuce « ça existe tout fait » n'apparaissait pas sur la fiche, parce que l'affichage 6 remplace la fiche d'origine. Elle est maintenant sous les onglets.
 - Mention Open Prices / Open Food Facts (ODbL) dans les conditions.
 - Nouveau test `tests6/t19_prix.js`, ajouté à « Vérifier le site ». t18 vérifie aussi l'astuce sur la vraie fiche.
