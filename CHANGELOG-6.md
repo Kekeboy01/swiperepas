@@ -102,7 +102,7 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - « Je n'aime pas » = le profil **et** ce que tu as dit à Daily (jeu, bande « C'est ça qui te gêne ? » : états `naime` / `evite`) — `degoutsTous()`.
 - Le goût appris par `gout.js` (ingrédients, familles, cuissons gardés ou passés, vitesse de swipe) classe maintenant le paquet de swipe (`SRGout.score` dans `phasePool`), en plus de « J'aime », des limites et du statut relu. Avant, il ne servait qu'aux envies et à l'assistant.
 - `gout.js` apprend aussi des petits-déj, collations, entrées, desserts et soupes (poids moitié de celui d'un repas).
-- **Lot 6** (n° 5730-5754, statut `propose`) : 15 entrées (crudités, salades de légumineuses, melon-jambon cru, œufs mayonnaise, cocktail de crevettes, asperges à la flamande…) et 10 boissons (5 eaux aromatisées, 5 smoothies). 6 ingrédients ajoutés (radis, melon, jambon cru, chèvre frais, mangue, ananas). Fiche : `/propositions/lot6-entrees-boissons/lot6-a-relire.md`.
+- **Lot 6** (n° 5730-5754, validé par Jérémy le 09/12 : `valide_personne`) : 15 entrées (crudités, salades de légumineuses, melon-jambon cru, œufs mayonnaise, cocktail de crevettes, asperges à la flamande…) et 10 boissons (5 eaux aromatisées, 5 smoothies). 6 ingrédients ajoutés (radis, melon, jambon cru, chèvre frais, mangue, ananas). Fiche : `/propositions/lot6-entrees-boissons/lot6-a-relire.md`.
 - Nouveau test `tests6/t16_degouts.js`.
 - recettes/ingredients/app/gout `?v=7220`, cache `swipe-repas-7220-beta`.
 
