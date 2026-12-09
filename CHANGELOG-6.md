@@ -98,7 +98,7 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 
 ## 6.13.0 (09/12/2026) — 30 plats franco-belges tirés du corpus libre
 
-- Numéros 5651 à 5680 (statut « propose », à relire par Jérémy) : stoemps (chou frisé, chicorée, choucroute), hete bliksem, hutspot, asperges à la flamande, waterzooi de poisson, lapin aux pruneaux, bœuf à la mode, pot-au-feu, potée, lentilles au petit salé, sole meunière, truite aux amandes, chou farci…
+- Numéros 5651 à 5680 (statut « propose », à relire par Jérémy) : stoemps (chou frisé, chicorée, choucroute), écrasé aux pommes et lardons, purées de carottes et oignons, asperges à la flamande, waterzooi de poisson, lapin aux pruneaux, bœuf à la mode, pot-au-feu, potée, lentilles au petit salé, sole meunière, truite aux amandes, chou farci…
 - Chaque plat est adapté d'une recette ancienne libre de droits (Open Recipe Archive, domaine public ; METRO France, CC BY 4.0) : quantités pour 4, cuissons et sécurité d'aujourd'hui. La source est gardée dans `méta.inspiration`.
 - 13 ingrédients ajoutés à `data/ingredients.json` (agneau, lapin, sole, chou frisé, choux de Bruxelles, chou-fleur, asperges blanches, choucroute, pruneaux, haricots blancs, poitrine demi-sel, saucisses fumées, chicorée frisée ; valeurs approchées Ciqual, à vérifier).
 - conditions.html : mention des sources des recettes et de Ciqual.
