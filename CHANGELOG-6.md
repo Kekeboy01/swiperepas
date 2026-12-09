@@ -96,6 +96,16 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.15.0 (09/12/2026) — Daily astuce « ça existe tout fait »
+
+- Doc 26 de Jérémy, étape 1. Sur la fiche, Daily rappelle que le fait maison reste le mieux, puis : « Pas le temps ? … fait très bien l'affaire ». Bouton **🛒 Je le prends tout fait** : le produit remplace les ingrédients de la brique (courses comprises), les étapes de la brique sont remplacées, le temps est recalculé. « 🏠 Revenir au fait maison » annule. Le choix est gardé par recette.
+- Règles : proposé seulement si on gagne au moins 15 min, si la technique est délicate, ou s'il manque un appareil (pesto sans mixeur). Mis en avant pour les débutants ou quand le plat dépasse le temps choisi, sinon replié sous « 💡 Ça existe tout fait ». Toujours « produit plutôt transformé » et « ⚠️ Vérifie toujours l'étiquette ». Jamais de marque, jamais « meilleur ». Jamais proposé si le produit contient un allergène déclaré ou ne va pas avec le régime.
+- Nouveau fichier `data/tout-fait.json` (9 cas) : sauce tomate maison, béarnaise, mayonnaise, béchamel, Mornay, sauce aux champignons, pesto (sans mixeur), pâte brisée de la tarte aux pommes et de la quiche lorraine. 6 produits ajoutés au dictionnaire (valeurs moyennes, `tout_fait`, `nova: 4`) ; les kcal sont recalculées, jamais 0.
+- Pas de viande toute prête (boulettes…) : on garde la règle déjà en place dans l'astuce « Pour gagner du temps ». La « Sauce tomate express » des plats (tomates en boîte, 15 min en parallèle) ne gagne pas 15 min : pas proposée.
+- Journal : `modif` avec `quoi: tout_fait_vu` (astuce montrée, une fois par session), `quoi: tout_fait` (pris ou `maison`), et `tout_fait` dans l'événement `cuisine` : la chaîne vue → prise → cuisiné.
+- Nouveau test `tests6/t18_tout_fait.js` (19 vérifications), ajouté à « Vérifier le site ».
+- app/journal/ingredients/tout-fait `?v=7240`, cache `swipe-repas-7240-beta`.
+
 ## 6.14.4 (09/12/2026) — Le jeu de Daily dans la présentation
 
 - Idée de Jérémy : à la fin de la présentation de Daily, « voyons si j'ai bien compris ». Après « C'est parti », une partie de 10 plats : Daily parie « tu le gardes » ou « tu le passes », la personne répond, Daily marque un point s'il a deviné.
