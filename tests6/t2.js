@@ -17,6 +17,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  ok(['Mon foyer','Mes goûts','Ma semaine habituelle','Mon organisation','Ma cuisine','Mes objectifs'].every(s=>ph.includes(s)),'profil : 6 sections');
  ok(/Tous les réglages \(ancienne page\)/.test(ph),'ancienne page profil toujours accessible');
  await click({'data-pnum':'soirs|-1'});ok(R('state.profile.soirs')===4,'profil : soirs 5 → 4 enregistré');
+ /* depuis 6.5.6, les midis sont à 0 par défaut (soirs seulement) : la suite (t3, t4) teste 4 soirs + 5 midis */
+ for(let i=0;i<5;i++)await click({'data-pnum':'midis|1'});ok(R('state.profile.midis')===5,'profil : midis 0 → 5 enregistré');
  await click({'data-popt':'prepRepas|2'});ok(R('state.profile.prepRepas')===2,'profil : 2 repas par base');
  await click({'data-dtoggle':'equipment|Friteuse'});ok(R('state.profile.equipment').includes('Friteuse'),'profil : friteuse cochée');
  ok(JSON.parse(store['sr517_profile']).soirs===4,'profil écrit dans le stockage');

@@ -29,7 +29,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  await click({'data-wk6':'0'});ok(Object.keys(R('state.planner')).length===8,'retour Semaine 1 intacte');
  ok(JSON.parse(store['sr517_planner2']||'{}')['2-2']!=null,'Semaine 2 enregistrée');
  // Partage semaine
- let shared='';ctx.navigator.share=async o=>{shared=o.text};await click({'data-share6':'semaine'});ok(/Ma semaine SwipeRepas/.test(shared)&&/Soir/.test(shared),'partager la semaine');
+ /* depuis 6.9.7 (demande de Jérémy) : on partage un lien seul, jamais le texte des repas */
+ let shared=null;ctx.navigator.share=async o=>{shared=o};await click({'data-share6':'semaine'});ok(shared&&/Ma semaine/.test(shared.title+' '+shared.text)&&/^https?:\/\//.test(shared.url||'')&&!/Soir|Midi/.test(shared.text),'partager la semaine : titre + lien seul');
  // Courses
  await click({'data-validateplanning':''});ok(R('state.view')==='shopping','valider → courses');h=T(H());ok(h.length>300,'liste de courses affichée');console.log('   courses :',h.slice(0,250));
  const ck=(H().match(/data-check="([^"]+)"/)||[])[1];if(ck){for(const t of ['change','input'])await fire(t,{check:ck},{checked:true});ok(Object.keys(R('state.shopping.checked')).length>0,'cocher un article')}else ok(false,'case à cocher trouvée');

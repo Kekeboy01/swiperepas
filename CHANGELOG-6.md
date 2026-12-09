@@ -96,6 +96,16 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.12.13 (09/12/2026) — Les tests de l'app repassent au vert, et tournent à chaque modification
+
+- Les 5 échecs connus de tests6 (t3, t4) et 2 de t6 venaient surtout de tests restés sur d'anciennes règles :
+  - depuis 6.5.6, les midis sont à 0 par défaut : t2 règle maintenant 5 midis pour que t3/t4 testent 4 soirs + 5 midis ;
+  - depuis 6.9.7, on partage un lien seul : t4 vérifie titre + lien, et l'absence du texte des repas ;
+  - depuis l'écran « envies », le bouton qui lance le swipe est dans js/envies.js : t6 le charge.
+- Vrai défaut corrigé (ui6.js) : le rappel « Voir ma session prep » restait affiché après être passé en Prep meal NON.
+- L'action « Vérifier le site » lance maintenant les tests de l'app (t2 à t10, t12) à chaque push et PR.
+- ui6.js `?v=7150`, cache `swipe-repas-7150-beta`.
+
 ## 6.12.12 (09/12/2026) — Bouton « Réinitialiser les données du jeu »
 
 - Demande de Jérémy : pouvoir recommencer le jeu à zéro.
