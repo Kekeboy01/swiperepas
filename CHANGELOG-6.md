@@ -96,6 +96,15 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.14.4 (09/12/2026) — Le jeu de Daily dans la présentation
+
+- Idée de Jérémy : à la fin de la présentation de Daily, « voyons si j'ai bien compris ». Après « C'est parti », une partie de 10 plats : Daily parie « tu le gardes » ou « tu le passes », la personne répond, Daily marque un point s'il a deviné.
+- Les 6 premiers plats sont des plats repères du profil moyen (une grande famille chacun : brasserie, belge mijoté, volaille, italien…, jamais un allergène ni un plat incompatible avec le régime) ; ensuite Daily enquête sur ce qui a été passé, comme dans le mode « Jouer avec des plats ».
+- Fin : score, ce que Daily a trouvé (à confirmer), bouton « 🍳 C'est parti ! ». Lien « Passer le jeu » à chaque plat. Les réponses nourrissent Daily Prédit et le goût appris dès le premier jour.
+- Si le profil moyen n'est pas encore chargé, la présentation se termine comme avant.
+- Nouveau test `tests6/t17_jeu_demo.js`.
+- app/jeu-daily `?v=7230`, cache `swipe-repas-7230-beta`.
+
 ## 6.14.3 (09/12/2026) — Lot 6 (entrées, boissons) et meilleure étude des goûts
 
 - **Bug signalé par Jérémy** : une tartine au fromage blanc proposée au petit-déj alors que « fromage » est dans « Je n'aime pas ». Cause : quand il restait moins de plats « sûrs » que de jours à remplir (7 petits-déj), le filtre lâchait tout et les plats détestés se mélangeaient aux autres. Désormais : un seul plat sûr suffit pour les créneaux qui couvrent plusieurs jours (petit-déj, collation), et sinon les plats détestés passent tous en fin de paquet, jamais au milieu.
