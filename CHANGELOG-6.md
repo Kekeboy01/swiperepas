@@ -96,6 +96,19 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.19.1 (10/12/2026) — « Je cuisine maintenant » : on part de ce qu'on a
+
+Signalé par Jérémy : avec des médaillons de dinde, des petits pois, des carottes et des pommes de terre, l'app ne proposait que des plats à la semoule.
+- **Cause 1** : « pommes de terre » n'était jamais reconnu dans les recettes (le singulier n'était appliqué que d'un côté de la comparaison).
+- **Cause 2** : le classement mettait en tête les recettes qui demandaient le PLUS de remplacements (semoule → riz…).
+- **Cause 3** : la viande qu'on a était comptée comme « il te manque escalopes de dinde ».
+- **Corrections** :
+  - les recettes avec le féculent qu'on a passent devant, et un autre féculent est pénalisé ;
+  - jusqu'à 10 minutes de plus sont acceptées si la recette colle mieux, et c'est dit (« les meilleures idées prennent un peu plus de 30 minutes ») ;
+  - les remplacements proposent d'abord ce qu'on a dit avoir ;
+  - les « médaillons » sont reconnus (« Des escalopes ou médaillons »).
+- Test `t26_cuisine_maintenant.js` (12 vérifications). Sur 210 combinaisons viande × féculent × légume, le féculent choisi est dans les 3 idées dès que le catalogue a des recettes avec (les 12 cas restants viennent du manque de recettes aux lentilles). Cache `swipe-repas-7291-beta`.
+
 ## 6.19.0 (10/12/2026) — vitrine
 
 Suite à l'avis du 10/12 : « vos deux meilleurs arguments sont cachés derrière l'usage ».
