@@ -96,13 +96,30 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
-## 6.18.1 (10/12/2026) — description de l'app pour les IA et les moteurs
+## 6.18.2 (10/12/2026) — description de l'app pour les IA et les moteurs
 
 La page d'accueil publique ne montre que l'entrée de l'app : une IA qui la lit (test avec Gemini) ne voit ni le mode Famille, ni l'anti-gaspi, ni la liste de courses. Rien ne change à l'écran.
 - **/llms.txt** : description en français, fonction par fonction, vérifiée dans le code (planning, famille, anti-gaspi, courses, goûts et santé, recettes, Daily).
 - **fonctionnalites.html** : la même description en page web simple, présente dans le sitemap, sans lien depuis l'accueil.
 - **index.html** : données structurées enrichies (featureList, isAccessibleForFree), invisibles à l'écran.
 - Vérificateur du site : fonctionnalites.html ajoutée aux pages contrôlées.
+
+## 6.18.1 (10/12/2026) — avertissement santé et responsabilité
+
+- **Écran bloquant à la première ouverture** : « Avant de commencer ». L'application reste inaccessible tant qu'on n'a pas touché « J'ai compris, OK ». L'écran dit que :
+  - DeliSwipe n'est pas un avis médical ;
+  - les informations de santé sont des recommandations générales reprises de sources officielles (sante.fr, service public d'information en santé du ministère français de la Santé ; Santé publique France ; ameli.fr) ;
+  - elles ne remplacent pas un médecin, une sage-femme, un pharmacien ou un diététicien ;
+  - l'absence d'allergènes ne peut pas être garantie (vérifier les étiquettes) ;
+  - dans toute la mesure permise par la loi, DeliSwipe ne peut être tenu responsable d'un problème lié à l'utilisation de l'app.
+- Il est montré une fois par appareil, puis de nouveau si le texte change. On peut le relire dans le Profil (« Avertissement santé et responsabilité ») et depuis le bloc « Femme enceinte ».
+- **Personne fragile** (demande de Jérémy) : quand « Une personne fragile » est cochée, une fenêtre demande ce que c'est.
+  - Choix proposés : diabète, tension élevée, cholestérol, maladie des reins, reflux, maladie cœliaque, maladie de Crohn, goutte, intolérance au lactose, défenses immunitaires affaiblies, ou texte libre.
+  - Le choix est noté dans la fiche Santé. Les recommandations officielles y arrivent en « à vérifier pour moi » : rien n'est imposé.
+  - Toucher à nouveau un choix le retire.
+  - Pour des défenses immunitaires affaiblies, l'app conseille de demander au médecin quels aliments éviter.
+- Conditions d'utilisation (sections 4 et 8) complétées avec le même texte, à jour au 10/12/2026.
+- Fichier `js/avertissement.js`. Test Chrome : `tests6/t24_avertissement.py` (7 vérifications). Cache `swipe-repas-7281-beta`.
 
 ## 6.18.0 (10/12/2026) — sécurité allergies, nombre de jours, fiche Grossesse, bot testeur
 

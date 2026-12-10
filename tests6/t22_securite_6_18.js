@@ -55,4 +55,13 @@ const F=(n)=>`['','${n}',0,'','${n};1;g;E','']`;
  ok(R("etapesToxo('Saisir le steak 2 min, servir saignant ou à point')").includes('bien cuit à cœur')&&!/saignant/.test(R("steps(['','',0,'','','Saisir le steak. Servir saignant'])[1].text")),'le moteur réécrit « saignant / à point » en « bien cuit à cœur »');
  await click({'data-toxo':'immunisee'});ok(!R("allergyHit(['🥩','Tartare de bœuf',15,'diner','bœuf haché;400;g;E',''])"),'immunisée : plus de retrait');
  R("state.profile.sensible=[];save()");ok(!/Toxoplasmose/.test(R("grossesseBox()")),'pas de bloc grossesse sans « femme enceinte »');
+ /* 8. personne fragile : fenêtre « qu'est-ce que c'est ? » reliée à la fiche Santé */
+ R("state.profile.sensible=['fragile'];state.profile.health=undefined;save();state.view='profile';render()");
+ ok(/Personne fragile : qu’est-ce que c’est/.test(T(H())),'« personne fragile » cochée : Daily demande ce que c’est');
+ await click({'data-fragile':'diabete_2'});ok(R("condsSante().some(c=>c.conditionId==='diabete_2')")&&R("state.profile.health.foodRules.length")>0&&R("state.profile.health.foodRules.every(r=>r.status==='UNKNOWN')"),'« Diabète » : ajouté à la fiche Santé, recommandations « à vérifier » (rien d’imposé)');
+ await click({'data-fragile':'immunite'});ok(/Défenses affaiblies/.test(T(H())),'« défenses immunitaires affaiblies » : conseil de demander au médecin');
+ R("fragileAutre('Après une opération');render()");ok(/Après une opération/.test(T(H())),'situation libre ajoutée');
+ await click({'data-fragile':'diabete_2'});ok(!R("condsSante().some(c=>c.conditionId==='diabete_2')"),'re-toucher retire la situation');
+ await click({'data-go':'health'});ok(R("state.view")==='health','« Ouvrir ma fiche Santé » ouvre la fiche');
+ R("state.profile.sensible=[];save()");ok(R("fragileBox()")==='','pas de fenêtre sans « personne fragile »');
  ok(!ERR.length,'aucune erreur JS'+(ERR.length?' : '+ERR[0]:''));process.exit(process.exitCode||0)})();

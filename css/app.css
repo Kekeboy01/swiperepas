@@ -53,3 +53,6 @@ body.accord-ouvert .install-pwa{display:none!important}
 
 /* 6.18.0 */
 .autre-al .row6{display:flex;gap:8px}.autre-al input{flex:1;min-height:44px}.autre-al .btn{min-height:44px}.al-courses{margin:10px 0}.shop-row.shop-al{outline:2px solid #c62828;border-radius:8px}
+
+/* 6.18.1 : avertissement santé bloquant */
+.avt-fond{position:fixed;inset:0;z-index:100000;background:rgba(41,35,31,.6);display:flex;align-items:center;justify-content:center;padding:16px}.avt-carte{background:#FFF8F1;color:#29231F;max-width:520px;width:100%;max-height:calc(100vh - 32px);overflow:auto;border-radius:18px;padding:20px 20px 16px;box-shadow:0 10px 40px rgba(0,0,0,.3)}.avt-carte h2{margin:0 0 .6rem}.avt-carte ul{padding-left:1.1rem;margin:.4rem 0 .8rem}.avt-carte li{margin:.35rem 0;line-height:1.4}.avt-carte .btn{min-height:48px;margin-top:.4rem}body.avt-ouvert{overflow:hidden}body.avt-ouvert .assistant-fab,body.avt-ouvert .accord7{display:none!important}
