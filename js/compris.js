@@ -14,6 +14,9 @@ const nom=k=>{const[g,v]=k.split(':');if(NOMS[g]&&NOMS[g][v])return NOMS[g][v];r
 const court=k=>(nom(k)||'').replace(/^(le |la |les |l’)/,'');
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pct=x=>Math.round(100*x)+' %';
+/* 6.18.2 : un goût « aimé » qui touche une allergie à table (la tienne ou celle d'un invité coché) est signalé : ces plats ne sont jamais proposés */
+const ECH={'p:poisson':'cabillaud','p:mer':'crevettes|moules','p:oeuf':'œufs','s:creme':'crème fraîche|emmental râpé','p:boeuf':'bœuf haché','p:porc':'lardons','p:poulet':'filets de poulet','f:pates':'pâtes','f:pain':'pâte à pizza','f:nouilles':'nouilles aux œufs'};
+function bloque(k){try{const e=ECH[k];if(!e||typeof root.allergyHit!=='function')return false;return !!root.allergyHit(['','',0,'',e.split('|').map(n=>n+';100;g;E').join('|'),''])}catch(x){return false}}
 
 function contenu(){const G=root.SRGout;if(!G||!G.zones)return '<p class="muted">Pas encore disponible.</p>';
  const Z=G.zones(),L={vert:[],orange:[],rouge:[]};
@@ -22,7 +25,7 @@ function contenu(){const G=root.SRGout;if(!G||!G.zones)return '<p class="muted">
  const combos=Object.keys(Z.pc).map(k=>[k,G.correlation(k)]).filter(([k,d])=>d&&k.split('&').every(nom)).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,6);
  const nbDec=Object.values(Z.co).reduce((m,x)=>Math.max(m,G.total(x)),0);
  if(!L.vert.length&&!L.orange.length&&!L.rouge.length)return `<p class="muted">Daily apprend en te regardant swiper, garder, refuser et cuisiner. Il lui faut au moins 3 décisions sur un même type de plat pour se faire une idée. Swipe encore un peu ! 😉</p>`;
- const ligne=([k,n,x])=>`<div class="shop-row" style="display:flex;align-items:center;gap:.5rem"><span style="flex:1">${esc(n)}</span><small class="muted">${x.o} 👍 · ${x.n} 👎</small><button class="chip" data-goutoubli="${esc(k)}" title="Ce n’est pas vrai">✕</button></div>`;
+ const ligne=([k,n,x])=>`<div class="shop-row" style="display:flex;align-items:center;gap:.5rem"><span style="flex:1">${esc(n)}</span><small class="muted">${x.o} 👍 · ${x.n} 👎</small><button class="chip" data-goutoubli="${esc(k)}" title="Ce n’est pas vrai">✕</button></div>${bloque(k)?`<p class="small" style="margin:.1rem 0 .4rem;color:#A92F55">🚫 Allergie à table (toi ou un invité coché) : ces plats ne sont pas proposés.</p>`:''}`;
  const bloc=(t,arr,vide)=>`<h3 style="margin:.8rem 0 .3rem">${t}</h3>${arr.length?arr.slice(0,8).map(ligne).join(''):`<p class="muted"><small>${vide}</small></p>`}`;
  return `<p class="muted"><small>Calculé sur tes plats gardés, refusés et cuisinés. Un ✕ = « ce n’est pas vrai » : Daily oublie et réapprend.</small></p>
  ${bloc('🟢 Tu aimes',L.vert,'Rien de sûr pour l’instant.')}

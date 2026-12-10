@@ -40,13 +40,13 @@ const ALLS=[[],['arachides'],['agrumes'],['lait'],['gluten','œufs'],['fruits de
 const FOYERS=[{nom:'personne seule',people:1,sens:[]},{nom:'couple',people:2,sens:[]},{nom:'famille de 4 avec enfants',people:4,sens:['enfants']},{nom:'couple, femme enceinte',people:2,sens:['enceinte']},{nom:'famille de 3, enceinte + enfant',people:3,sens:['enceinte','enfants']}];
 const DEGOUTS=[[],['olives','coriandre'],['poisson'],['champignons','fromage'],['aubergine','fenouil']];
 const N=Number(process.env.BOT_N||24);
-const personas=Array.from({length:N},(_,i)=>({id:i+1,diet:DIETS[i%DIETS.length],allergies:ALLS[(i*5+1)%ALLS.length],foyer:FOYERS[(i*3)%FOYERS.length],jours:i%2?7:5,midis:i%3===0,desserts:i%4,degouts:DEGOUTS[(i*7)%DEGOUTS.length],fiche:(i>>1)%2===0}));
+const personas=Array.from({length:N},(_,i)=>({id:i+1,diet:DIETS[i%DIETS.length],allergies:ALLS[(i*5+1)%ALLS.length],foyer:FOYERS[(i*3)%FOYERS.length],jours:i%2?7:5,midis:i%3===0,desserts:i%4,degouts:DEGOUTS[(i*7)%DEGOUTS.length],fiche:(i>>1)%2===0,placard:i%3===1?['sel','poivre','huile d’olive','farine','sucre','ail','moutarde','oignons']:[]}));
 
 (async()=>{await wait(2500);
  const lignes=[],resume={ok:0,ko:0,trous:0,grossesse:0,degouts:0};let tKo=0;
  for(const P of personas){
   const label=`#${P.id} ${P.foyer.nom}${P.foyer.sens.includes('enceinte')?(P.fiche?' (fiche Grossesse + toxoplasmose)':' (sans fiche)'):''} · ${P.diet} · allergies : ${P.allergies.join(', ')||'aucune'} · ${P.jours} jours${P.midis?' midis+soirs':' soirs'}`;
-  R(`localStorage.setItem(K+"onboarded","true");state.saved=[];state.planner={};state.plannerPeople={};state.sauceChoix={};state.sides={};state.pantry=[];state.stock=[];state.shopping={checked:{},edits:{},manual:[]};
+  R(`localStorage.setItem(K+"onboarded","true");state.saved=[];state.planner={};state.plannerPeople={};state.sauceChoix={};state.sides={};state.pantry=${JSON.stringify(P.placard)};state.stock=[];state.shopping={checked:{},edits:{},manual:[]};
    Object.assign(state.profile,${JSON.stringify({diet:P.diet,allergies:P.allergies,disliked:P.degouts,sensible:P.foyer.sens,people:P.foyer.people,prepMeal:false,mealprep:'non',_mp:'non',joursOk:true,jours:P.jours,midis:P.midis?P.jours:0,soirs:P.jours,desserts:P.desserts,entrees:0,petitdej:0,collations:0})});
    state.profile.membres=[];state.profile.health=undefined;state.profile.toxo=${JSON.stringify(P.foyer.sens.includes('enceinte')&&P.fiche?'proteger':'')};save();${P.foyer.sens.includes('enceinte')&&P.fiche?'activerGrossesse();':''}state.view='home';render()`);
   await click({'data-go6':'preparer'});
@@ -55,12 +55,19 @@ const personas=Array.from({length:N},(_,i)=>({id:i+1,diet:DIETS[i%DIETS.length],
   let n=0;const epuise=[];while(R('state.view')==='swipe'&&n++<400){if(/data-nextphase/.test(H())){epuise.push(R('(state.phases[state.phaseIndex]||{}).label')+' '+R('state.phasePicked')+'/'+R('(state.phases[state.phaseIndex]||{}).count'));await click({'data-nextphase':''});continue}await click({'data-swipe':'yes'})}
   const plan=JSON.parse(R('JSON.stringify(Object.entries(state.planner).map(([k,id])=>[k,state.recipes[id]&&state.recipes[id][1],state.recipes[id]&&state.recipes[id][4]]))'));
   const sauces=JSON.parse(R('JSON.stringify(Object.values(state.sauceChoix||{}))'));
-  const rows=JSON.parse(R('JSON.stringify(shopRows().map(x=>x.name))'));
+  const rowsX=JSON.parse(R('JSON.stringify(shopRows())')),rows=rowsX.map(x=>x.name),achat=rowsX.filter(x=>!x.placard);
   const pb=[],info=epuise.map(x=>'catalogue épuisé : '+x);
   for(const [k,titre,ing] of plan){const L=noms([0,0,0,0,ing]).concat([titre]);const a=allergeneDans(L,P.allergies);if(a.length)pb.push(`ALLERGÈNE dans « ${titre} » (${a.join('; ')})`);const d=regimeKo(L,P.diet);if(d.length)pb.push(`RÉGIME ${P.diet} non respecté : « ${titre} » (${d.slice(0,3).join(', ')})`);
    if(P.degouts.some(x=>L.some(n=>nrm(n).replace(/huile d.olive/g,'').includes(nrm(x).replace(/s$/,'')))))info.push(`dégoût présent : « ${titre} »`);
    if(P.foyer.sens.includes('enceinte')&&L.some(n=>GROSSESSE.test(nrm(n))))info.push(`grossesse : « ${titre} » contient un aliment déconseillé (${L.filter(n=>GROSSESSE.test(nrm(n))).join(', ')})`)}
   if(P.foyer.sens.includes('enceinte')&&P.fiche)for(const [k,titre,ing] of plan){if(/\b(tartare|carpaccio|sushi|sashimi|ceviche|gravlax|tataki)\b/.test(nrm(titre).replace(/sauces? tartare/g,''))&&/boeuf|veau|saumon|thon|poisson|agneau|canard/.test(nrm(ing)))pb.push(`TOXOPLASMOSE : plat cru au planning « ${titre} »`)}
+  /* liste de courses : règles vérifiables (6.18.2) */
+  const RAY=[[/\b(poulet|dinde|boeuf|porc|veau|agneau|jambon|lardons?|merguez|chorizo|saucisses?|bacon|steak|canard|lapin)\b/,'🥩 Viandes & charcuterie'],[/\b(saumon|cabillaud|thon|colin|merlu|crevettes?|moules|sardines|truite|maquereau|lieu)\b/,'🐟 Poissons & fruits de mer'],[/\b(emmental|gruyere|parmesan|mozzarella|feta|yaourt|creme fraiche|beurre|oeufs)\b/,'🥛 Crèmerie & frais']];
+  for(const x of achat){const t=nrm(x.name);if(/surgel|cacahuete|bouillon|nouilles/.test(t)||/surgel/i.test(String(x.unit)))continue;for(const[re,ray]of RAY)if(re.test(t)&&x.rayon!==ray){pb.push(`COURSES : « ${x.name} » rangé dans ${x.rayon}`);break}}
+  for(const x of achat)if(/pincee|c\. a soupe|c\. a cafe/.test(nrm(x.unit)))pb.push(`COURSES : unité de recette « ${x.name} ${x.qty} ${x.unit} »`);
+  for(const pl of P.placard)if(achat.some(x=>nrm(x.name).replace(/s$/,'')===nrm(pl).replace(/s$/,'')))pb.push(`COURSES : « ${pl} » coché au garde-manger mais à acheter`);
+  {const vus=new Map();for(const x of achat){const k=nrm(x.name).replace(/\s*\(surgeles?\)/,'').replace(/s\b/g,'');if(vus.has(k)&&!/surgel/.test(nrm(x.name+vus.get(k))))pb.push(`COURSES : doublon « ${x.name} » / « ${vus.get(k)} »`);vus.set(k,x.name)}}
+  for(const x of achat){const k=Object.keys(ING).find(k=>nrm(k)===nrm(x.name)&&k!==x.name&&!/surgel/.test(x.name));if(k)pb.push(`COURSES : nom abîmé « ${x.name} » au lieu de « ${k} »`)}
   const ac=allergeneDans(rows,P.allergies);if(ac.length)pb.push('ALLERGÈNE dans la liste de courses : '+ac.join('; '));
   for(const s of sauces){const sr=JSON.parse(R(`JSON.stringify((state.recipes.find(r=>r&&r[1]===${JSON.stringify(s)})||[])[4]||'')`));const a=allergeneDans(noms([0,0,0,0,sr]),P.allergies);if(a.length)pb.push(`ALLERGÈNE dans la sauce « ${s} »`)}
   const soirs=plan.filter(([k])=>k.endsWith('-1')).length,midis=plan.filter(([k])=>k.endsWith('-0')).length;
