@@ -96,6 +96,19 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.19.0 (10/12/2026) — vitrine
+
+Suite à l'avis du 10/12 : « vos deux meilleurs arguments sont cachés derrière l'usage ».
+- **Premier écran** : sous le « Salut, moi c'est Daily ! », 3 cartes à faire défiler, avec de vraies captures de l'app (données d'exemple, c'est indiqué) :
+  - « Toute la famille à table » ;
+  - « Daily t'explique ce qu'il a compris » ;
+  - « La liste de courses rangée par rayon ».
+  Images en `assets/vitrine/` (webp, 13 à 28 Ko), chargement différé pour les cartes 2 et 3.
+- **Google et réseaux sociaux** :
+  - la description cite la famille et la transparence de Daily (balises description, Open Graph, Twitter, schema.org) ;
+  - le texte d'accueil lisible sans JavaScript a deux nouveaux paragraphes : « Toute la famille à table » et « Daily t'explique ce qu'il a compris ».
+- Cache `swipe-repas-7290-beta`.
+
 ## 6.18.2 (10/12/2026) — description de l'app pour les IA et les moteurs
 
 La page d'accueil publique ne montre que l'entrée de l'app : une IA qui la lit (test avec Gemini) ne voit ni le mode Famille, ni l'anti-gaspi, ni la liste de courses. Rien ne change à l'écran.
