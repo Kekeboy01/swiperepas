@@ -22,7 +22,7 @@ const F=(n)=>`['','${n}',0,'','${n};1;g;E','']`;
  else ok(true,'sauces : aucun cas à tester');
  /* 3. champ libre dans la présentation et le profil */
  R("state.profile.allergies=[];save();state.view='daily';state.dailyStep=DSTEPS.indexOf('allergies');render()");
- ok(/Autre allergie ou aliment à exclure/.test(T(H())),'présentation : champ « Autre allergie ou aliment à exclure »');
+ ok(/Autre allergie ou aliment à exclure/.test(T(H()))&&/vérifie toujours étiquettes, sauces et traces/.test(T(H())),'présentation : champ « Autre allergie ou aliment à exclure »');
  R("ajouterAutreAllergie('agrumes, Kiwi');render()");ok(R("JSON.stringify(state.profile.allergies)")==='["agrumes","Kiwi"]'&&/agrumes/.test(T(H())),'ajout de plusieurs aliments séparés par des virgules');
  await click({'data-autrealdel':'Kiwi'});ok(R("state.profile.allergies.join()")==='agrumes','retirer un aliment exclu');
  R("state.view='profile';render()");ok(/Autre allergie/.test(T(H()))&&/agrumes/.test(T(H())),'profil : le champ libre et « agrumes » sont visibles');

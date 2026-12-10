@@ -160,3 +160,16 @@ body::before,body::after{opacity:.35}
 .semr7 li:last-child{border-bottom:0}
 .semr7 li span{font-size:12px;color:#5E6B62}
 .semr7 li b{font-size:14px}
+
+/* 6.18.2 : liste de courses lisible sur téléphone — nom en entier sur la 1re ligne, quantité et unité dessous, ✕ de 44 px ; section placard */
+.shop-rayon .shop-row{grid-template-columns:24px minmax(0,1fr) 44px!important;grid-template-areas:"c n x" ". q q";gap:0 6px!important;padding:6px 0!important}
+.shop-rayon .shop-row>input[type=checkbox]{grid-area:c}
+.shop-rayon .shop-row .shop-nom{grid-area:n;font-weight:600!important;white-space:normal}
+.shop-rayon .shop-row .shop-x{grid-area:x;min-width:44px!important;min-height:44px!important}
+.shop-rayon .shop-row .shop-q{grid-area:q;display:flex;gap:6px;min-width:0}
+.shop-rayon .shop-row .shop-q input[data-shopqty]{width:4.5em!important;flex:0 0 auto;text-align:left!important}
+.shop-rayon .shop-row .shop-q input[data-shopunit]{flex:1 1 auto;min-width:0;text-align:left!important}
+.shop-placard h2{font-family:var(--f7)!important;font-size:12px!important;font-weight:600!important;letter-spacing:.08em;text-transform:uppercase;color:#2F7054!important;margin:4px 0 2px!important}
+.shop-placard .shop-pl{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #F1E7D3;font:15px var(--f7)}
+.shop-placard .shop-pl input{width:20px;height:20px;accent-color:#2F7054}
+.shop-placard .shop-pl.done b{text-decoration:line-through;opacity:.6}

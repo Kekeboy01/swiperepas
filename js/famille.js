@@ -33,8 +33,13 @@ function carte(m,i){const al=liste(m.allergies);
  <label class="fam-l">👎 N’aime pas<input data-famfield="${i}|aimePas" value="${liste(m.aimePas).join(', ')}" placeholder="ex. champignons"></label>
  <p class="fam-l">⚠️ Allergies</p><div class="chips">${ALL.map(a=>`<button class="chip ${al.includes(a)?'on':''}" data-famal="${i}|${a}">${a}</button>`).join('')}</div>
  <div class="fam-a"><button class="btn secondary" data-famclose>✓ Fini</button><button class="chip" data-famdel="${i}">🗑️ Retirer</button></div>`:`<button class="chip" data-famopen="${i}">✏️ Ses goûts</button>`}</div>`}
+/* 6.18.2 : « aime » de quelqu'un ↔ allergie d'un invité coché : on le dit clairement (l'allergie l'emporte toujours) */
+function conflits(){try{const out=[];const gens=[{nom:'Toi',aime:liste(P().loved)}].concat(presents().map(m=>({nom:m.nom,aime:liste(m.aime)})));
+ const EX={'fruits de mer':'crevettes|moules','poisson':'cabillaud','poissons':'cabillaud','fromage':'emmental râpé','fromages':'emmental râpé','oeufs':'œufs','œufs':'œufs','oeuf':'œufs','cacahuète':'beurre de cacahuète','cacahuètes':'beurre de cacahuète','crème':'crème fraîche','sauces crème':'crème fraîche','saumon':'saumon','crevettes':'crevettes'};
+ for(const g of gens)for(const a of g.aime){const ex=EX[norm(a)]||EX[a.toLowerCase()]||a;const r=['','',0,'',ex.split('|').map(n=>n+';100;g;E').join('|'),''];if(root.allergyHit(r)){const qui=presents().filter(m=>liste(m.allergies).length).map(m=>m.nom).join(', ');out.push(`<b>${g.nom==='Toi'?'Tu aimes':g.nom+' aime'} « ${a} »</b> mais c’est exclu à cause d’une allergie${qui?' ('+qui+')':''} : ces plats ne seront pas proposés tant que la personne mange avec vous.`)}}
+ return out.length?`<div class="bwarn" role="note">⚠️ ${out.join('<br>⚠️ ')}</div>`:''}catch(e){return ''}}
 function bloc(){const L=membres();
- return `<section class="panel fam"><h3>👨‍👩‍👧 Ma famille</h3><p class="muted">Ajoute les personnes qui mangent avec toi et leurs goûts. Je tiens compte de tout le monde : les allergies de chacun, ce que quelqu’un n’aime pas est évité, ce que chacun aime revient plus souvent.</p>
+ return `<section class="panel fam"><h3>👨‍👩‍👧 Ma famille</h3><p class="muted">Ajoute les personnes qui mangent avec toi et leurs goûts. Je tiens compte de tout le monde : les allergies de chacun sont exclues, un plat que l’un de vous n’aime pas est évité, et ce que chacun aime revient plus souvent.</p>${conflits()}
  ${L.map(carte).join('')}<div class="fam-add"><input data-famnew placeholder="Prénom (ex. Belle-maman)"><button class="btn" data-famadd>＋ Ajouter</button></div></section>`}
 const profile0=root.profile;
 root.profile=function(){const out=profile0.apply(this,arguments);const k='<div class="actions"><button class="btn secondary" data-dailyagain>';return out.includes(k)?out.replace(k,bloc()+k):out+bloc()};

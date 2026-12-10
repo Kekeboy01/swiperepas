@@ -104,6 +104,28 @@ La page d'accueil publique ne montre que l'entrée de l'app : une IA qui la lit 
 - **index.html** : données structurées enrichies (featureList, isAccessibleForFree), invisibles à l'écran.
 - Vérificateur du site : fonctionnalites.html ajoutée aux pages contrôlées.
 
+## 6.18.2 (10/12/2026) — liste de courses fiable
+
+Suite à l'avis du 10/12 sur les captures de la liste de courses. Aucune nouvelle fonction.
+- **Rayons** :
+  - chacun des 255 ingrédients de la base a son rayon, vérifié un par un (`RAYON_DE`) ; des règles de secours couvrent les autres noms, avec ou sans accents ;
+  - corrigés : emmental râpé, œufs, tofu (Crèmerie & frais) ; jambon, lardons, merguez, chorizo (Viandes & charcuterie) ; haricots verts (Fruits & légumes, ou Surgelés si le sachet est surgelé) ; semoule et nouilles (Pâtes, riz & légumineuses) ;
+  - nouveaux rayons : Poissons & fruits de mer, Boissons ; un seul rayon Épicerie.
+- **Placard unifié** : ce qui est coché au garde-manger, les produits de placard (sel, épices…) et les quantités en unités de recette (cuillère, pincée, feuille…) ne sont plus à acheter. Ils sont regroupés en bas, dans « À vérifier au placard », sans « 3 pincée ». Avant, les ingrédients ajoutés depuis une recette ne tenaient pas compte du garde-manger.
+- **Doublons** :
+  - lait et lait demi-écrémé, thon et thon en conserve, crème fraîche et crème épaisse, banane et bananes ;
+  - « huile d'olive » écrite avec deux apostrophes différentes ;
+  - un même article compté en grammes et à la pièce : une seule ligne, en unité d'achat.
+- **Unités d'achat** arrondies au-dessus : 1,25 L de lait → 2 briques (avant : 1).
+- **Accords et noms** : « 6 gousses », « 2 pincées », « 4 tranches » ; vrais noms avec accents (« emmental râpé », pas « emmental rape »).
+- **Mobile** : le nom de l'article prend toute la ligne, la quantité passe dessous (plus de « concentré de toma… »), le ✕ fait 44 px. La bulle de Daily est masquée dans les courses (elle cachait les ✕).
+- **Allergies** : sous les allergies, « Ingrédients exclus des recettes ; vérifie toujours étiquettes, sauces et traces ». La promesse « jamais » est retirée.
+- **Famille** :
+  - si quelqu'un « aime » un aliment auquel un invité coché est allergique (fruits de mer et allergie au poisson ou aux crustacés), un avertissement le dit, aussi dans « Ce que Daily a compris » ;
+  - phrase d'accueil réécrite.
+- **Bot testeur** : il contrôle aussi la liste de courses (rayon des viandes, poissons et fromages, unités de recette, garde-manger, doublons, noms abîmés). Sur 120 foyers : 0 erreur.
+- Test `t25_courses_fiables.js` (20 vérifications). Cache `swipe-repas-7282-beta`.
+
 ## 6.18.1 (10/12/2026) — avertissement santé et responsabilité
 
 - **Écran bloquant à la première ouverture** : « Avant de commencer ». L'application reste inaccessible tant qu'on n'a pas touché « J'ai compris, OK ». L'écran dit que :
