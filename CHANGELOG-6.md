@@ -96,6 +96,18 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.17.0 (10/12/2026) — profil flexitarien, jeu de présentation, première semaine directe
+
+Suite au test utilisateur du 10/12 (doc projet 30 : homme 32 ans, couple, flexitarien, n'aime pas coriandre / olives / aubergine) : 7 cartes de viande rouge sur 10 dans le jeu, dont deux carbonnades, puis l'écran « Ta semaine n'est pas encore prête ».
+- **Flexitarien** (`js/gout.js`) : n'était traité que comme « je mange de tout ». Désormais, le bœuf, le veau et l'agneau reculent nettement dans le classement (−1,6), sans être interdits.
+- **Jeu de présentation** (`js/jeu-daily.js`) :
+  - au plus 1 plat de viande rouge par partie pour un flexitarien ;
+  - jamais deux fois le même plat (mot du titre en commun ou plats trop ressemblants) ;
+  - plus aucun plat avec un aliment que la personne a dit ne pas aimer (comme dans le swipe).
+- **Fin du jeu** (`js/app.js`) : « C'est parti » enchaîne directement sur la préparation de la première semaine (dernière question, puis swipe), au lieu de l'accueil vide.
+- Tests : nouveau `tests6/t20_flexitarien.js` (5 parties : 10 plats, ≤ 1 viande rouge, aucun doublon, aucun aliment refusé ; swipe de la semaine ≤ 15 % de viande rouge), ajouté à la vérification automatique ; `t17_jeu_demo.js` mis à jour (fin du jeu → semaine).
+- Cache `swipe-repas-7270-beta`.
+
 ## 6.16.1 (10/12/2026) — chargement du catalogue sécurisé
 
 - Signalé par Jérémy : « Erreur de catalogue — Failed to execute 'json' on 'Response': Unexpected end of JSON input ». Cette erreur veut dire que `data/recettes.json` (11,5 Mo, 0,9 Mo compressé) est arrivé **vide**. Vérifié le 10/12 à 0 h 40 depuis son PC : les 5 fichiers de données répondent 200, JSON complets. La panne était donc passagère : coupure réseau pendant le téléchargement, ou réponse vide de l'hébergeur pendant une mise en ligne.

@@ -27,6 +27,13 @@ const NOMS7={};function princ(r){let L=[];try{L=PR().principaux(r)}catch(e){}try
 function poolPlats(){const L=[];for(const r of S.recipes){if(!r||!r[1])continue;try{if(!allowedBase(r)||searchType(r)!=='meal')continue}catch(e){continue}L.push(r)}return L}
 function probaGarde(r){let sc=0;try{sc=root.SRGout?root.SRGout.score(r):0}catch(e){}let p=1/(1+Math.exp(-(sc-0.4)));
  for(const i of princ(r)){const c=PR().croyance(i);if(!c.aime)p*=1-0.6*c.sur;else if(c.source==='toi')p=Math.min(0.97,p*1.1)}return p}
+/* 6.17.0 : le jeu respecte le profil. Flexitarien : au plus 1 plat de viande rouge par partie. Jamais deux fois le même plat (ex. deux carbonnades). */
+const ROUGE_RE=/\bboeuf|\bbœuf|steak|carbonnade|bavette|entrecote|hache de boeuf|bolognaise|agneau|merguez|gigot|\bveau|blanquette|vol-au-vent|stoofvlees|bourguignon|chili con carne|hachis parmentier/;
+const nrm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function rouge(r){const t=nrm(r[1]+' '+String(r[4]||'').split('|').map(x=>x.split(';')[0]).join(' '));return ROUGE_RE.test(t)}
+function motsTitre(r){return new Set(nrm(r[1]).split(/[^a-z0-9]+/).filter(w=>w.length>4&&!/^(sauce|facon|maison|legumes|pommes|terre|creme|tomate|express|leger|legere|classique)$/.test(w)))}
+function tropProche(r){if(!JP)return false;for(const t of JP.vus){const v=S.recipes.find(x=>x&&x[1]===t);if(!v)continue;const a=motsTitre(r),b=motsTitre(v);for(const w of a)if(b.has(w))return true;try{if(root.SRGout&&root.SRGout.ressemble(r,v)>=1.1)return true}catch(e){}}return false}
+function jouable(r){if(!JP)return true;try{if(typeof dislikeHit==='function'&&dislikeHit(r).length)return false}catch(e){}if(S.profile&&S.profile.diet==='flexitarien'&&rouge(r)&&(JP.rouges||0)>=1)return false;return !tropProche(r)}
 const trouve=i=>(JP.refus[i]||0)>=2&&!JP.garde[i];
 /* un refus est « expliqué » s'il contient déjà un aliment trouvé : il ne rend plus suspects les autres aliments du plat */
 function suspect(){const G=JP.garde,F=new Set(Object.keys(JP.refus).filter(trouve)),nx={};
@@ -34,9 +41,9 @@ function suspect(){const G=JP.garde,F=new Set(Object.keys(JP.refus).filter(trouv
  let best=null,bs=0;for(const i in nx){if(F.has(i)&&JP.teste[i]>=1)continue;const t=(PM()&&PM().ingredients&&PM().ingredients[i]!=null)?PM().ingredients[i]:0.8,v=nx[i]-1.5*(G[i]||0)+1.5*(0.85-t);   /* les aliments souvent pas aimés passent d'abord en suspects */if(v>bs&&!(JP.teste[i]>=2)){bs=v;best=i}}return best}
 /* 6.14.4 : partie de démo (fin de la présentation de Daily) : on commence par les plats repères du profil moyen, une famille chacun */
 function repereSuivant(){try{const M=root.SRGout&&root.SRGout.reperes&&root.SRGout.reperes();if(!M)return null;const vus=new Set(JP.vus),fam=new Set(JP.famDemo||[]);
- const L=[...M.entries()].filter(([r,x])=>r&&!vus.has(r[1])&&!fam.has(x.famille)&&allowedBase(r)&&searchType(r)==='meal');if(!L.length)return null;const [r,x]=L[Math.floor(Math.random()*Math.min(3,L.length))];
+ const L=[...M.entries()].filter(([r,x])=>r&&!vus.has(r[1])&&!fam.has(x.famille)&&allowedBase(r)&&searchType(r)==='meal'&&jouable(r));if(!L.length)return null;const [r,x]=L[Math.floor(Math.random()*Math.min(3,L.length))];
  (JP.famDemo=JP.famDemo||[]).push(x.famille);return {r,motif:'🎯 Un grand classique pour faire connaissance : '+(x.teste||'')}}catch(e){return null}}
-function choisirPlat(){if(JP&&JP.demo&&(JP.k<6||!suspect())){const c=repereSuivant();if(c)return c}const L=poolPlats().filter(r=>!JP.vus.includes(r[1]));if(!L.length)return null;const ech=[];for(let q=0;q<400&&L.length;q++)ech.push(L[Math.floor(Math.random()*L.length)]);
+function choisirPlat(){if(JP&&JP.demo&&(JP.k<6||!suspect())){const c=repereSuivant();if(c)return c}const L=poolPlats().filter(r=>!JP.vus.includes(r[1])&&jouable(r));if(!L.length)return null;const ech=[];for(let q=0;q<400&&L.length;q++)ech.push(L[Math.floor(Math.random()*L.length)]);
  const sus=suspect(),der=JP.vus.length?S.recipes.find(x=>x&&x[1]===JP.vus[JP.vus.length-1]):null;let best=null,bs=-1e9,motif='';
  for(const r of ech){const P=princ(r);let s=Math.random()*0.3;
   if(sus){if(!P.includes(sus))continue;s+=2;const autres=P.filter(i=>i!==sus&&JP.refus[i]);s-=autres.length;if(der&&root.SRGout)s-=root.SRGout.ressemble(r,der)}   /* garder le suspect, changer le reste */
@@ -46,7 +53,7 @@ function choisirPlat(){if(JP&&JP.demo&&(JP.k<6||!suspect())){const c=repereSuiva
  if(best&&sus){JP.teste[sus]=(JP.teste[sus]||0)+1;motif=`Je teste ${esc(nomI(sus))} : tu as passé un plat qui en contenait.`}
  else motif=JP.vus.length?'J’explore une autre famille de plats et des aliments que je connais mal chez toi.':'On commence !';
  return best?{r:best,motif}:null}
-function prochainPlat(){const c=choisirPlat();if(!c){JP.fini=true;return finPlats()}JP.carte=c.r;JP.motif=c.motif;JP.pari=probaGarde(c.r)>=0.5}
+function prochainPlat(){const c=choisirPlat();if(!c){JP.fini=true;return finPlats()}JP.carte=c.r;if(rouge(c.r))JP.rouges=(JP.rouges||0)+1;JP.motif=c.motif;JP.pari=probaGarde(c.r)>=0.5}
 function demarrerPlats(demo){J=null;JP={k:0,score:0,serie:0,vus:[],refus:{},garde:{},teste:{},refPlats:[],dernier:null,demo:!!demo};prochainPlat();dessiner()}
 function swipePlat(oui){const r=JP.carte;if(!r)return;const juste=oui===JP.pari;if(juste){JP.score++;JP.serie++}else JP.serie=0;
  for(const i of princ(r)){const T=oui?JP.garde:JP.refus;T[i]=(T[i]||0)+1}if(!oui)JP.refPlats.push(princ(r));
