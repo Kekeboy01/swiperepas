@@ -30,7 +30,7 @@ function inscription(){const I=S.insc;
  return `<div class="daily-screen tuto6 insc6"><div class="daily-hero">${fig('saluer')}<div class="bubble">${I.retour?'<b>Content de te revoir ! 👋</b><br>Connecte-toi : tes goûts, ta semaine, ta liste et tes réglages reviennent tout seuls, sans refaire les questions. Tes allergies et ta fiche Santé sont à remettre sur ce téléphone (elles ne quittent jamais l’appareil).':`<b>${I.titre?'Ta semaine est prête ! On la garde ? 🔒':'On garde tout ça ? 🔒'}</b><br>Crée ton compte <b>gratuit</b> : ta semaine, ta liste de courses et tes goûts te suivent sur tous tes appareils, et tu peux les partager avec ta famille. Tes allergies et ta fiche Santé restent dans ton téléphone.`}</div></div>
  <div class="daily-body"><button class="btn wide cp-google" data-inscgoogle>${G}Continuer avec Google</button>
  <p class="center muted insc-ou"><small>ou</small></p>
- <div class="field"><label>Avec ton e-mail <small class="muted">(pas de mot de passe, on t’envoie un lien)</small></label><input type="email" data-inscemail value="${escH(I.email)}" placeholder="ton@email.be" autocomplete="email"></div>
+ <div class="field"><label for="inscEmail">Avec ton e-mail <small class="muted">(pas de mot de passe, on t’envoie un lien)</small></label><input id="inscEmail" aria-label="Ton adresse e-mail" type="email" data-inscemail value="${escH(I.email)}" placeholder="ton@email.be" autocomplete="email"></div>
  <button class="btn secondary wide" data-insclien>📧 Recevoir le lien</button>
  ${I.msg?`<p class="${I.ok?'bgain':'bwarn'}">${escH(I.msg)}</p>`:''}
  <p class="center"><button class="linkbtn" data-inscinvite>${I.retour?'← Non, je découvre l’app':I.titre?'Plus tard, voir ma liste de courses →':'Continuer en invité →'}</button></p>

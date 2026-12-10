@@ -78,13 +78,13 @@ app.addEventListener('change',e=>{if(e.target&&e.target.matches&&e.target.matche
 new MutationObserver(interrupteur).observe(app,{childList:true});setInterval(interrupteur,1200);
 
 /* ---------- 6.9.0 : demande d'accord, une seule fois, après l'accueil (jamais pendant l'accueil de Daily) ---------- */
-function demanderAccord(){if(lire(KOK)==='1'||lire(KOK)==='0'||doc.querySelector('.accord7'))return;if(S.view==='daily'||S.modal!=null)return;
+function demanderAccord(){if(lire(KOK)==='1'||lire(KOK)==='0'||doc.querySelector('.accord7'))return;if(S.view==='daily'||S.view==='inscription'||S.modal!=null)return;
  const b=doc.createElement('div');b.className='accord7';
  b.style.cssText='position:fixed;left:8px;right:8px;bottom:84px;z-index:71;background:var(--card,#fff);border:1px solid #E9DCC3;border-radius:16px;padding:.8rem .9rem;box-shadow:0 6px 24px rgba(0,0,0,.12)';
  b.innerHTML=`<b style="font-size:.95rem">Aider DeliSwipe à s’améliorer ?</b><p style="margin:.35rem 0 .6rem;font-size:.85rem;line-height:1.4">On aimerait noter, de façon anonyme, les plats que tu gardes, refuses ou cuisines, pour mieux proposer à tout le monde. Jamais ton nom, ton e-mail, tes allergies ni ta santé. Effacé après 90 jours. <a href="./confidentialite.html" target="_blank" rel="noopener">En savoir plus</a></p><div style="display:flex;gap:.5rem;justify-content:flex-end"><button class="chip" data-accord="non">Non merci</button><button class="chip on" data-accord="oui">D’accord</button></div>`;
- doc.body.appendChild(b)}
+ doc.body.appendChild(b);doc.body.classList.add('accord-ouvert');try{const f=doc.querySelector('.dl-fab');if(f)f.style.display='none'}catch(e){}}
 doc.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-accord]');if(!t)return;e.stopPropagation();const oui=t.dataset.accord==='oui';accepter(oui);
- const b=doc.querySelector('.accord7');if(b)b.remove();if(typeof root.toast==='function')root.toast(oui?'Merci, ça aide à améliorer DeliSwipe 🙏':'C’est noté : rien n’est envoyé. Tu peux changer d’avis dans Profil → Aide.')},true);
+ const b=doc.querySelector('.accord7');if(b)b.remove();doc.body.classList.remove('accord-ouvert');if(typeof root.toast==='function')root.toast(oui?'Merci, ça aide à améliorer DeliSwipe 🙏':'C’est noté : rien n’est envoyé. Tu peux changer d’avis dans Profil → Aide.')},true);
 setTimeout(demanderAccord,4000);setInterval(demanderAccord,5000);
 root.SRJournal={noter,envoyer,coupe,moteur:MOTEUR};
 })(typeof window!=='undefined'?window:globalThis);

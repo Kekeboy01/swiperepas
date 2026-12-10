@@ -181,7 +181,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-dlouvrir],
  if(a==='menucourses'&&C.menu&&C.menu.plats){const n=C.menu.n||S.profile.people||4;for(const r of C.menu.plats)for(const x of ings(r,n))S.shopping.manual.push({key:'r-'+Date.now()+'-'+Math.random(),...x});try{save()}catch(e){};dire(`C'est ajouté à ta liste de courses 🛒 (pour ${n} personnes).`,'applaudir',[{label:'🛒 Voir la liste',act:'go',v:'shopping'}]);return afficher()}
  if(a==='dire')return envoyer(v)},true);
 /* bouton flottant : accueil, swipe et fiche recette */
-const render0=root.render;root.render=function(){const out=render0.apply(this,arguments);try{let f=document.querySelector('.dl-fab');const montrer=S.view!=='cook'&&S.cook==null;
+const render0=root.render;root.render=function(){const out=render0.apply(this,arguments);try{let f=document.querySelector('.dl-fab');const montrer=S.view!=='cook'&&S.cook==null&&S.view!=='daily'&&S.view!=='inscription'&&!document.querySelector('.accord7');/* 6.17.2 : la bulle ne cache plus « Installer », la connexion ni les liens légaux */
  if(montrer&&!f){f=document.createElement('button');f.className='dl-fab';f.setAttribute('data-dlouvrir','');f.setAttribute('aria-label','Parler à Daily');f.innerHTML=`${fig('saluer')}<span>💬</span>`;document.body.appendChild(f)}
  if(f)f.style.display=montrer?'':'none'}catch(e){}return out};
 const st=document.createElement('style');st.textContent=`.dl-fab{position:fixed;right:14px;bottom:86px;z-index:60;width:62px;height:62px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 18px #0003;padding:0;cursor:pointer}

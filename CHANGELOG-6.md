@@ -96,6 +96,29 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.17.2 (10/12/2026) — mobile, finitions et Google
+
+Suite à l'audit technique du 10/12 (desktop et mobile, SEO, accessibilité).
+- **Google** :
+  - vrai titre (« DeliSwipe — tes repas de la semaine en quelques swipes, liste de courses prête ») ;
+  - description, adresse canonique, aperçu pour les réseaux sociaux (`assets/og-deliswipe.jpg`, 1200×630), fiche schema.org « WebApplication » gratuite ;
+  - texte d'accueil en HTML lisible sans JavaScript (titre H1 + présentation), remplacé par l'app au chargement ;
+  - `favicon.ico`, `sitemap.xml` ;
+  - `robots.txt` : `/data/` n'est plus interdit. Google ne pouvait pas lire les recettes, donc il voyait une app vide ou en erreur. `admin.html` est désormais exclu.
+- **Mobile** :
+  - la bulle « Parler à Daily » n'apparaît plus pendant la présentation ni sur l'écran de connexion (elle cachait les liens CGU / vie privée) ;
+  - le bouton « Installer » passe à gauche (il était sous la bulle) ;
+  - le bandeau « Aider DeliSwipe à s'améliorer ? » n'apparaît plus sur l'écran de connexion (il cachait « Recevoir le lien ») ; quand il est affiché, la page se décale et la bulle se cache ;
+  - le message de confirmation descend sous l'en-tête (il recouvrait le logo).
+- **Vie privée** : le compteur de visites et tous les compteurs anonymes attendent ton accord, comme le promet la politique de confidentialité. La visite est comptée après « D'accord ».
+- **Serveur** : une erreur 500 passagère de Supabase donne un nouvel essai 1,5 s plus tard. Les « appels en double » relevés par l'audit sont en réalité 4 documents différents et une liste de photos lue par pages de 1 000 : rien à supprimer.
+- **Accessibilité** :
+  - champs e-mail reliés à leur étiquette ;
+  - « J'ai déjà un compte » et les autres liens-boutons plus contrastés et hauts de 44 px ;
+  - récapitulatif de l'accueil sans tirets bruts (« rien de précisé », « pas d'objectif particulier »).
+- **Images de Daily** : 21 images ramenées à 320 px et 256 couleurs, de 2,3 Mo à 0,4 Mo.
+- Cache `swipe-repas-7272-beta`.
+
 ## 6.17.1 (10/12/2026) — liste de courses et soupes du midi
 
 Suite au 2e test utilisateur du 10/12 (famille de 4, soupe chaque midi, budget 5 € par personne et par repas).
