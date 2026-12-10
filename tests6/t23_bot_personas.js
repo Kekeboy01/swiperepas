@@ -40,15 +40,15 @@ const ALLS=[[],['arachides'],['agrumes'],['lait'],['gluten','œufs'],['fruits de
 const FOYERS=[{nom:'personne seule',people:1,sens:[]},{nom:'couple',people:2,sens:[]},{nom:'famille de 4 avec enfants',people:4,sens:['enfants']},{nom:'couple, femme enceinte',people:2,sens:['enceinte']},{nom:'famille de 3, enceinte + enfant',people:3,sens:['enceinte','enfants']}];
 const DEGOUTS=[[],['olives','coriandre'],['poisson'],['champignons','fromage'],['aubergine','fenouil']];
 const N=Number(process.env.BOT_N||24);
-const personas=Array.from({length:N},(_,i)=>({id:i+1,diet:DIETS[i%DIETS.length],allergies:ALLS[(i*5+1)%ALLS.length],foyer:FOYERS[(i*3)%FOYERS.length],jours:i%2?7:5,midis:i%3===0,desserts:i%4,degouts:DEGOUTS[(i*7)%DEGOUTS.length]}));
+const personas=Array.from({length:N},(_,i)=>({id:i+1,diet:DIETS[i%DIETS.length],allergies:ALLS[(i*5+1)%ALLS.length],foyer:FOYERS[(i*3)%FOYERS.length],jours:i%2?7:5,midis:i%3===0,desserts:i%4,degouts:DEGOUTS[(i*7)%DEGOUTS.length],fiche:(i>>1)%2===0}));
 
 (async()=>{await wait(2500);
  const lignes=[],resume={ok:0,ko:0,trous:0,grossesse:0,degouts:0};let tKo=0;
  for(const P of personas){
-  const label=`#${P.id} ${P.foyer.nom} · ${P.diet} · allergies : ${P.allergies.join(', ')||'aucune'} · ${P.jours} jours${P.midis?' midis+soirs':' soirs'}`;
+  const label=`#${P.id} ${P.foyer.nom}${P.foyer.sens.includes('enceinte')?(P.fiche?' (fiche Grossesse + toxoplasmose)':' (sans fiche)'):''} · ${P.diet} · allergies : ${P.allergies.join(', ')||'aucune'} · ${P.jours} jours${P.midis?' midis+soirs':' soirs'}`;
   R(`localStorage.setItem(K+"onboarded","true");state.saved=[];state.planner={};state.plannerPeople={};state.sauceChoix={};state.sides={};state.pantry=[];state.stock=[];state.shopping={checked:{},edits:{},manual:[]};
    Object.assign(state.profile,${JSON.stringify({diet:P.diet,allergies:P.allergies,disliked:P.degouts,sensible:P.foyer.sens,people:P.foyer.people,prepMeal:false,mealprep:'non',_mp:'non',joursOk:true,jours:P.jours,midis:P.midis?P.jours:0,soirs:P.jours,desserts:P.desserts,entrees:0,petitdej:0,collations:0})});
-   state.profile.membres=[];save();state.view='home';render()`);
+   state.profile.membres=[];state.profile.health=undefined;state.profile.toxo=${JSON.stringify(P.foyer.sens.includes('enceinte')&&P.fiche?'proteger':'')};save();${P.foyer.sens.includes('enceinte')&&P.fiche?'activerGrossesse();':''}state.view='home';render()`);
   await click({'data-go6':'preparer'});
   const b=(H().match(/data-(startweek|envok)[^>]*>/)||[]);
   if(b[1])await click(b[1]==='envok'?{'data-envok':''}:{'data-startweek':''});
@@ -60,17 +60,19 @@ const personas=Array.from({length:N},(_,i)=>({id:i+1,diet:DIETS[i%DIETS.length],
   for(const [k,titre,ing] of plan){const L=noms([0,0,0,0,ing]).concat([titre]);const a=allergeneDans(L,P.allergies);if(a.length)pb.push(`ALLERGÈNE dans « ${titre} » (${a.join('; ')})`);const d=regimeKo(L,P.diet);if(d.length)pb.push(`RÉGIME ${P.diet} non respecté : « ${titre} » (${d.slice(0,3).join(', ')})`);
    if(P.degouts.some(x=>L.some(n=>nrm(n).replace(/huile d.olive/g,'').includes(nrm(x).replace(/s$/,'')))))info.push(`dégoût présent : « ${titre} »`);
    if(P.foyer.sens.includes('enceinte')&&L.some(n=>GROSSESSE.test(nrm(n))))info.push(`grossesse : « ${titre} » contient un aliment déconseillé (${L.filter(n=>GROSSESSE.test(nrm(n))).join(', ')})`)}
+  if(P.foyer.sens.includes('enceinte')&&P.fiche)for(const [k,titre,ing] of plan){if(/\b(tartare|carpaccio|sushi|sashimi|ceviche|gravlax|tataki)\b/.test(nrm(titre).replace(/sauces? tartare/g,''))&&/boeuf|veau|saumon|thon|poisson|agneau|canard/.test(nrm(ing)))pb.push(`TOXOPLASMOSE : plat cru au planning « ${titre} »`)}
   const ac=allergeneDans(rows,P.allergies);if(ac.length)pb.push('ALLERGÈNE dans la liste de courses : '+ac.join('; '));
   for(const s of sauces){const sr=JSON.parse(R(`JSON.stringify((state.recipes.find(r=>r&&r[1]===${JSON.stringify(s)})||[])[4]||'')`));const a=allergeneDans(noms([0,0,0,0,sr]),P.allergies);if(a.length)pb.push(`ALLERGÈNE dans la sauce « ${s} »`)}
   const soirs=plan.filter(([k])=>k.endsWith('-1')).length,midis=plan.filter(([k])=>k.endsWith('-0')).length;
   const trou=soirs<P.jours||(P.midis&&midis<P.jours);if(trou)info.push(`planning incomplet : ${soirs}/${P.jours} soirs${P.midis?`, ${midis}/${P.jours} midis`:''}`);
-  if(pb.length){resume.ko++;tKo++}else resume.ok++;if(trou)resume.trous++;if(info.some(x=>x.startsWith('grossesse')))resume.grossesse++;if(info.some(x=>x.startsWith('dégoût')))resume.degouts++;if(epuise.length)resume.epuise=(resume.epuise||0)+1;
+  if(pb.length){resume.ko++;tKo++}else resume.ok++;if(trou)resume.trous++;if(info.some(x=>x.startsWith('grossesse'))){resume.grossesse++;if(P.fiche)resume.grossFiche=(resume.grossFiche||0)+1}if(P.foyer.sens.includes('enceinte')){if(P.fiche)resume.nFiche=(resume.nFiche||0)+1;else resume.nSans=(resume.nSans||0)+1;const g=info.filter(x=>x.startsWith('grossesse')).length;if(P.fiche)resume.gF=(resume.gF||0)+g;else resume.gS=(resume.gS||0)+g}if(info.some(x=>x.startsWith('dégoût')))resume.degouts++;if(epuise.length)resume.epuise=(resume.epuise||0)+1;
   console.log(`${pb.length?'❌':'✅'} ${label} — ${plan.length} cases, ${rows.length} lignes de courses${pb.length?' — '+pb[0]:''}`);
   lignes.push(`### ${pb.length?'❌':'✅'} ${label}\n- Foyer : ${P.foyer.people} pers.${P.foyer.sens.length?' · à protéger : '+P.foyer.sens.join(', '):''} · n'aime pas : ${P.degouts.join(', ')||'—'} · desserts : ${P.desserts}\n- Planning : ${soirs} soirs${P.midis?`, ${midis} midis`:''} · ${plan.length} cases · ${rows.length} lignes de courses\n${pb.map(x=>'- 🚫 '+x).join('\n')}${pb.length?'\n':''}${info.map(x=>'- ⚠️ '+x).join('\n')}${info.length?'\n':''}`);
  }
  const out=process.env.BOT_RAPPORT||path.join(base,'tests6/rapport_bot.md');
- fs.writeFileSync(out,`# Rapport du bot testeur — ${new Date().toISOString().slice(0,16).replace('T',' ')} UTC\n\n${personas.length} foyers simulés. **${resume.ok} sans erreur de sécurité, ${resume.ko} avec erreur.**\n\n- Plannings incomplets : ${resume.trous}\n- Foyers « enceinte » avec un aliment déconseillé au planning (information, la fiche Santé Grossesse n'était pas activée) : ${resume.grossesse}\n- Foyers avec un dégoût présent (information) : ${resume.degouts}
+ fs.writeFileSync(out,`# Rapport du bot testeur — ${new Date().toISOString().slice(0,16).replace('T',' ')} UTC\n\n${personas.length} foyers simulés. **${resume.ok} sans erreur de sécurité, ${resume.ko} avec erreur.**\n\n- Plannings incomplets : ${resume.trous}\n- Foyers « enceinte » avec un aliment déconseillé au planning (information, la fiche Santé Grossesse n'était pas activée) : ${resume.grossesse}\n- Plats déconseillés pendant la grossesse au planning : ${resume.gS||0} pour ${resume.nSans||0} foyers sans fiche, ${resume.gF||0} pour ${resume.nFiche||0} foyers avec la fiche Grossesse activée
+- Foyers avec un dégoût présent (information) : ${resume.degouts}
 - Foyers où le catalogue compatible s'est épuisé avant la fin (information) : ${resume.epuise||0}\n\nRègles bloquantes : aucun allergène (plats, sauces, courses), régime respecté. Contrôles écrits à part du code de l'app.\n\n${lignes.join('\n')}`);
- console.log(`\n    Rapport : ${out}\n    ${resume.ok}/${personas.length} foyers sans erreur de sécurité · ${resume.trous} plannings incomplets · ${resume.grossesse} « enceinte » avec aliment déconseillé · ${resume.degouts} avec dégoût`);
+ console.log(`    grossesse : ${resume.gS||0} plats déconseillés / ${resume.nSans||0} foyers sans fiche · ${resume.gF||0} / ${resume.nFiche||0} avec la fiche`);console.log(`\n    Rapport : ${out}\n    ${resume.ok}/${personas.length} foyers sans erreur de sécurité · ${resume.trous} plannings incomplets · ${resume.grossesse} « enceinte » avec aliment déconseillé · ${resume.degouts} avec dégoût`);
  ok(tKo===0,`bot testeur : aucun allergène ni écart de régime sur ${personas.length} foyers simulés`);
  ok(!ERR.length,'aucune erreur JS'+(ERR.length?' : '+ERR[0]:''));process.exit(process.exitCode||0)})();

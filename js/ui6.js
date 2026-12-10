@@ -17,7 +17,7 @@ window.feteBox0=window.feteBox;window.feteBox=function(){return ''};            
 const dailySay0=window.dailySay;window.dailySay0=dailySay0;
 /* Daily n'intervient que s'il apporte quelque chose : silence sur la recherche, le garde-manger, le swipe et les courses,
    sauf message utile (anti-gaspi, avance, conservation, alerte). */
-window.dailySay=function(pose,html){const utile=/⏩|✅|♻️|🧊|⚠️|⏱️ <b>Ce planning|Demain|Pense à/.test(html||'');const muet=['search','pantry','swipe','replaceSwipe','shopping','profile'].includes(state.view)||state.cook!=null;if(muet&&!utile)return '';return `<div class="daily-tip">${window.dailyFig(pose)}<p>${html}</p></div>`};
+window.dailySay=function(pose,html){const utile=/⏩|✅|♻️|🧊|⚠️|🛡️|🤰|🚫|⏱️ <b>Ce planning|Demain|Pense à/.test(html||'');/* 6.18.0 : les messages de sécurité (🛡️ cuissons, 🤰 grossesse, 🚫 allergie) ne sont jamais coupés */const muet=['search','pantry','swipe','replaceSwipe','shopping','profile'].includes(state.view)||state.cook!=null;if(muet&&!utile)return '';return `<div class="daily-tip">${window.dailyFig(pose)}<p>${html}</p></div>`};
 const tip=(html,pose='conseils')=>`<div class="daily-tip small">${window.dailyFig(pose)}<p>${html}</p></div>`;
 
 /* ---------- Profil : valeurs par défaut des nouveaux réglages (sans écraser l'existant) ---------- */
