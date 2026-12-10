@@ -127,7 +127,9 @@ window.profile=function(){profil6();const p=P();const sec=(id,titre,html)=>`<det
 function semaineDepuisProfil(){const p=P(),w=state.week;w.midMeals=p.midis;w.midOn=p.midis>0;w.eveMeals=p.soirs;w.eveOn=p.soirs>0;w.midPeople=w.evePeople=p.people||2;w.desserts=p.desserts;w.entrees=p.entrees||0;w.petitdej=p.petitdej||0;w.collations=p.collations||0;w.energy=p.smoothies;w.detox=p.eaux;if(p.cookTime)w.time=Math.max(20,Number(p.cookTime));}
 /* la semaine préparée commence le lundi qui vient (ou aujourd'hui si on est lundi) : c'est la base des rappels de Daily */
 function debutSemaine(){if(state.wk!==0)return;const t=aujourd(),k=(t.getDay()+6)%7;if(k)t.setDate(t.getDate()+7-k);saveKey('weekStart',t.toISOString().slice(0,10))}
-function preparer(){profil6();semaineDepuisProfil();debutSemaine();if(P().prepMeal){state.p6={step:'base',n:0,bases:[],refus:[]};state.view='prep6'}else{state.view='weekSetup';state.weekStep=99}render();window.scrollTo(0,0)}
+function apresJours6(){semaineDepuisProfil();if(P().prepMeal){state.p6={step:'base',n:0,bases:[],refus:[]};state.view='prep6'}else{state.view='weekSetup';state.weekStep=99}render();window.scrollTo(0,0)}
+window.apresJours6=apresJours6;
+function preparer(){profil6();semaineDepuisProfil();debutSemaine();if(!P().joursOk){state._joursRetour='prep';state.view='weekSetup';state.weekStep=0;render();window.scrollTo(0,0);return}if(P().prepMeal){state.p6={step:'base',n:0,bases:[],refus:[]};state.view='prep6'}else{state.view='weekSetup';state.weekStep=99}render();window.scrollTo(0,0)}
 window.preparer6=preparer;
 
 /* ---------- Prep meal 6.0 : swipe de bases → 2 ou 3 repas → 2e base → swipe des plats → planning ---------- */
@@ -203,7 +205,7 @@ window.modal=function(i){const r=state.recipes[i];if(!r)return '';const p=state.
  <details class="sec6"><summary>Plus d’actions</summary><div class="actions"><button class="btn secondary" data-read="${i}">🔊 Lire</button><button class="btn secondary" data-cooked="${i}">✅ Je l’ai cuisiné</button><button class="btn secondary" data-copyrecipe="${i}">📋 Copier</button><button class="btn secondary" data-recipelink="${i}">🔗 Lien</button></div></details><div data-shortbox></div></article></div>`};
 /* Substitutions triées selon le contexte de la recette (ordre du moteur ; le calcul reste interne) */
 function sheetSub(r,i){const name=state.sub6;
- if(name==='__sauce'){const ms=(meta(r).sauces||[]).map(sauceIdx).filter(k=>k>=0&&!allergyHit(state.recipes[k]).length);const sc=state.sauceChoix[r[1]];
+ if(name==='__sauce'){const ms=(meta(r).sauces||[]).map(sauceIdx).filter(k=>k>=0&&!allergyHit(state.recipes[k]));const sc=state.sauceChoix[r[1]];
   return `<div class="modal"><article class="sheet sheet6"><button class="close6" data-sub6back aria-label="Retour">←</button><h2>Changer la sauce</h2><div class="ings6">${ms.map((k,n)=>{const s=state.recipes[k],nu=nutri(s,4);return `<button class="ing6 ${sc===s[1]?'on':''}" data-sauce="${encodeURIComponent(r[1])}|${k}"><span>${esc(s[1])}</span><b>${nu?'≈ '+nu.kcal+' kcal':''}</b><i>${sc===s[1]?'✓':'›'}</i></button>`}).join('')}${sc?`<button class="ing6" data-sauce="${encodeURIComponent(r[1])}|${sauceIdx(sc)}"><span>Sans sauce</span><b></b><i>›</i></button>`:''}</div>${tip('La sauce change tout le plat : ces sauces s’accordent bien avec cette recette.')}</article></div>`}
  const c=swapCands(name,r)||[];const pct=n=>Math.max(55,96-[0,5,9,14,18,22,26,30,34,38][Math.min(n,9)]);
  const dis=(P().disliked||[]).some(d=>window.degoutTouche?degoutTouche(name,d):norm(name).includes(norm(d)));

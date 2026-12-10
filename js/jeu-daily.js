@@ -79,7 +79,7 @@ function vuePlats(){const d=JP.dernier;const retour=d?`<p class="muted" style="m
  <p style="text-align:center;margin:.3rem 0">Daily parie que tu ${JP.pari?'le <b>gardes</b> 👍':'le <b>passes</b> 👎'}</p>
  <div style="display:flex;gap:.5rem;justify-content:center;align-items:center"><button class="chip" data-jeu7p="0">👎 Je passe</button><small class="muted">ou glisse</small><button class="chip" data-jeu7p="1">👍 Je garde</button></div>
  <p style="text-align:center;margin:.5rem 0 0">${JP.demo?`<button data-ddemofin style="border:0;background:none;font:inherit;color:#777;text-decoration:underline">Passer le jeu</button>`:`<button data-jeu7="stop" style="border:0;background:none;font:inherit;color:#777;text-decoration:underline">Arrêter et voir mon tableau</button>`}</p>`}   /* partie en cours : {liste:[noms], k, score, serie, dernier:{nom,rep,c}} | {tableau:true} */
-function liste(){const L=(PM()&&PM().jeu)||[];return L.filter(n=>{try{return !allergyHit([0,n,'','',n+';1;g;E']).length}catch(e){return true}})}   /* jamais d'allergène dans le jeu */
+function liste(){const L=(PM()&&PM().jeu)||[];return L.filter(n=>{try{return !allergyHit([0,n,'','',n+';1;g;E'])}catch(e){return true}})}   /* jamais d'allergène dans le jeu */
 function cle(n){return PR().N(n)}
 function aPoser(){const P=PR().memoire(),L=liste().filter(n=>{const h=P[cle(n)];return !h||!['aime','naime','evite'].includes(h.etat)});
  const rang=n=>{const h=P[cle(n)],c=PR().croyance(cle(n));return (h&&['eviter','demander'].includes(h.etat)?-2:0)+(h&&h.jeu==='neutre'?1:0)+c.sur+Math.random()*0.15};

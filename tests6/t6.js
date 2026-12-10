@@ -4,7 +4,7 @@ ctx.document.head=ctx.document.head||{appendChild(){}};try{require('vm').runInCo
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{await wait(1500);
  R('localStorage.setItem(K+"onboarded","true");state.profile.prepMeal=false;state.profile.mealprep="non";state.profile._mp="non";state.profile.midis=0;state.profile.soirs=3;state.profile.desserts=1;save();state.view="home";render()');
- await click({'data-go6':'preparer'});ok(R('state.view')==='weekSetup','Prep meal NON → aucune question de prep, récapitulatif de la semaine');
+ R('state.profile.joursOk=true');await click({'data-go6':'preparer'});ok(R('state.view')==='weekSetup','Prep meal NON → aucune question de prep, récapitulatif de la semaine');
  console.log('   ',T(H()).slice(0,260));
  ok(R('state.week.eveMeals')===3&&R('state.week.desserts')===1,'semaine pré-remplie depuis le profil (3 soirs, 1 dessert)');
  const b=(H().match(/data-(startweek|envok)[^>]*>/)||[]);ok(!!b[0],'bouton pour lancer le swipe ('+(b[1]||'aucun')+')');

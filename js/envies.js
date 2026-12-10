@@ -53,7 +53,9 @@ function ecran(){const sel=choisies(),n=dispo(),et=String(S.week.envieTexte||'')
  const L=ENVIES.filter(e=>(n[e[0]]||0)>=3);
  return precis+`<div class="env-g">${L.map(([k,em,lab])=>`<button class="env-c ${sel.includes(k)?'on':''}" data-envie="${k}"><span>${em}</span><b>${lab}</b></button>`).join('')}</div>
  <p class="muted" style="text-align:center;margin:.5rem 0">${sel.length?`${sel.length}/3 choisie(s)`:(et.trim()?'':'Aucune famille choisie')}</p>
- <div style="display:grid;gap:.5rem"><button class="btn wide" data-envok>${sel.length||et.trim()?'❤️ C’est bon, on swipe !':'🎲 Surprends-moi, on swipe !'}</button>${sel.length||et.trim()?'<button class="btn secondary wide" data-envsurprise>🎲 Plutôt surprends-moi</button>':''}</div>`}
+ <div style="display:grid;gap:.5rem"><button class="btn wide" data-envok>${sel.length||et.trim()?'❤️ C’est bon, on swipe !':'🎲 Surprends-moi, on swipe !'}</button>${sel.length||et.trim()?'<button class="btn secondary wide" data-envsurprise>🎲 Plutôt surprends-moi</button>':''}</div>${joursLigne()}`}
+/* 6.18.0 : le nombre de jours reste visible et modifiable juste avant le swipe */
+function joursLigne(){const w=S.week,m=w.midOn!==false?Number(w.midMeals||0):0,e=w.eveOn!==false?Number(w.eveMeals||0):0;return `<p class="muted small" style="text-align:center;margin:.6rem 0 0">📅 ${[m?m+' midi(s)':'',e?e+' soir(s)':''].filter(Boolean).join(' + ')||'aucun repas'} cette semaine · <button class="linkbtn" data-joursre>Changer le nombre de jours</button></p>`}
 function recap(){const s=choisies(),et=String(S.week.envieTexte||'').trim();if(et)return `<p>😋 Envie : <b>${et}</b>${s.length?' + '+s.map(k=>ICI[k][2].toLowerCase()).join(', '):''}</p>`;return s.length?`<p>😋 Envies : <b>${s.map(k=>ICI[k][2].toLowerCase()).join(', ')}</b> (environ 3 plats sur 4)</p>`:'<p>🎲 Surprends-moi</p>'}
 /* clics de l'écran des envies et du bouton « Continuer » de l'écran des petits plus */
 (typeof app!=='undefined'?app:document.body).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;

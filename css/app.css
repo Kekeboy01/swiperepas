@@ -50,3 +50,6 @@ body.accord-ouvert #app{padding-bottom:300px}
 body.accord-ouvert .install-pwa{display:none!important}
 .linkbtn{color:#5B4A3A!important;min-height:44px;padding:10px 12px}
 .seo-intro{max-width:560px;margin:0 auto;padding:0 18px;text-align:center}.seo-intro h1{font-size:1.25rem;margin:.6rem 0 .3rem}.seo-intro p{margin:.25rem 0;color:#5B4A3A}
+
+/* 6.18.0 */
+.autre-al .row6{display:flex;gap:8px}.autre-al input{flex:1;min-height:44px}.autre-al .btn{min-height:44px}.al-courses{margin:10px 0}.shop-row.shop-al{outline:2px solid #c62828;border-radius:8px}
