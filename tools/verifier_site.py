@@ -19,7 +19,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PAGES = ["index.html", "admin.html", "conditions.html", "confidentialite.html", "404.html"]
+PAGES = ["index.html", "admin.html", "conditions.html", "confidentialite.html", "fonctionnalites.html", "404.html"]
 REF_HTML = re.compile(r'''(?:src|href)\s*=\s*["']([^"'#]+)["']''', re.I)
 REF_SW = re.compile(r"""['"](\./[^'"]*)['"]""")
 

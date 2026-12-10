@@ -96,6 +96,14 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.18.1 (10/12/2026) — description de l'app pour les IA et les moteurs
+
+La page d'accueil publique ne montre que l'entrée de l'app : une IA qui la lit (test avec Gemini) ne voit ni le mode Famille, ni l'anti-gaspi, ni la liste de courses. Rien ne change à l'écran.
+- **/llms.txt** : description en français, fonction par fonction, vérifiée dans le code (planning, famille, anti-gaspi, courses, goûts et santé, recettes, Daily).
+- **fonctionnalites.html** : la même description en page web simple, présente dans le sitemap, sans lien depuis l'accueil.
+- **index.html** : données structurées enrichies (featureList, isAccessibleForFree), invisibles à l'écran.
+- Vérificateur du site : fonctionnalites.html ajoutée aux pages contrôlées.
+
 ## 6.18.0 (10/12/2026) — sécurité allergies, nombre de jours, fiche Grossesse, bot testeur
 
 Suite au second test utilisateur du 10/12 (allergie aux agrumes, femme enceinte, week-end vide).
