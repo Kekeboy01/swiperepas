@@ -105,6 +105,11 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
   - l'absence d'allergènes ne peut pas être garantie (vérifier les étiquettes) ;
   - dans toute la mesure permise par la loi, DeliSwipe ne peut être tenu responsable d'un problème lié à l'utilisation de l'app.
 - Il est montré une fois par appareil, puis de nouveau si le texte change. On peut le relire dans le Profil (« Avertissement santé et responsabilité ») et depuis le bloc « Femme enceinte ».
+- **Personne fragile** (demande de Jérémy) : quand « Une personne fragile » est cochée, une fenêtre demande ce que c'est.
+  - Choix proposés : diabète, tension élevée, cholestérol, maladie des reins, reflux, maladie cœliaque, maladie de Crohn, goutte, intolérance au lactose, défenses immunitaires affaiblies, ou texte libre.
+  - Le choix est noté dans la fiche Santé. Les recommandations officielles y arrivent en « à vérifier pour moi » : rien n'est imposé.
+  - Toucher à nouveau un choix le retire.
+  - Pour des défenses immunitaires affaiblies, l'app conseille de demander au médecin quels aliments éviter.
 - Conditions d'utilisation (sections 4 et 8) complétées avec le même texte, à jour au 10/12/2026.
 - Fichier `js/avertissement.js`. Test Chrome : `tests6/t24_avertissement.py` (7 vérifications). Cache `swipe-repas-7281-beta`.
 
