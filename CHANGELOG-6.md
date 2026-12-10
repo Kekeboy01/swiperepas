@@ -96,6 +96,16 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.17.1 (10/12/2026) — liste de courses et soupes du midi
+
+Suite au 2e test utilisateur du 10/12 (famille de 4, soupe chaque midi, budget 5 € par personne et par repas).
+- **Quantité « infinie »** : 7 aliments achetés à la pièce n'avaient pas de poids moyen (céleri-rave, chou blanc, chou rouge, fenouil, butternut, magret, filet mignon). Poids repris de l'étiquette déjà écrite dans les données (céleri-rave ≈ 800 g, magret ≈ 350 g, filet mignon ≈ 500 g, fenouil ≈ 250 g, butternut ≈ 1 kg). Pour les choux, sans poids connu, la liste garde les grammes. Pluriel corrigé (« bulbes (≈ 250 g) » au lieu de « bulbe (≈ 250 g)s »).
+- **Doublons** : un aliment au pluriel et au singulier (escalopes / escalope de dinde, citrons, bananes, raisins secs) n'occupe plus qu'une ligne. Un même aliment dans deux unités (cannelle en pincées et en cuillères) est regroupé.
+- **Coût estimé** en haut de la liste de courses : total des repas prévus et prix par personne et par repas (même calcul que le 💶 des fiches, prix moyens Open Prices). Les repas sans prix connu sont signalés.
+- **Soupes du midi** : avec la séance de prep, les soupes demandées à midi partaient le soir. Elles vont désormais où la personne les a demandées (midi et/ou soir).
+- Test `tests6/t21_courses_soupes.js` ajouté à la vérification (avant la correction : 8 échecs ; après : 0).
+- Cache `swipe-repas-7271-beta`.
+
 ## 6.17.0 (10/12/2026) — profil flexitarien, jeu de présentation, première semaine directe
 
 Suite au test utilisateur du 10/12 (doc projet 30 : homme 32 ans, couple, flexitarien, n'aime pas coriandre / olives / aubergine) : 7 cartes de viande rouge sur 10 dans le jeu, dont deux carbonnades, puis l'écran « Ta semaine n'est pas encore prête ».
