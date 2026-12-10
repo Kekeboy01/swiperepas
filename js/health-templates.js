@@ -13,6 +13,9 @@
 (function(root){
 'use strict';
 const S={
+ spf_grossesse:{title:'Santé publique France (Manger Bouger) — Quels aliments éviter et quelles précautions prendre quand on est enceinte ? (sante.fr, 2025)',url:'https://www.sante.fr/node/7070507'},
+ spf_grossesse_foie:{title:'Santé publique France (Manger Bouger) — Manger mieux pendant la grossesse : les aliments à limiter ou éviter (sante.fr)',url:'https://www.sante.fr/node/800433'},
+ sante_poisson_grossesse:{title:'Service public d’information en santé — Les femmes enceintes doivent-elles éviter de manger du poisson ? (sante.fr, 2025)',url:'https://www.sante.fr/decryptage/nos-reponses/les-femmes-enceintes-doivent-elles-eviter-de-manger-du-poisson'},
  ameli_rgo:{title:'Assurance Maladie (ameli.fr) — Diagnostic et traitement du RGO de l’adulte',url:'https://www.ameli.fr/assure/sante/themes/rgo-adulte/diagnostic-traitements'},
  ameli_rgo2:{title:'Assurance Maladie (ameli.fr) — Remontées acides et RGO : que faire ?',url:'https://www.ameli.fr/assure/sante/themes/rgo-adulte/que-faire-quand-consulter'},
  sfhgl_rgo:{title:'SFHGL — Le reflux gastro-œsophagien, fiche de recommandations alimentaires (mai 2026)',url:'https://www.sfhgl.org/wordpress/wp-content/uploads/2026/06/fiche-recommandations-rgo-sfhgl.pdf'},
@@ -61,6 +64,19 @@ T.reflux={label:'Reflux gastro-œsophagien',sources:['ameli_rgo','ameli_rgo2','s
   ...many(['lardons','chorizo','merguez','chipolatas de porc'],L,'Charcuterie et aliments gras : à éviter en excès (SFHGL) ; les corps gras augmentent les symptômes (ameli).'),
   ...many(['crème fraîche','beurre'],L,'Corps gras à diminuer : ils ralentissent la vidange de l’estomac (ameli).'),
   ['pâte à pizza',L,'Pizzas : à éviter si elles déclenchent des symptômes (SFHGL).']]};
+/* ---- Grossesse (repères généraux Santé publique France) ---- */
+T.grossesse={label:'Grossesse',sources:['spf_grossesse','spf_grossesse_foie','sante_poisson_grossesse'],
+ note:'Repères généraux de Santé publique France, à suivre avec votre sage-femme ou votre médecin. Viandes, poissons et œufs toujours bien cuits ; laver fruits, légumes et herbes ; enlever la croûte des fromages ; pas d’alcool, même dans un plat cuisiné ; limiter le foie et les produits à base de foie (très riches en vitamine A) ; éviter espadon, marlin, siki, requin et lamproie. Si vous êtes immunisée contre la toxoplasmose, votre médecin vous dira ce qui change pour vous.',
+ foods:[...many(['vin blanc','vin rouge','bière brune'],A,'Alcool : à éviter pendant toute la grossesse, y compris dans les plats et desserts cuisinés, car il en reste même après une longue cuisson (Santé publique France).'),
+  ...many(['roquefort','reblochon'],A,'Fromages au lait cru, à pâte molle ou à pâte pressée non cuite peu affinée : à éviter (risque de listériose, Santé publique France).'),
+  ...many(['gruyère râpé','emmental râpé'],A,'Fromage râpé industriel en sachet : à éviter ; râper soi-même un fromage à pâte pressée cuite (comté, emmental, gruyère) convient (Santé publique France).'),
+  ['saumon fumé',A,'Poisson fumé ou mariné : à éviter, la congélation ne supprime pas la listéria (Santé publique France).'],
+  ...many(['jambon cru','chorizo'],A,'Charcuterie crue ou sèche (jambon sec, saucisson) : à éviter (Santé publique France).'),
+  ['jambon blanc',A,'Charcuterie cuite conservée au froid (jambon blanc, pâtés, rillettes) : à éviter (risque de listériose, Santé publique France).'],
+  ['tofu ferme',A,'Aliments à base de soja : à éviter à cause des phyto-œstrogènes ; la sauce soja reste possible de temps en temps (Santé publique France).'],
+  ['crevettes',L,'Crustacés : les acheter crus et bien les cuire soi-même ; éviter les crustacés décortiqués vendus cuits (Santé publique France).'],
+  ...many(['thon','thon en conserve','dorade','bar'],L,'Poissons pouvant contenir des polluants (thon, y compris en conserve, bar, dorade, lotte, raie, anguille) : à limiter (Santé publique France).'),
+  ...many(['cabillaud','colin','merlu','lieu noir','saumon','pavés de saumon','sardines','maquereau','truite','anchois','filets de sole'],F,'Poisson bien cuit et non fumé : conseillé pendant la grossesse (Santé publique France).')]};
 /* ---- Diabètes ---- */
 const SUCRES=[...many(['sucre','sucre roux','sucre vanillé','miel'],L,'Produits sucrés : à limiter ; aucun aliment n’est interdit (ameli).'),
  ...many(['chocolat','chocolat noir'],L,'Produits sucrés et gras : à consommer avec modération (ameli).'),

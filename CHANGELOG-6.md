@@ -96,6 +96,30 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.18.0 (10/12/2026) — sécurité allergies, nombre de jours, fiche Grossesse, bot testeur
+
+Suite au second test utilisateur du 10/12 (allergie aux agrumes, femme enceinte, week-end vide).
+- **Autre allergie ou aliment à exclure** (présentation de Daily et Profil) :
+  - texte libre, plusieurs aliments séparés par des virgules, chacun retirable ;
+  - une famille est dépliée : « agrumes » exclut citron, citron vert, orange, pamplemousse, clémentine, mandarine, yuzu, bergamote, kumquat, cédrat, combava ; aussi « fruits de mer », « fruits rouges », « porc », « cacahuète » ;
+  - recherche par mot entier : « citron » attrape « jus de citron », pas « citronnelle » ; la puce « lait » n'exclut plus la laitue (le lait reste détecté par le dictionnaire des allergènes).
+- **Faille corrigée** : à 5 endroits (choix des sauces, ingrédients de sauce dans les courses, sauces du moteur, jeu de Daily), le filtre allergies ne filtrait rien. Une sauce avec un allergène pouvait être proposée. C'est corrigé.
+- **Liste de courses** : si une allergie est ajoutée après le planning, une alerte nomme les plats et les lignes concernés.
+- **Nombre de jours** : « Préparer ma semaine » demande clairement 5 jours, 7 jours ou un autre nombre (une seule fois, puis retenu). Il reste visible et modifiable juste avant le swipe et dans le récapitulatif. Avant, 5 jours étaient choisis sans le dire, et le week-end restait vide.
+- **Fiche Santé : profil « Grossesse »**, repères généraux de Santé publique France (sante.fr) : alcool, fromages au lait cru ou à pâte molle, fromage râpé en sachet, poisson fumé, charcuterie, soja à éviter ; crustacés à cuire soi-même ; thon, bar, dorade à limiter ; poisson bien cuit conseillé. Rien n'est imposé : comme les autres profils, tout arrive en « À vérifier pour moi ».
+- **Femme enceinte** (demande de Jérémy) : quand « Une femme enceinte » est cochée, Daily propose :
+  - d'activer la fiche « Grossesse » en un geste : les aliments déconseillés passent en « à éviter », donc beaucoup moins proposés, rien n'est interdit ;
+  - la **protection contre la toxoplasmose** (« Es-tu immunisée ? Oui / Non ou je ne sais pas »). Si elle est active :
+    - les plats de viande ou de poisson crus (tartare, carpaccio, sushi…) sont retirés ;
+    - chaque recette rappelle de laver à grande eau fruits, légumes et herbes, même les salades en sachet « prêtes à l'emploi » ;
+    - la viande doit être bien cuite à cœur : bœuf plus du tout rouge ; agneau, porc, gibier à 67 °C minimum ;
+    - se laver les mains et laver la planche et les couteaux après la viande crue ;
+    - le moteur réécrit « saignant / rosé / à point » en « bien cuit à cœur » dans les étapes.
+  - Source : sante.fr (Santé publique France ; « La toxoplasmose enceinte, comment l'éviter ? »).
+- **Messages de sécurité jamais masqués** : les conseils de cuisson 🛡️, grossesse 🤰 et allergie 🚫 étaient coupés sur l'écran du swipe et en mode cuisine (Daily y est discret). Ils s'affichent maintenant partout.
+- **Bot testeur** (`tests6/t23_bot_personas.js`) : simule 60 foyers (régimes, allergies, enfants, femme enceinte, 5 ou 7 jours, dégoûts) qui préparent leur semaine dans la vraie app, puis vérifie plats, sauces et courses avec des contrôles écrits à part. Il tourne à chaque mise à jour et bloque la publication en cas d'allergène ou d'écart de régime. Rapport dans le résumé GitHub.
+- Tests : t22 (33 vérifications), t23 (60 foyers en CI ; sur 200 foyers : 0 erreur, et 0 plat déconseillé pour les foyers « enceinte » avec la fiche, contre 44 sans). Cache `swipe-repas-7280-beta`.
+
 ## 6.17.2 (10/12/2026) — mobile, finitions et Google
 
 Suite à l'audit technique du 10/12 (desktop et mobile, SEO, accessibilité).

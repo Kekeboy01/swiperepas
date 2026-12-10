@@ -55,6 +55,7 @@ const CONDITIONS=[
  ['goutte','Goutte',['goutte','acide urique']],
  ['ulcere','Ulcère de l’estomac ou du duodénum',['ulcere','estomac','duodenum']],
  ['dyspepsie','Dyspepsie (mauvaise digestion)',['dyspepsie','digestion','mauvaise digestion']],
+ ['grossesse','Grossesse',['grossesse','enceinte','femme enceinte']],
  ['irc','Maladie rénale chronique',['rein','renale','insuffisance renale','irc']]
 ].map(([id,name,syn])=>{const t=DATA.templates[id];return{id,name,syn,templateStatus:t?'VERIFIED_TEMPLATE':'MANUAL_ONLY',templateId:t?id:null,info:(DATA.info||{})[id]||null}});
 /* Profils de départ : seulement ceux de health-templates.js (chaque aliment relié à sa source). */

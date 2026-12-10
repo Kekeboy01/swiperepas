@@ -2,7 +2,7 @@ const {R,T,click,H,ok,ERR,store}=require('./h.js');
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{await wait(1500);
  ok(R('state.view')==='home'&&R('state.profile.soirs')===4&&R('state.profile.prepMeal')===true,'rechargement : profil conservé, pas de nouvelle présentation');
- await click({'data-go6':'preparer'});
+ R('state.profile.joursOk=true');await click({'data-go6':'preparer'});
  ok(R('state.view')==='prep6','Prep meal OUI → parcours prep lancé directement (aucune question)');
  let h=T(H());ok(/Première base/.test(h)&&/peut devenir/.test(h),'swipe de base : grande base + 3 idées');console.log('   base 1 :',R('basesDispo6()[0].titre'),'→',R('basesDispo6()[0].plats.map(i=>state.recipes[i][1]).join(" / ")'));
  const b0=R('basesDispo6()[0].id');await click({'data-p6':'no'});ok(R('basesDispo6().filter(x=>!state.p6.refus.includes(x.id))[0].id')!==b0,'✕ : base suivante');

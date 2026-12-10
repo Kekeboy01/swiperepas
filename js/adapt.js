@@ -99,7 +99,7 @@ function retirer(r){if(!estRepas(r)&&!/plat|diner|dejeuner/.test(norm(r[3])))ret
  r[4]=garde(r[4]);if(m.allege&&m.allege.ings)m.allege=Object.assign({},m.allege,{ings:garde(m.allege.ings)});
  r[1]=sansDansTitre(r[1],mots)||r[1];r[5]=sansDansTexte(r[5],mots);if(Array.isArray(m.steps))m.steps=m.steps.map(x=>x&&typeof x==='object'?Object.assign({},x,{text:sansDansTexte(x.text,mots)}):sansDansTexte(x,mots));
  r[3]=String(r[3]||'').split(',').filter(t=>!(t.length>2&&dis.some(d=>degoutTouche(t,d)))).join(',');
- if(!(m.sauces||[]).length&&!m.compose){const t=norm(r[1]+' '+r[3]+' '+r[4]),choix=(SAUCES_POUR.find(([re])=>re.test(t))||[,[]])[1];const ok=choix.filter(n=>{const sr=S.recipes.find(x=>x[1]===n&&meta(x).type==='sauce');if(!sr)return false;try{return !allergyHit(sr).length&&!String(sr[4]).split('|').some(x=>pasAime(x.split(';')[0]))}catch(e){return true}});
+ if(!(m.sauces||[]).length&&!m.compose){const t=norm(r[1]+' '+r[3]+' '+r[4]),choix=(SAUCES_POUR.find(([re])=>re.test(t))||[,[]])[1];const ok=choix.filter(n=>{const sr=S.recipes.find(x=>x[1]===n&&meta(x).type==='sauce');if(!sr)return false;try{return !allergyHit(sr)&&!String(sr[4]).split('|').some(x=>pasAime(x.split(';')[0]))}catch(e){return true}});
   if(ok.length){o.sauces0=m.sauces;m.sauces=ok;o.changes.push({de:'',vers:'une sauce au choix',raison:'sauce'})}}}
 /* ---------- PLATS SANS PROTÉINE : le moteur complète (un repas = protéine + légume + féculent) ---------- */
 const PROT_RE=/œuf|oeuf|tofu|lentille|pois chiche|haricots rouges|haricots blancs|fromage|feta|mozzarella|parmesan|emmental|gruyere|cheddar|raclette|jambon|thon|lardons|crevette|saumon|chorizo|bacon|ricotta|chevre|halloumi|seitan|tempeh|falafel|edamame/;

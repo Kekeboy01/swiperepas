@@ -5,7 +5,7 @@ const REC=JSON.parse(fs.readFileSync(path.join(base,'data/recettes.json'),'utf8'
 let n=0,f=0;const ok=(c,m)=>{n++;if(!c)f++;console.log((c?'✅ ':'❌ ')+m)};
 // 1. Aucune recommandation médicale inventée
 const D=require('../js/health-templates.js');
-ok(Object.keys(C.TEMPLATES).length===16&&C.CONDITIONS.filter(c=>c.templateStatus==='VERIFIED_TEMPLATE').every(c=>C.TEMPLATES[c.templateId]),'16 profils sourcés reliés à leur situation');
+ok(Object.keys(C.TEMPLATES).length===17&&C.CONDITIONS.filter(c=>c.templateStatus==='VERIFIED_TEMPLATE').every(c=>C.TEMPLATES[c.templateId]),'17 profils sourcés reliés à leur situation');
 ok(Object.values(D.templates).every(t=>t.sources.length&&t.sources.every(k=>D.sources[k]&&/^https:\/\//.test(D.sources[k].url))),'chaque profil cite au moins une source officielle (lien https)');
 ok(Object.values(D.templates).every(t=>t.foods.every(f=>f[0] in ING&&f[2]&&f[2].length>10)),'chaque aliment proposé existe dans la base et a sa justification');
 ok(Object.values(D.templates).every(t=>t.foods.every(f=>['FAVOR','LIMIT','AVOID','STRICT_EXCLUSION','UNKNOWN'].includes(f[1]))),'suggestions = statuts valides');

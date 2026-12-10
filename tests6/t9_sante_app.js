@@ -34,7 +34,7 @@ const prof=()=>JSON.parse(store['sr517_profile']||'{}');
  const it=R('state.recipes.findIndex(r=>SRHealth.recipeFoods(r).foods.includes("tomates")&&!SRHealth.recipeFoods(r).foods.includes("oignon"))');
  ok(R(`allowed(state.recipes[${it}])`)===true,'recette avec tomates (limitée, pas exclue) : toujours possible');
  // swipe de la semaine
- await click({'data-go6':'preparer'});await click({'data-startweek':''});ok(R('state.view')==='swipe','swipe des repas');
+ R('state.profile.joursOk=true');await click({'data-go6':'preparer'});await click({'data-startweek':''});ok(R('state.view')==='swipe','swipe des repas');
  let warn=false,n=0;while(R('state.view')==='swipe'&&n++<400){if(/Contient : tomates/.test(T(H())))warn=true;await click({'data-swipe':'yes'})}
  const sv=R('JSON.stringify(state.saved.map(s=>({f:SRHealth.recipeFoods(state.recipes[s.id]).foods,rep:s.rep||1})))');const S=JSON.parse(sv);
  const tomN=S.filter(s=>s.f.includes('tomates')).reduce((a,s)=>a+s.rep,0);
