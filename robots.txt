@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /data/
+Disallow: /admin.html
+
+Sitemap: https://deliswipe.com/sitemap.xml

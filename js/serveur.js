@@ -14,8 +14,8 @@ let pret=false;
 async function entetes(){const t=root.SRAuth?await root.SRAuth.jeton().catch(()=>null):null;return Object.assign({},H,t?{'Authorization':'Bearer '+t}:{})}
 function fonction(nom,args){return entetes().then(h=>root.fetch(URL+'/functions/v1/'+nom,{method:'POST',headers:h,body:JSON.stringify(args||{})})).then(r=>r.json().catch(()=>null))}
 /* o.keepalive : l'envoi continue même si l'app passe en arrière-plan ou se ferme (sinon le téléphone peut le couper) */
-function rpc(nom,args,o){return entetes().then(h=>root.fetch(URL+'/rest/v1/rpc/'+nom,{method:'POST',headers:h,body:JSON.stringify(args||{}),keepalive:!!(o&&o.keepalive)})).then(r=>r.ok?r.json().catch(()=>null):Promise.reject(r.status))}
-function compter(evt){try{rpc('compter',{evt}).catch(()=>{})}catch(e){}}
+function rpc(nom,args,o,essai){return entetes().then(h=>root.fetch(URL+'/rest/v1/rpc/'+nom,{method:'POST',headers:h,body:JSON.stringify(args||{}),keepalive:!!(o&&o.keepalive)})).then(r=>r.ok?r.json().catch(()=>null):(r.status>=500&&!essai?new Promise(ok=>setTimeout(ok,1500)).then(()=>rpc(nom,args,o,1)):Promise.reject(r.status)))}/* 6.17.2 : une erreur 500 passagère = un nouvel essai 1,5 s plus tard */
+const statsOk=()=>{try{return root.localStorage.getItem('deliswipe_stats_ok')==='1'}catch(e){return false}};function compter(evt){if(!statsOk())return;try{rpc('compter',{evt}).catch(()=>{})}catch(e){}}/* 6.17.2 : comme promis dans la politique de confidentialité, rien n'est compté sans ton accord */
 function reglages(){return root.fetch(URL+'/rest/v1/reglages?select=cle,valeur',{headers:H}).then(r=>r.ok?r.json():[]).then(L=>{(L||[]).forEach(x=>REG[x.cle]=x.valeur);pret=true;appliquerFete();accueil();if(typeof root.render==='function')root.render()}).catch(()=>{})}
 /* Fête forcée par l'admin : « auto » = selon la date (comme avant), « aucune » = pas de fête, sinon l'identifiant (saint_nicolas, noel…) */
 const fete0=root.currentFete;
@@ -45,7 +45,7 @@ function documentMoteur(nom){return rpc('document_moteur',{nom_doc:nom})}
 function retour(o){try{entetes().then(h=>root.fetch(URL+'/rest/v1/retours',{method:'POST',headers:Object.assign({'Prefer':'return=minimal'},h),body:JSON.stringify({cas:String(o.cas||'').slice(0,300),cible:String(o.cible||'').slice(0,120),avis:o.avis,version:String(o.version||'').slice(0,60)})})).catch(()=>{})}catch(e){}}
 root.SRServeur={module_actif,etat,rpc,fonction,compter,reglages:()=>REG,pret:()=>pret,droits,emplacementPub,remplacements,documentMoteur,retour,URL};
 /* compteurs anonymes */
-compter('visite');
+if(statsOk())compter('visite');else{let n=0;const t=setInterval(()=>{if(statsOk()){clearInterval(t);compter('visite')}else if(++n>200)clearInterval(t)},3000)}
 const app=root.document.getElementById('app');
 if(app&&app.addEventListener)app.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!b.dataset)return;const D=b.dataset;
  if(D.recipe!==undefined)compter('recette_vue');else if(D.cook!==undefined)compter('mode_cuisine');else if(D.autoplan!==undefined)compter('semaine_generee');
