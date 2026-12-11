@@ -90,6 +90,23 @@ function lancer(mode){appliquer();try{localStorage.setItem(K+'onboarded','true')
  else{P().prepMeal=false;P().mealprep='non';P()._mp='non';if(typeof root.preparer6==='function')return root.preparer6();S.view='weekSetup';S.weekStep=0}
  root.render();root.scrollTo&&root.scrollTo(0,0)}
 root.lancerMode7=lancer;
+/* ---------- 7.1 : premiers plats sans rien savoir des goûts ----------
+   Tant que Daily a vu moins de 15 réponses, les 8 premières cartes sont des classiques aimés de la plupart des gens (popularité),
+   tous différents (une protéine et une cuisine à chaque fois) : chaque oui/non apprend un maximum au moteur. Le régime, les allergies
+   et la famille sont déjà appliqués (le jeu de cartes est filtré avant). */
+if(typeof root.phasePool==='function'){const pp0=root.phasePool;root.phasePool=function(ph){const a=pp0.apply(this,arguments);try{
+ if(!Array.isArray(a)||a.length<12||!ph||ph.type!=='meal'||!root.SRGout)return a;const G=root.SRGout,M=G.memoire&&G.memoire(),vus=M?Object.values(M.n||{}).reduce((x,y)=>x+y,0)/3:99;if(vus>=15)return a;
+ const pop=r=>Number(r&&r[11]&&r[11].populaire||0),cle=r=>{const t=G.traits(r)||[];return [t.find(k=>/^p:/.test(k))||'p:?',t.find(k=>/^c:/.test(k))||'c:?']};
+ const tri=a.slice().sort((x,y)=>pop(y)-pop(x)),tete=[],P2=new Set(),C2=new Set();
+ for(const r of tri){if(tete.length>=8||pop(r)<60)break;const[p,c]=cle(r);if(P2.has(p)&&p!=='p:?'||(C2.has(c)&&c!=='c:?'&&tete.length<4))continue;P2.add(p);C2.add(c);tete.push(r)}
+ if(tete.length<4)return a;S.coldStart7=tete.length;return tete.concat(a.filter(r=>!tete.includes(r)))}catch(e){return a}}}
+/* ---------- 7.1 : après le swipe, inviter à compléter le profil (une fois, si le profil est encore léger) ---------- */
+function profilLeger(){const p=P();return !p.cookTime||!(p.equipment||[]).length||!p.niveau||!(p.loved||[]).length}
+function inviteProfil(){const p=P();if(!p.mode7||p.invite7Vu||!profilLeger()||!Object.keys(S.planner||{}).length)return '';
+ return `<div class="panel p7-invite">${typeof root.dailySay==='function'?root.dailySay('lit','<b>Ta semaine est prête !</b><br>Tu veux des idées encore plus justes la prochaine fois ? Dis-m’en un peu plus dans ton profil : ton niveau en cuisine, ton matériel, le temps que tu as, ce que tu adores. <b>Le moteur s’en sert à chaque proposition</b> : plats faisables avec ton matériel, temps respecté, tes plats préférés plus souvent.'):''}<div class="actions"><button class="btn" data-p7profil>Compléter mon profil (1 min)</button><button class="btn secondary" data-p7plustard>Plus tard</button></div></div>`}
+if(typeof root.planning==='function'){const pl0=root.planning;root.planning=function(){const h=pl0.apply(this,arguments);try{return inviteProfil()+h}catch(e){return h}}}
+root.document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('button');if(!b)return;
+ if(b.dataset.p7profil!==undefined||b.dataset.p7plustard!==undefined){ev.preventDefault();ev.stopImmediatePropagation();P().invite7Vu=true;root.save&&root.save();if(b.dataset.p7profil!==undefined){S.view='profile';S.secOpen='repas'}root.render();root.scrollTo&&root.scrollTo(0,0)}},true);
 /* ---------- 7.1 : le repas en cours (pour les contraintes des personnes à table) ---------- */
 root.slot7=function(){if(!P().mode7)return null;if(S._slot7)return S._slot7;if((S.view==='now'||S.view==='nowCheck')&&Array.isArray(S.now&&S.now.qui7))return 'ce';
  if(S.view==='swipe'||S.view==='replaceSwipe'){const ph=S.phases&&S.phases[S.phaseIndex];if(ph&&ph.slot==='mid')return 'midi';if(ph&&ph.slot==='eve')return 'soir'}return null};

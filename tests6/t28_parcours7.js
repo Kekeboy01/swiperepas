@@ -3,7 +3,7 @@ const {R,T,ok,ERR,ctx}=require('./h.js');
 const vm=require('vm'),fs=require('fs'),path=require('path'),base=process.argv[2]||'./';
 const LIS=[];ctx.document.addEventListener=(t,f)=>LIS.push({t,f});ctx.document.head=ctx.document.head||{appendChild(){}};
 const app=ctx.document.getElementById('app');
-for(const f of ['js/famille.js','js/parcours7.js'])try{vm.runInContext(fs.readFileSync(path.join(base,f),'utf8'),ctx,{filename:f})}catch(e){ERR.push(f+': '+e.message)}
+for(const f of ['js/envies.js','js/gout.js','js/famille.js','js/parcours7.js'])try{vm.runInContext(fs.readFileSync(path.join(base,f),'utf8'),ctx,{filename:f})}catch(e){ERR.push(f+': '+e.message)}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const clic=ds=>{const b={dataset:ds};for(const l of LIS.filter(x=>x.t==='click'))l.f({target:{closest:()=>b},preventDefault(){},stopImmediatePropagation(){}})};
 const tape=v=>{for(const l of LIS.filter(x=>x.t==='input'))l.f({target:{dataset:{p7nom:''},value:v}})};
@@ -60,4 +60,12 @@ const H=()=>app.innerHTML;
  ok(/Pour une envie réconfort/.test(T(H()))&&!/il te manque/.test(T(H())),'résultats : « Pour une envie réconfort », sans « il te manque »');
  ok(/Allergies de Mamie non précisées : vérifie les étiquettes/.test(T(H())),'« je ne sais pas » : rappel « vérifie les étiquettes »');
  const id=R("nowResults()[0].i");ok(/vérifie les étiquettes/.test(T(R(`safetyBox(state.recipes[${id}])`))),'le rappel apparaît aussi sur la recette');
+ /* 7.1 : premiers plats d'un nouveau profil + invitation à compléter le profil */
+ R("localStorage.setItem(K+'onboarded','true');state.profile.mode7='semaine';state.profile.membres=[];state.profile.allergies=[];state.profile.sensible=[];state.profile.joursOk=true;state.profile.midis=0;state.profile.soirs=5;state.profile.prepMeal=false;state.profile.mealprep='non';state.profile._mp='non';delete state.profile.invite7Vu;state.profile.cookTime=null;state.profile.loved=[];SRGout._reset&&SRGout._reset();save()");
+ R("startWeek()");const cs=R("state.coldStart7||0"),top=JSON.parse(R("JSON.stringify(state.deck.slice(0,"+cs+").map(r=>(r[11]&&r[11].populaire)||0))"));
+ console.log('    premiers plats :',R("JSON.stringify(state.deck.slice(0,6).map(r=>r[1]))"));
+ ok(cs>=4&&top.every(x=>x>=60),'nouveau profil : les premières cartes sont des classiques populaires ('+cs+')');
+ const prot=R("JSON.stringify(state.deck.slice(0,"+cs+").map(r=>(SRGout.traits(r)||[]).find(k=>/^p:/.test(k))||'?'))");ok(new Set(JSON.parse(prot)).size===JSON.parse(prot).length,'… toutes différentes (une protéine chacune)');
+ R("state.planner={'0-1':5};state.view='planning';render()");ok(/Compléter mon profil/.test(T(H()))&&/Le moteur s’en sert/.test(T(H())),'après le swipe : invitation à compléter le profil, en expliquant que ça aide le moteur');
+ clic({p7plustard:''});ok(!/Compléter mon profil/.test(T(H())),'« Plus tard » : l’invitation ne revient plus');
  ok(!ERR.length,'aucune erreur JS'+(ERR.length?' : '+ERR[0]:''));process.exit(process.exitCode||0)})();

@@ -107,7 +107,9 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - **Que manger ce soir** : « Qui mange ce soir ? », puis « Tu as envie de quoi ? » (Léger, Gourmand, Rapide, Réconfort) → 3 idées tout de suite. Ou bien la carte « Avec ce que j'ai dans le frigo » → « Je cuisine maintenant ».
 - **Allergies « Je ne sais pas »** : rappel « vérifie les étiquettes, les sauces et les traces » sur le swipe, les idées du soir et chaque recette, pour les personnes à table. Un bouton « Préciser » mène au Profil.
 - **Vitrine** : retirée de l'écran d'accueil (doublon). Les 3 captures sont maintenant dans le texte que Google lit avant le chargement de l'app, avec une description pour chacune, et dans les données structurées (`screenshot`).
-- 13 vérifications ajoutées à t28. Cache `swipe-repas-7310-beta`.
+- **Premiers plats d'un nouveau profil** : tant que Daily a vu moins de 15 réponses, les premières cartes sont des classiques populaires (pizza, poulet teriyaki, curry de pois chiches, omelette, croque-monsieur, pâtes au saumon…), avec une protéine différente à chaque fois. Chaque oui ou non apprend ainsi un maximum au moteur. Régime, allergies et famille s'appliquent avant.
+- **Après le swipe**, sur le planning, une seule fois et seulement si le profil est encore léger : Daily invite à compléter le profil (niveau, matériel, temps, plats préférés), en expliquant que **le moteur s'en sert à chaque proposition**. Boutons « Compléter mon profil (1 min) » / « Plus tard ».
+- 17 vérifications ajoutées à t28. Cache `swipe-repas-7311-beta`.
 
 ## 7.0.0 — étape 1 (11/12/2026) — nouveau parcours : choix du mode, « Ta famille », protection grossesse
 
