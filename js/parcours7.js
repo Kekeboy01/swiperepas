@@ -40,7 +40,7 @@ function avertHtml(){const i=S.a7avert,G=gens(),m=G[i]||{};const qui=i===0?'pour
  return `<div class="avt-fond" role="alertdialog" aria-modal="true" aria-labelledby="g7t"><div class="avt-carte"><h2 id="g7t" style="color:#A92F55">Désactiver la protection grossesse ?</h2><p>Des plats à risque pourront être proposés ${qui}. Pendant la grossesse :</p><ul><li>la <b>listériose</b> (fromages au lait cru ou à pâte molle, charcuterie à la coupe, poisson fumé ou cru) est rare mais peut être grave pour le bébé ;</li><li>la <b>toxoplasmose</b> (viande crue ou pas assez cuite, crudités mal lavées) peut se transmettre au bébé si la maman n’est pas immunisée.</li></ul><p class="muted small">Parles-en avec ta sage-femme ou ton médecin. Source : Santé publique France (sante.fr).</p><button class="btn wide" data-g7keep>Garder la protection</button><button class="btn secondary wide" data-g7off="${i}" style="margin-top:8px;color:#A92F55;border-color:#A92F55">Je comprends les risques, désactiver</button></div></div>`}
 root.ouvrirAvertGrossesse=function(i){S.a7avert=i==null?0:i;root.render()};
 /* ---------- écrans ---------- */
-function ecranMode(){return `<div class="p7">${dsay('Salut, moi c’est Daily ! On fait quoi aujourd’hui ?')}${MODES.map(([k,t,d])=>`<button class="p7-mode ${S.a7.mode===k?'on':''}" data-p7mode="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}<p class="muted small center">Tu pourras changer de mode à tout moment.</p>${typeof root.vitrineHtml==='function'?root.vitrineHtml():''}</div>`}
+function ecranMode(){return `<div class="p7">${dsay('Salut, moi c’est Daily ! On fait quoi aujourd’hui ?')}${MODES.map(([k,t,d])=>`<button class="p7-mode ${S.a7.mode===k?'on':''}" data-p7mode="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}<p class="muted small center">Tu pourras changer de mode à tout moment.</p></div>`}
 function ecranRegime(){const D=typeof DIETS!=='undefined'?DIETS:[];return `<div class="p7">${dsay('Chez toi, on mange plutôt comment ?')}<div class="chips n-big">${D.map(([v,l])=>`<button class="chip ${P().diet===v?'on':''}" data-p7diet="${v}">${l}</button>`).join('')}</div><div class="actions dnav"><button class="btn secondary" data-p7go="mode">← Retour</button><button class="btn" data-p7go="famille" ${P().diet?'':'disabled'}>Continuer →</button></div></div>`}
 function statut(m){const a=m.alSt==='aucune'?'<span class="muted">Aucune allergie connue</span>':m.alSt==='oui'?`<span class="p7-w">Allergie : ${m.allergies.map(esc).join(', ')}</span>`:m.alSt==='nsp'?'<span class="p7-w">Allergies : je ne sais pas encore</span>':'<span class="p7-w">Allergies : à renseigner</span>';
  const s=m.saSt==='oui'?`<span class="p7-w">${m.sante.map(x=>esc((SANTE.find(y=>y[0]===x)||[,x])[1])).join(' · ')}</span>`:m.saSt==='non'?'':'<span class="p7-w">Santé : à renseigner</span>';
@@ -61,7 +61,27 @@ function ecranFamille(){const G=gens(),e=S.a7.edit;if(e!=null&&!S.a7.brouillon)S
   +(e===G.length?formulaire(e,S.a7.brouillon):'');
  const pret=G.every(complet)&&e==null;
  return `<div class="p7">${dsay('Qui mange à la maison ?','Pour chacun : un âge et deux réponses. Quelques secondes si rien de particulier.')}${cartes}${e==null?`<button class="btn secondary wide" data-p7add>+ Ajouter une personne</button><div class="actions dnav"><button class="btn secondary" data-p7go="regime">← Retour</button><button class="btn" data-p7fin ${pret?'':'disabled'}>${pret?'C’est tout le monde, on continue':'Complète chaque personne'}</button></div>`:''}</div>`}
-function accueil7(){const st=S.a7.step;const body=st==='regime'?ecranRegime():st==='famille'?ecranFamille():ecranMode();return body+(S.a7avert!=null?avertHtml():'')}
+/* ---------- 7.1 : qui mange à chaque repas ---------- */
+function resumeSlot(s){const G=gens(),ici=G.filter((m,i)=>i===0||(s==='ce'?(S.now.qui7||[]).includes(i):!(m.qui7&&m.qui7[s]===false))),t=[];
+ const al=[...new Set(ici.flatMap(m=>m.alSt==='oui'?m.allergies:[]))],enc=ici.filter(m=>(m.sante||[]).includes('enceinte')),sa=ici.filter(m=>(m.sante||[]).some(x=>x!=='enceinte')),nsp=ici.filter(m=>m.alSt==='nsp');
+ if(ici.length===1&&!al.length&&!enc.length&&!sa.length&&!nsp.length)t.push('Rien que toi, sans restriction.');
+ if(al.length)t.push('Sans '+al.join(', ')+'.');if(enc.length)t.push(enc.map(m=>m.nom).join(', ')+' enceinte : protection grossesse.');if(sa.length)t.push('Adapté selon la fiche Santé de '+sa.map(m=>m.nom).join(', ')+'.');if(nsp.length)t.push('Allergies de '+nsp.map(m=>m.nom).join(', ')+' non précisées : vérifie les étiquettes.');
+ return `${ici.length} personne${ici.length>1?'s':''} · ${esc(t.join(' ')||'Rien de particulier.')}`}
+function ecranQui(){const G=gens();return `<div class="p7">${dsay('Qui mange à chaque repas ?','Le midi et le soir, ce n’est pas toujours le même monde. Je respecte les personnes à table.')}
+ ${G.map((m,i)=>`<div class="panel p7-c"><div class="p7-h"><b>${esc(m.nom)}</b><span class="p7-tag">${esc((AGES.find(a=>a[0]===m.age)||[,'Adulte'])[1])}</span></div>${i===0?'<span class="muted small">Toi : à tous les repas.</span>':`<div class="chips">${['midi','soir'].map(k=>`<button class="chip ${!(m.qui7&&m.qui7[k]===false)?'on':''}" data-p7qui="${i}|${k}" aria-pressed="${!(m.qui7&&m.qui7[k]===false)}">${k==='midi'?'Le midi':'Le soir'}</button>`).join('')}</div>`}</div>`).join('')}
+ <div class="panel"><p class="small"><b>Le midi :</b> ${resumeSlot('midi')}</p><p class="small"><b>Le soir :</b> ${resumeSlot('soir')}</p></div>
+ <div class="actions dnav"><button class="btn secondary" data-p7go="famille">← Retour</button><button class="btn" data-p7lancer>On y va</button></div></div>`}
+const MOODS=[['leger','Léger'],['gourmand','Gourmand'],['rapide','Rapide (20 min)'],['reconfort','Réconfort']];
+function ecranSoir(){const G=gens(),q=S.now.qui7||[0];return `<div class="p7">${dsay('Qui mange ce soir ?')}
+ <div class="chips">${G.map((m,i)=>`<button class="chip ${q.includes(i)?'on':''}" data-p7ce="${i}" aria-pressed="${q.includes(i)}">${esc(m.nom)}</button>`).join('')}</div><p class="small">${resumeSlot('ce')}</p>
+ ${dsay('Tu as envie de quoi ?')}<div class="chips n-big">${MOODS.map(([k,l])=>`<button class="chip" data-p7envie="${k}">${l}</button>`).join('')}</div>
+ <button class="p7-mode" data-p7envie="frigo"><b>Avec ce que j’ai dans le frigo</b><span>Dis-moi ta viande, ton féculent, tes légumes : je trouve 3 idées.</span></button>
+ <div class="actions dnav"><button class="btn secondary" data-p7go="famille">← Retour</button></div></div>`}
+function lancerSoir(envie){const q=S.now.qui7||[0];try{localStorage.setItem(K+'onboarded','true')}catch(e){}P().mode7='soir';root.save&&root.save();S.a7=null;
+ Object.assign(S.now,{people:q.length,qui7:q,envie7:envie==='frigo'?null:envie});
+ if(envie==='frigo')Object.assign(S.now,{step:'protein'});else Object.assign(S.now,{step:'results',protein:'',form:'',qty:'',starches:[],vegetables:[],noMeat:false,time:envie==='rapide'?20:0});
+ S.view='now';root.render();root.scrollTo&&root.scrollTo(0,0)}
+function accueil7(){const st=S.a7.step;const body=st==='regime'?ecranRegime():st==='famille'?ecranFamille():st==='qui'?ecranQui():st==='soir'?ecranSoir():ecranMode();return body+(S.a7avert!=null?avertHtml():'')}
 root.accueil7=accueil7;
 /* ---------- lancer le mode choisi ---------- */
 function lancer(mode){appliquer();try{localStorage.setItem(K+'onboarded','true')}catch(e){}P().mode7=mode;root.save&&root.save();S.a7=null;
@@ -70,6 +90,31 @@ function lancer(mode){appliquer();try{localStorage.setItem(K+'onboarded','true')
  else{P().prepMeal=false;P().mealprep='non';P()._mp='non';if(typeof root.preparer6==='function')return root.preparer6();S.view='weekSetup';S.weekStep=0}
  root.render();root.scrollTo&&root.scrollTo(0,0)}
 root.lancerMode7=lancer;
+/* ---------- 7.1 : le repas en cours (pour les contraintes des personnes à table) ---------- */
+root.slot7=function(){if(!P().mode7)return null;if(S._slot7)return S._slot7;if((S.view==='now'||S.view==='nowCheck')&&Array.isArray(S.now&&S.now.qui7))return 'ce';
+ if(S.view==='swipe'||S.view==='replaceSwipe'){const ph=S.phases&&S.phases[S.phaseIndex];if(ph&&ph.slot==='mid')return 'midi';if(ph&&ph.slot==='eve')return 'soir'}return null};
+function surSlot(s,fn){const o=S._slot7;S._slot7=s;try{return fn()}finally{S._slot7=o}}
+root.surSlot7=surSlot;
+/* nombre de personnes par repas, d'après « qui mange » */
+if(typeof root.startWeek==='function'){const sw0=root.startWeek;root.startWeek=function(){try{if(P().mode7){const L=(P().membres||[]).filter(m=>m&&m.present!==false);S.week.midPeople=1+L.filter(m=>!(m.qui7&&m.qui7.midi===false)).length;S.week.evePeople=1+L.filter(m=>!(m.qui7&&m.qui7.soir===false)).length}}catch(e){}return sw0.apply(this,arguments)}}
+/* « Je ne sais pas » pour les allergies : rappel sur chaque plat, pour les personnes à table */
+function nspTable(){const G=gens(),s=root.slot7();return G.filter((m,i)=>m.alSt==='nsp'&&(i===0||!s||(s==='ce'?(S.now.qui7||[]).includes(i):!(m.qui7&&m.qui7[s]===false))))}
+function nspHtml(){const L=nspTable();return L.length?`<p class="bwarn small p7-nsp" role="note">🏷️ Allergies de ${L.map(m=>esc(m.nom)).join(', ')} non précisées : vérifie les étiquettes, les sauces et les traces. <button class="linkbtn" data-go="profile">Préciser</button></p>`:''}
+root.nspHtml7=nspHtml;
+if(typeof root.safetyBox==='function'){const sb0=root.safetyBox;root.safetyBox=function(r){return nspHtml()+sb0.apply(this,arguments)}}
+{const sw1=root.swipe;if(typeof sw1==='function')root.swipe=function(){const h=sw1.apply(this,arguments);try{return P().mode7?nspHtml()+h:h}catch(e){return h}}}
+/* ce soir : l'envie oriente les 3 idées */
+if(typeof root.nEvaluate==='function'){const ne0=root.nEvaluate;root.nEvaluate=function(r){const e=ne0.apply(this,arguments);const m=S.now&&S.now.envie7;if(!m||!e||e.score<=-999)return e;
+ const t=(typeof norm==='function'?norm:x=>String(x).toLowerCase())(r[1]+' '+(r[3]||'')),kc=Number(r[7])||0,min=Number(r[2])||0;let b=0;
+ if(m==='leger')b+=kc&&kc<520?30:kc>700?-35:0,b+=/salade|vapeur|leger|bowl|soupe|grill/.test(t)?15:0,b-=/gratin|frit|creme|fromage|lasagne|tartiflette|burger/.test(t)?25:0;
+ if(m==='gourmand')b+=/gratin|burger|fromage|creme|lasagne|tartiflette|frit|pizza|raclette|carbonara/.test(t)?35:0,b+=kc>650?10:0;
+ if(m==='rapide')b+=min<=20?30:min>30?-40:0;
+ if(m==='reconfort')b+=/mijot|soupe|potage|velout|gratin|puree|parmentier|blanquette|curry|risotto|ragout|chili|hachis|lasagne|bourguignon|carbonnade|pot-au-feu|tajine|cassoulet|stoemp|waterzooi/.test(t)?45:/pates|riz/.test(t)?8:0;
+ return {...e,score:e.score+b}}}
+if(typeof root.now==='function'){const now0=root.now;root.now=function(){let h=now0.apply(this,arguments);const m=S.now&&S.now.envie7;if(!P().mode7)return h;try{
+ if(m&&S.now.step==='results'){const lab={leger:'légère',gourmand:'gourmande',rapide:'rapide',reconfort:'réconfort'}[m]||m;h=h.replace(/Avec ce que tu as : voici mes/,`Pour une envie ${lab}, voici mes`).replace(/ · il te manque [^<]*/g,'')}
+ if(Array.isArray(S.now.qui7))h=nspHtml()+h}catch(e){}return h}}
+if(typeof root.nowResults==='function'){const nr0=root.nowResults;root.nowResults=function(){const L=nr0.apply(this,arguments);if(!(S.now&&S.now.envie7))return L;return L.slice().sort((a,b)=>b.e.score-a.e.score)}}
 /* ---------- premier lancement : le nouveau parcours remplace l'ancienne présentation ---------- */
 let neuf=false;try{neuf=localStorage.getItem(K+'onboarded')!=='true'}catch(e){}
 if(neuf&&S.view==='daily'){S.view='accueil7';S.a7={step:'mode',mode:null,edit:null}}
@@ -89,7 +134,7 @@ root.document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target
  if(D.p7edit!==undefined){A.edit=Number(D.p7edit);A.brouillon=null;return fin()}
  if(D.p7del!==undefined){const i=Number(D.p7del);if(i>0){P().membres.splice(i-1,1);root.save&&root.save()}return fin()}
  if(D.p7add!==undefined){A.edit=gens().length;A.brouillon={nom:'',age:'adulte',alSt:null,allergies:[],saSt:null,sante:[],prot:true};return fin()}
- if(!m&&!('p7fin' in D))return;
+ if(!m&&!('p7fin' in D)&&!D.p7qui&&D.p7ce===undefined&&!D.p7envie&&D.p7lancer===undefined)return;
  if(D.p7age){m.age=D.p7age;return fin()}
  if(D.p7alst){m.alSt=D.p7alst;if(m.alSt!=='oui')m.allergies=[];return fin()}
  if(D.p7al){const i=m.allergies.indexOf(D.p7al);i<0?m.allergies.push(D.p7al):m.allergies.splice(i,1);return fin()}
@@ -99,7 +144,11 @@ root.document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target
  if(D.p7protoff!==undefined){S.a7avert=A.edit;return fin()}
  if(D.p7proton!==undefined){m.prot=true;return fin()}
  if(D.p7ok!==undefined){if(!complet(m))return fin();m.nom=String(m.nom||'').trim()||(A.edit?'Personne '+(A.edit+1):'Moi');ecrire(A.edit,m);A.edit=null;A.brouillon=null;return fin()}
- if(D.p7fin!==undefined){if(!gens().every(complet))return fin();ev.preventDefault();ev.stopImmediatePropagation();lancer(A.mode||'semaine');return}
+ if(D.p7fin!==undefined){if(!gens().every(complet))return fin();appliquer();if(A.mode==='soir'){A.step='soir';if(!Array.isArray(S.now.qui7))S.now.qui7=gens().map((_,i)=>i);return fin()}if(gens().length>1){A.step='qui';return fin()}ev.preventDefault();ev.stopImmediatePropagation();lancer(A.mode||'semaine');return}
+ if(D.p7qui){const[i,k]=D.p7qui.split('|').map(x=>isNaN(x)?x:Number(x));const L=P().membres;if(i>0&&L[i-1]){const q=L[i-1].qui7||(L[i-1].qui7={midi:true,soir:true});q[k]=!(q[k]!==false);root.save&&root.save()}return fin()}
+ if(D.p7ce!==undefined){const i=Number(D.p7ce),q=S.now.qui7||(S.now.qui7=[0]);const j=q.indexOf(i);if(j<0)q.push(i);else if(q.length>1)q.splice(j,1);return fin()}
+ if(D.p7envie){ev.preventDefault();ev.stopImmediatePropagation();lancerSoir(D.p7envie);return}
+ if(D.p7lancer!==undefined){ev.preventDefault();ev.stopImmediatePropagation();lancer(A.mode||'semaine');return}
 },true);
 root.document.addEventListener('input',ev=>{const t=ev.target;if(t&&t.dataset&&t.dataset.p7nom!==undefined&&S.a7&&S.a7.brouillon)S.a7.brouillon.nom=t.value},true);
 })(window);

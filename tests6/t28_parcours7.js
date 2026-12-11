@@ -23,7 +23,7 @@ const H=()=>app.innerHTML;
  clic({p7add:''});tape('Tom');clic({p7age:'enfant'});clic({p7alst:'oui'});ok(/Réponds aux deux questions/.test(T(H())),'« Oui » sans allergie choisie : on ne peut pas valider');
  clic({p7al:'arachides'});clic({p7sast:'non'});clic({p7ok:''});
  clic({p7add:''});tape('Mamie');clic({p7alst:'nsp'});clic({p7sast:'non'});clic({p7ok:''});ok(/je ne sais pas encore/.test(T(H())),'« Je ne sais pas » est affiché comme tel');
- clic({p7fin:''});
+ clic({p7fin:''});clic({p7lancer:''});
  const P=JSON.parse(R("JSON.stringify({v:state.view,people:state.profile.people,kids:state.profile.kids,sens:state.profile.sensible,prot:state.profile.grossProt,cond:(state.profile.health&&state.profile.health.conditions||[]).map(c=>c.conditionId),onb:localStorage.getItem(K+'onboarded'),mode:state.profile.mode7})"));
  ok(P.people===4&&P.kids.enfant===1,'4 personnes dont 1 enfant (portions)');
  ok(P.sens.includes('enceinte')&&P.sens.includes('enfants'),'sécurité : « enceinte » et « enfants » actifs');
@@ -35,4 +35,29 @@ const H=()=>app.innerHTML;
  ok(!R("allergyHit(['','Gratin',40,'','pommes de terre;800;g;E|emmental râpé;100;g;E',''])"),'fromage râpé : pas exclu (conseil « râpe toi-même »)');
  clic({g7off:'1'});ok(R("state.profile.grossProt")===false&&!R("allergyHit(['','Tartiflette',40,'','reblochon;450;g;E',''])"),'protection désactivée (après avertissement) : le plat revient, avec ses conseils');
  R("state.profile.grossProt=true");
+ /* 7.1 : qui mange à chaque repas, ce soir, rappel étiquettes */
+ R("localStorage.removeItem(K+'onboarded');state.profile.membres=[];state.profile.sensible=[];state.profile.health=undefined;delete state.profile.mode7;delete state.profile.alSt7;delete state.profile.saSt7;delete state.profile.sante7;state.profile.grossProt=true;state.view='accueil7';state.a7={step:'mode',mode:null,edit:null};render()");
+ clic({p7mode:'semaine'});clic({p7diet:'omnivore'});clic({p7go:'famille'});clic({p7alst:'aucune'});clic({p7sast:'non'});clic({p7ok:''});
+ clic({p7add:''});tape('Sarah');clic({p7alst:'aucune'});clic({p7sast:'oui'});clic({p7sante:'enceinte'});clic({p7ok:''});
+ clic({p7add:''});tape('Tom');clic({p7age:'enfant'});clic({p7alst:'oui'});clic({p7al:'arachides'});clic({p7sast:'non'});clic({p7ok:''});
+ clic({p7fin:''});ok(/Qui mange à chaque repas/.test(T(H())),'semaine à plusieurs : « qui mange à chaque repas ? »');
+ clic({p7qui:'1|midi'});clic({p7qui:'2|midi'});ok(/Le midi : 1 personne · Rien que toi/.test(T(H())),'midi : seul → « rien que toi, sans restriction »');
+ clic({p7lancer:''});
+ ok(R("surSlot7('midi',()=>!allergyHit(['','Satay',30,'','beurre de cacahuète;100;g;E','']))"),'le midi (Tom absent) : le satay est possible');
+ ok(R("surSlot7('soir',()=>allergyHit(['','Satay',30,'','beurre de cacahuète;100;g;E','']))"),'le soir (Tom à table) : satay exclu');
+ ok(R("surSlot7('midi',()=>!allergyHit(['','Tartiflette',40,'','reblochon;450;g;E','']))")&&R("surSlot7('soir',()=>allergyHit(['','Tartiflette',40,'','reblochon;450;g;E','']))"),'grossesse : protection seulement aux repas où Sarah mange');
+ ok(R("allergyHit(['','Satay',30,'','beurre de cacahuète;100;g;E',''])"),'hors d’un repas précis (planning, courses) : tout le monde compte');
+ const sat=R("state.recipes.findIndex(r=>r&&/cacahu|arachide/.test(norm(r[4])))");
+ if(sat>=0){R(`state.planner={'0-0':${sat}};state.view='shopping';render()`);ok(!/Attention allergie/.test(T(app.innerHTML)),'courses : plat à l’arachide le midi (Tom absent) → pas d’alerte');
+  R(`state.planner={'0-1':${sat}};render()`);ok(/Attention allergie/.test(T(app.innerHTML)),'courses : le même plat le soir (Tom à table) → alerte');R("state.planner={};state.view='home'")}
+ R("startWeek()");ok(R("state.week.midPeople")===1&&R("state.week.evePeople")===3,'portions : 1 personne le midi, 3 le soir');
+ /* ce soir */
+ R("localStorage.removeItem(K+'onboarded');state.profile.membres=[];delete state.profile.mode7;delete state.profile.alSt7;delete state.profile.saSt7;delete state.profile.sante7;state.now.qui7=undefined;state.view='accueil7';state.a7={step:'mode',mode:null,edit:null};render()");
+ clic({p7mode:'soir'});clic({p7diet:'omnivore'});clic({p7go:'famille'});clic({p7alst:'aucune'});clic({p7sast:'non'});clic({p7ok:''});
+ clic({p7add:''});tape('Mamie');clic({p7alst:'nsp'});clic({p7sast:'non'});clic({p7ok:''});clic({p7fin:''});
+ ok(/Qui mange ce soir/.test(T(H()))&&/Tu as envie de quoi/.test(T(H()))&&/Avec ce que j’ai dans le frigo/.test(T(H())),'ce soir : qui mange + envies + « avec ce que j’ai au frigo »');
+ clic({p7envie:'reconfort'});ok(R("state.view")==='now'&&R("state.now.step")==='results'&&R("nowResults().length")>=3,'envie « réconfort » → 3 idées tout de suite');
+ ok(/Pour une envie réconfort/.test(T(H()))&&!/il te manque/.test(T(H())),'résultats : « Pour une envie réconfort », sans « il te manque »');
+ ok(/Allergies de Mamie non précisées : vérifie les étiquettes/.test(T(H())),'« je ne sais pas » : rappel « vérifie les étiquettes »');
+ const id=R("nowResults()[0].i");ok(/vérifie les étiquettes/.test(T(R(`safetyBox(state.recipes[${id}])`))),'le rappel apparaît aussi sur la recette');
  ok(!ERR.length,'aucune erreur JS'+(ERR.length?' : '+ERR[0]:''));process.exit(process.exitCode||0)})();

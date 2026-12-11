@@ -9,7 +9,11 @@
 if(typeof state==='undefined')return;
 const S=state,P=()=>S.profile;
 const membres=()=>Array.isArray(P().membres)?P().membres:(P().membres=[]);
-const presents=()=>membres().filter(m=>m&&m.present!==false&&m.nom);
+/* 7.1 : « qui mange à ce repas » — pendant le swipe du midi, seuls ceux qui mangent le midi comptent (et pareil le soir, ou ce soir).
+   Hors d'un repas précis (planning, courses…), tout le monde compte : c'est le plus prudent. */
+function mangeIci(m,i){const s=typeof root.slot7==='function'?root.slot7():null;if(!s)return true;if(s==='ce'){const q=S.now&&S.now.qui7;return !Array.isArray(q)||q.includes(i+1)}const q=m.qui7;return !q||q[s]!==false}
+const presents=()=>membres().filter((m,i)=>m&&m.present!==false&&m.nom&&mangeIci(m,i));
+root.presentsFamille=presents;
 const liste=v=>Array.isArray(v)?v:String(v||'').split(',').map(x=>x.trim()).filter(Boolean);
 const CLE={loved:'aime',disliked:'aimePas',allergies:'allergies'};
 function eff(k){const own=liste(P()[k]),f=CLE[k];if(!f)return own;const out=own.slice();for(const m of presents())for(const x of liste(m[f]))if(!out.some(y=>norm(y)===norm(x)))out.push(x);return out}
