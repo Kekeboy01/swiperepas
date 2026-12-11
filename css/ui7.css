@@ -139,7 +139,7 @@ body::before,body::after{opacity:.35}
 .swr7.non{width:64px;height:64px;border:1px solid #E9DCC3;background:#fff;color:#5E6B62}
 .swr7.info{width:48px;height:48px;border:1px solid #E9DCC3;background:#fff;color:#293A32}
 .swr7.oui{width:64px;height:64px;border:0;background:#A92F55;color:#fff;box-shadow:0 6px 16px rgba(169,47,85,.3)}
-.swx7{text-align:center;margin:4px 0 12px}
+.swx7{text-align:center;margin:4px 0 12px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
 .sw7 .swipe-visual{height:auto!important;max-height:none!important;aspect-ratio:auto!important}
 .sw7 .swipe-visual img{aspect-ratio:1/0.82!important;max-height:46vh}
 /* 6.5.2 liste de courses : lignes simples (case · nom · quantité), modifiables en touchant */
