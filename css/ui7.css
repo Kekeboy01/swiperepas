@@ -182,3 +182,6 @@ body::before,body::after{opacity:.35}
 .vit-c figcaption b{font-size:15px}.vit-c figcaption span{color:#5E6B62}
 .vit-aide{margin:0 0 10px!important}
 @media(min-width:720px){.vit-c{flex-basis:31%}}
+
+/* 6.19.3 : vider un jour / la semaine, discret */
+.vide6{text-align:center;margin:.6rem 0 0;color:#7A6F66}.vide6 .linkbtn{font-size:13px;color:#7A6F66;min-height:44px}.vide6.bwarn{text-align:left}

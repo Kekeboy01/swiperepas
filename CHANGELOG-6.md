@@ -104,7 +104,9 @@ Demandé par Jérémy : « la listeria doit être considérée comme un risque d
 - Chaque recette concernée explique quoi faire : quel fromage prendre à la place, râper soi-même, acheter les crevettes crues, enlever la croûte, bien réchauffer les restes et ne pas les garder plus de 3 jours.
 - Le bloc « Femme enceinte » l'annonce : « Vigilance listeria : déjà active ».
 - Source : Santé publique France (sante.fr).
-- 7 vérifications ajoutées à t27. Cache `swipe-repas-7293-beta`.
+- **Planning** : sous les boutons, deux liens discrets, « 🗑️ Vider ce jour » et « 🗑️ Vider la semaine ». Une confirmation est demandée avant (« Vider le lundi ? 3 repas seront retirés »), et « ↩️ Annuler » est proposé après.
+- **Budget des courses arrondi au-dessus** : à la dizaine (112 € → 120 €), et à 5 € près sous 60 € (43 € → 45 €). Le texte devient « Budget à prévoir : 120 € environ ».
+- 16 vérifications ajoutées à t27. Cache `swipe-repas-7293-beta`.
 
 ## 6.19.2 (11/12/2026) — foyer plus simple, reflux proposé
 

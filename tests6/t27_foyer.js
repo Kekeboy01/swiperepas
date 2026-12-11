@@ -27,4 +27,16 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  const s1=R(`SRGout.score(${rec})`);R("state.profile.sensible=[];save()");const s0=R(`SRGout.score(${rec})`);
  ok(s1<s0-1,'le plat à risque recule nettement quand une femme enceinte est cochée ('+s0.toFixed(2)+' → '+s1.toFixed(2)+')');
  ok(R(`listeriaItems(${rec}).length`)===0,'sans grossesse : aucune alerte listeria');
+ /* 6.19.3 : budget arrondi au-dessus */
+ ok(R('budgetArrondi(112)')===120&&R('budgetArrondi(120)')===120&&R('budgetArrondi(61)')===70&&R('budgetArrondi(43)')===45&&R('budgetArrondi(55.2)')===60&&R('budgetArrondi(12)')===15,'budget : 112 → 120 €, 61 → 70 €, 43 → 45 €, 12 → 15 €');
+ /* 6.19.3 : vider un jour ou la semaine, avec vérification et annulation */
+ R("state.wk=0;state.planner={'0-1':state.recipes.findIndex(r=>r&&r[1]),'0-0':5,'2-1':7};state.view='planning';state.dayIdx=0;state.videAsk=null;state.videUndo=null;save();render()");
+ ok(/Vider ce jour/.test(T(H()))&&/Vider la semaine/.test(T(H())),'planning : boutons discrets « Vider ce jour » et « Vider la semaine »');
+ await click({'data-videask':'0'});ok(/Vider le lundi \?/.test(T(H()))&&Object.keys(R('state.planner')).length===3,'« Vider ce jour » demande d’abord une confirmation (rien n’est supprimé)');
+ await click({'data-videno':''});ok(Object.keys(R('state.planner')).length===3,'« Non, garder » : rien ne change');
+ await click({'data-videask':'0'});await click({'data-videok':'0'});ok(JSON.stringify(Object.keys(R('state.planner')))==='["2-1"]','« Oui, vider » : seul le lundi est vidé');
+ await click({'data-videundo':''});ok(Object.keys(R('state.planner')).length===3,'« Annuler » remet le lundi');
+ await click({'data-videask':'semaine'});ok(/Vider toute la semaine \?/.test(T(H()))&&/3 repas/.test(T(H())),'« Vider la semaine » : confirmation avec le nombre de repas');
+ await click({'data-videok':'semaine'});ok(Object.keys(R('state.planner')).length===0,'semaine vidée');
+ await click({'data-videundo':''});ok(Object.keys(R('state.planner')).length===3,'« Annuler » remet toute la semaine');
  ok(!ERR.length,'aucune erreur JS'+(ERR.length?' : '+ERR[0]:''));process.exit(process.exitCode||0)})();

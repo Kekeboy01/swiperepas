@@ -16,7 +16,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  const can=rows.filter(x=>/cannelle/.test(x[0]));console.log('    lignes :',rows.length,JSON.stringify(rows.slice(0,40)));console.log('    cannelle :',JSON.stringify(can),'| céleri :',JSON.stringify(rows.filter(x=>/celeri/.test(x[0]))));
  ok(can.length===1,'cannelle (pincée + cuillère) : une seule ligne');ok(!rows.some(x=>!isFinite(x[1])&&x[1]!==''),'aucune quantité infinie dans la liste');
  /* 4. coût estimé */
- R("state.view='shopping';render()");const h=T(H());const m=h.match(/Coût estimé des repas : ≈ [\d,]+ €[^.]*?par personne et par repas/);console.log('   ',m&&m[0]);
+ R("state.view='shopping';render()");const h=T(H());const m=h.match(/Budget à prévoir : \d+ € environ[^.]*?par personne et par repas/);console.log('   ',m&&m[0]);
  ok(!!m,'la liste de courses affiche le coût estimé et le prix par personne et par repas');
  /* 5. soupes du midi avec la séance de prep (préparation des soirs) */
  R("state.week.potageMid=2;state.week.potage=0;state.planner={};const F=prepFamilles();state.prep={repas:'eve',jour:'dim',bases:F.slice(0,1).map(f=>f.id).join(','),choix:'',done:false,soupe:true};prepRemplir()");
