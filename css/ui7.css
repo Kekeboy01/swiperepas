@@ -198,3 +198,5 @@ body::before,body::after{opacity:.35}
 .p7-prot{display:flex;flex-direction:column;gap:4px;background:#EEF5F0;border:1px solid #2F7054;border-radius:14px;padding:10px 12px;font-size:14px}.p7-prot b{color:#2F7054}
 .p7-prot.off{background:#fff;border-color:#A92F55}.p7-prot.off b{color:#A92F55}
 .p7 [disabled]{opacity:.5;cursor:not-allowed}
+
+.p7-invite{border:2px solid #2F7054!important;background:#EEF5F0!important;margin-bottom:12px}

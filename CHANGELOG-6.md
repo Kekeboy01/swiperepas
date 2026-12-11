@@ -96,6 +96,21 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 7.1.0 — étape 2 (11/12/2026) — qui mange à chaque repas, « ce soir » par envie, rappel étiquettes
+
+- **Qui mange à chaque repas** (semaine et meal prep, dès qu'on est plusieurs) :
+  - chaque personne coche « Le midi » et/ou « Le soir », avec un résumé par repas (« Le midi : 1 personne · Rien que toi, sans restriction ») ;
+  - pendant le swipe du midi, seules les personnes qui mangent le midi comptent (allergies, grossesse) ; pareil le soir ;
+  - les portions suivent : 1 personne le midi, 3 le soir… ;
+  - hors d'un repas précis (planning, courses), tout le monde compte : c'est le plus prudent.
+  - Liste de courses : chaque plat est vérifié pour les personnes à table à SON repas, et la ligne est surlignée avec le même contrôle. Corrige au passage un ancien défaut : l'alerte ne se déclenchait pas quand seuls les membres de la famille avaient des allergies.
+- **Que manger ce soir** : « Qui mange ce soir ? », puis « Tu as envie de quoi ? » (Léger, Gourmand, Rapide, Réconfort) → 3 idées tout de suite. Ou bien la carte « Avec ce que j'ai dans le frigo » → « Je cuisine maintenant ».
+- **Allergies « Je ne sais pas »** : rappel « vérifie les étiquettes, les sauces et les traces » sur le swipe, les idées du soir et chaque recette, pour les personnes à table. Un bouton « Préciser » mène au Profil.
+- **Vitrine** : retirée de l'écran d'accueil (doublon). Les 3 captures sont maintenant dans le texte que Google lit avant le chargement de l'app, avec une description pour chacune, et dans les données structurées (`screenshot`).
+- **Premiers plats d'un nouveau profil** : tant que Daily a vu moins de 15 réponses, les premières cartes sont des classiques populaires (pizza, poulet teriyaki, curry de pois chiches, omelette, croque-monsieur, pâtes au saumon…), avec une protéine différente à chaque fois. Chaque oui ou non apprend ainsi un maximum au moteur. Régime, allergies et famille s'appliquent avant.
+- **Après le swipe**, sur le planning, une seule fois et seulement si le profil est encore léger : Daily invite à compléter le profil (niveau, matériel, temps, plats préférés), en expliquant que **le moteur s'en sert à chaque proposition**. Boutons « Compléter mon profil (1 min) » / « Plus tard ».
+- 17 vérifications ajoutées à t28. Cache `swipe-repas-7311-beta`.
+
 ## 7.0.0 — étape 1 (11/12/2026) — nouveau parcours : choix du mode, « Ta famille », protection grossesse
 
 Parcours validé par Jérémy (doc projet 32), après relecture par deux IA.

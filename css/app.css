@@ -57,3 +57,6 @@ body.accord-ouvert .install-pwa{display:none!important}
 /* 6.18.1 : avertissement santé bloquant */
 .avt-fond{position:fixed;inset:0;z-index:100000;background:rgba(41,35,31,.6);display:flex;align-items:center;justify-content:center;padding:16px}.avt-carte{background:#FFF8F1;color:#29231F;max-width:520px;width:100%;max-height:calc(100vh - 32px);overflow:auto;border-radius:18px;padding:20px 20px 16px;box-shadow:0 10px 40px rgba(0,0,0,.3)}.avt-carte h2{margin:0 0 .6rem}.avt-carte ul{padding-left:1.1rem;margin:.4rem 0 .8rem}.avt-carte li{margin:.35rem 0;line-height:1.4}.avt-carte .btn{min-height:48px;margin-top:.4rem}body.avt-ouvert{overflow:hidden}body.avt-ouvert .dl-fab,body.avt-ouvert .assistant-fab,body.avt-ouvert .accord7{display:none!important}
 
+
+/* 7.1 : vitrine dans le texte lu par Google (avant le chargement de l'app) */
+.seo-vitrine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.seo-vitrine figure{margin:0}.seo-vitrine img{width:100%;height:auto;border-radius:10px;border:1px solid #E9DCC3}.seo-vitrine figcaption{font-size:12px;color:#5E6B62;margin-top:4px}
