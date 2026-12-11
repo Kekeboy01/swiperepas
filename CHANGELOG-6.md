@@ -96,6 +96,14 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 7.1.1 (11/12/2026) — « ce soir » : courses ou placard, et on swipe
+
+- « Que manger ce soir », après « qui mange ce soir » : **🛒 Je vais faire les courses** ou **🥕 Avec ce que j’ai (frigo, placard)**.
+- Courses : l’envie (léger, gourmand, rapide, réconfort) lance un **swipe pour 1 repas**, aux portions des personnes à table. Ce que la personne n’aime pas, les allergies, la grossesse et les goûts appris s’appliquent comme pour la semaine ; chaque oui/non nourrit le moteur. Le plat choisi va ce soir au planning et on arrive sur la liste de courses (un plat déjà prévu ce soir est remplacé, la notification le dit).
+- Premières cartes d’un nouveau profil : des plats qui changent de l’ordinaire, choisis à la main pour chaque envie (smash burger, tikka masala, flammekueche, tacos, pad thaï, bo bun, dahl…). Plus de « poulet compote frites » en tête. Les plats de plus de 75 min (30 min pour « rapide ») passent en fin de paquet.
+- Avec ce que j’ai : inchangé (viande, féculent, légumes → 3 idées).
+- Swipe : « Favori » et « Ajouter les ingrédients aux courses » ne sont plus collés ; le second disparaît dans « ce soir » (le oui le fait déjà).
+
 ## 7.1.0 — étape 2 (11/12/2026) — qui mange à chaque repas, « ce soir » par envie, rappel étiquettes
 
 - **Qui mange à chaque repas** (semaine et meal prep, dès qu'on est plusieurs) :

@@ -72,15 +72,41 @@ function ecranQui(){const G=gens();return `<div class="p7">${dsay('Qui mange à 
  <div class="panel"><p class="small"><b>Le midi :</b> ${resumeSlot('midi')}</p><p class="small"><b>Le soir :</b> ${resumeSlot('soir')}</p></div>
  <div class="actions dnav"><button class="btn secondary" data-p7go="famille">← Retour</button><button class="btn" data-p7lancer>On y va</button></div></div>`}
 const MOODS=[['leger','Léger'],['gourmand','Gourmand'],['rapide','Rapide (20 min)'],['reconfort','Réconfort']];
-function ecranSoir(){const G=gens(),q=S.now.qui7||[0];return `<div class="p7">${dsay('Qui mange ce soir ?')}
+function ecranSoir(){const G=gens(),q=S.now.qui7||[0],via=S.a7.via;return `<div class="p7">${dsay('Qui mange ce soir ?')}
  <div class="chips">${G.map((m,i)=>`<button class="chip ${q.includes(i)?'on':''}" data-p7ce="${i}" aria-pressed="${q.includes(i)}">${esc(m.nom)}</button>`).join('')}</div><p class="small">${resumeSlot('ce')}</p>
- ${dsay('Tu as envie de quoi ?')}<div class="chips n-big">${MOODS.map(([k,l])=>`<button class="chip" data-p7envie="${k}">${l}</button>`).join('')}</div>
- <button class="p7-mode" data-p7envie="frigo"><b>Avec ce que j’ai dans le frigo</b><span>Dis-moi ta viande, ton féculent, tes légumes : je trouve 3 idées.</span></button>
+ ${dsay('Tu fais comment ce soir ?')}
+ <button class="p7-mode ${via==='courses'?'on':''}" data-p7via="courses" aria-pressed="${via==='courses'}"><b>🛒 Je vais faire les courses</b><span>Tu swipes des idées selon tes goûts. Le plat choisi part dans ta liste de courses.</span></button>
+ <button class="p7-mode" data-p7envie="frigo"><b>🥕 Avec ce que j’ai (frigo, placard)</b><span>Dis-moi ta viande, ton féculent, tes légumes : je trouve 3 idées.</span></button>
+ ${via==='courses'?`${dsay('Tu as envie de quoi ?','Je te montre des plats qui changent de l’ordinaire. Oui ou non : chaque réponse m’apprend tes goûts.')}<div class="chips n-big">${MOODS.map(([k,l])=>`<button class="chip" data-p7envie="${k}">${l}</button>`).join('')}</div>`:''}
  <div class="actions dnav"><button class="btn secondary" data-p7go="famille">← Retour</button></div></div>`}
+/* 7.1.1 : « je vais faire les courses » = on swipe (goûts + envie), 1 repas pour les personnes à table ; le plat choisi va ce soir au planning, donc dans la liste de courses */
+const VITRINE={
+ gourmand:['Smash burger, oignons et cornichons','Poulet tikka masala, riz','Flammekueche (tarte flambée), salade','Tacos de bœuf, crudités et sauce yaourt','Pad thaï au poulet','Burger raclette et pommes de terre au four','Moules marinières et frites','Burger merguez, poivrons grillés et feta','Risotto aux champignons','Pizza chorizo et poivrons','Tartiflette','Bœuf Stroganoff, riz','Vol-au-vent maison et frites'],
+ leger:['Bowl de riz au saumon, avocat et concombre','Bo bun au bœuf et vermicelles de riz','Buddha bowl aux pois chiches rôtis et houmous','Dorade en papillote au gingembre, riz','Nouilles froides au poulet et sésame','Salade grecque à la feta, pain','Wok de dinde au gingembre et nouilles','Sardines grillées, salade de tomates et pommes de terre tièdes','Salade César au poulet','Wraps falafels, houmous et crudités','Salade thaïe de vermicelles au bœuf'],
+ rapide:['Yakisoba au poulet et chou','Quesadillas aux haricots rouges et maïs','Nouilles curry coco aux crevettes','Pâtes à la carbonara','Fajitas au poulet et aux poivrons','Wraps falafels, houmous et crudités','Wok de bœuf aux poivrons et riz','Salade grecque à la feta, pain','Quesadillas au thon et tomates','Croque-monsieur','Wok de saumon au brocoli et aux courgettes, sauce soja-miel, riz'],
+ reconfort:['Poulet tikka masala, riz','Dahl de lentilles corail au potiron, riz','Tajine de poulet aux carottes, semoule','Chili con carne et riz','Boulets sauce liégeoise maison et frites','Risotto au potiron et parmesan','Hachis parmentier maison','Bœuf Stroganoff, riz','Vol-au-vent maison et frites','Lasagnes à la bolognaise']};
+root.VITRINE7=VITRINE;
+function aujourdhui(){let s='';try{s=JSON.parse(localStorage.getItem('sr517_weekStart')||'""')}catch(e){}const t=new Date();t.setHours(12,0,0,0);
+ if(s){const d=Math.round((t-new Date(s+'T12:00:00'))/864e5);if(d>=0&&d<7)return d}return (t.getDay()+6)%7}
+function soirCourses(envie){const q=S.now.qui7||[0],key=aujourdhui()+'-1';
+ Object.assign(S.now,{people:q.length,qui7:q,envie7:envie});S._soir7={key,envie,avant:S.planner[key]};
+ S._slotSaved=S.saved.length+1;S.slotTarget=key;S.phases=[{label:'🌙 Ce soir · '+q.length+(q.length>1?' personnes':' personne'),slot:'eve',type:'meal',count:1,people:q.length}];S._soir7.ph=S.phases;S.phaseIndex=0;S.rep=1;
+ root.loadPhase();root.scrollTo&&root.scrollTo(0,0)}
+/* le swipe « ce soir » n'est actif que tant que ses propres étapes sont en cours (si on part ailleurs puis qu'on lance une semaine, il ne s'applique plus) */
+function soirActif(){const c=S._soir7;if(c&&c.ph!==S.phases){S._soir7=null;return null}return c}
 function lancerSoir(envie){const q=S.now.qui7||[0];try{localStorage.setItem(K+'onboarded','true')}catch(e){}P().mode7='soir';root.save&&root.save();S.a7=null;
+ if(envie!=='frigo'&&typeof root.loadPhase==='function')return soirCourses(envie);
  Object.assign(S.now,{people:q.length,qui7:q,envie7:envie==='frigo'?null:envie});
  if(envie==='frigo')Object.assign(S.now,{step:'protein'});else Object.assign(S.now,{step:'results',protein:'',form:'',qty:'',starches:[],vegetables:[],noMeat:false,time:envie==='rapide'?20:0});
  S.view='now';root.render();root.scrollTo&&root.scrollTo(0,0)}
+/* fin du swipe « ce soir » : le plat va au planning de ce soir (pour les personnes à table) et on ouvre la liste de courses */
+if(typeof root.loadPhase==='function'){const lp0=root.loadPhase;root.loadPhase=function(){const c=soirActif();if(!c||S.phases[S.phaseIndex])return lp0.apply(this,arguments);
+ const n0=S.saved.length,ok=n0>=S._slotSaved;S._soir7=null;S.now.envie7=null;
+ if(!ok){S.slotTarget=null;S.view='accueil7';S.a7={step:'soir',mode:'soir',via:'courses'};return root.render()}
+ const last=S.saved[n0-1],r=S.recipes[last.id],av=c.avant!=null&&c.avant!==last.id?S.recipes[c.avant]:null;
+ S.planner[c.key]=last.id;if(S.plannerPeople)S.plannerPeople[c.key]=last.people;S.slotTarget=null;S.saved.pop();root.save&&root.save();
+ S.view='shopping';root.render();root.scrollTo&&root.scrollTo(0,0);
+ root.toast&&root.toast(av?'🌙 Nouveau plat pour ce soir (l’ancien est remplacé). Tout est dans ta liste.':'🌙 C’est noté pour ce soir ! Tout est dans ta liste.')}}
 function accueil7(){const st=S.a7.step;const body=st==='regime'?ecranRegime():st==='famille'?ecranFamille():st==='qui'?ecranQui():st==='soir'?ecranSoir():ecranMode();return body+(S.a7avert!=null?avertHtml():'')}
 root.accueil7=accueil7;
 /* ---------- lancer le mode choisi ---------- */
@@ -94,7 +120,24 @@ root.lancerMode7=lancer;
    Tant que Daily a vu moins de 15 réponses, les 8 premières cartes sont des classiques aimés de la plupart des gens (popularité),
    tous différents (une protéine et une cuisine à chaque fois) : chaque oui/non apprend un maximum au moteur. Le régime, les allergies
    et la famille sont déjà appliqués (le jeu de cartes est filtré avant). */
-if(typeof root.phasePool==='function'){const pp0=root.phasePool;root.phasePool=function(ph){const a=pp0.apply(this,arguments);try{
+function envieBonus(r,m){const t=(typeof norm==='function'?norm:x=>String(x).toLowerCase())(r[1]+' '+(r[3]||'')),kc=Number(r[7])||0,min=Number(r[2])||0;let b=0;
+ if(m==='leger')b+=kc&&kc<520?30:kc>700?-35:0,b+=/salade|vapeur|leger|bowl|soupe|grill|papillote|wok/.test(t)?15:0,b-=/gratin|frit|creme|fromage|lasagne|tartiflette|burger/.test(t)?25:0;
+ if(m==='gourmand')b+=/gratin|burger|fromage|creme|lasagne|tartiflette|frit|pizza|raclette|carbonara|tacos|tikka|flamm|stroganoff/.test(t)?35:0,b+=kc>650?10:0;
+ if(m==='rapide')b+=min<=20?30:min<=25?15:min>30?-40:0;
+ if(m==='reconfort')b+=/mijot|soupe|potage|velout|gratin|puree|parmentier|blanquette|curry|risotto|ragout|chili|hachis|lasagne|bourguignon|carbonnade|pot-au-feu|tajine|cassoulet|stoemp|waterzooi|dahl|liegeoise/.test(t)?45:/pates|riz/.test(t)?8:0;
+ return b}
+root.envieBonus7=envieBonus;
+function poolSoir(a){const c=soirActif(),m=c.envie,G=root.SRGout;
+ const M=G&&G.memoire&&G.memoire(),vus=M?Object.values(M.n||{}).reduce((x,y)=>x+y,0)/3:99;
+ const rang=new Map(a.map((r,i)=>[r,i])),long=r=>Number(r[2])>(m==='rapide'?30:75),seau=r=>{const b=envieBonus(r,m);return b>=30?2:b>0?1:b<0?-1:0};
+ let o=a.slice().sort((x,y)=>(long(x)-long(y))||(seau(y)-seau(x))||(rang.get(x)-rang.get(y)));
+ if(vus<15){const T=new Map(a.map(r=>[r[1],r])),tete=[],P2=new Set(),cle=r=>{const t=(G&&G.traits&&G.traits(r))||[];return t.find(k=>/^p:/.test(k))||'p:?'};
+  for(const ti of VITRINE[m]||[]){const r=T.get(ti);if(!r||tete.length>=8)continue;const p=cle(r);if(P2.has(p)&&p!=='p:?'&&tete.length<5)continue;P2.add(p);tete.push(r)}
+  S.vitrine7=tete.length;o=tete.concat(o.filter(r=>!tete.includes(r)))}
+ return o}
+if(typeof root.phasePool==='function'){const pp0=root.phasePool;root.phasePool=function(ph){
+ if(soirActif()&&ph&&ph.type==='meal'){const w=S.week||{},sv={wish:w.wish,time:w.time};w.wish='';w.time=90;let a;try{a=pp0.apply(this,arguments)}finally{w.wish=sv.wish;w.time=sv.time}/* la répartition « variée sur la semaine » (envies.js) ne sert pas pour un seul repas : on la coupe, les oui/non restent appris */S._envPhase=null;try{return Array.isArray(a)&&a.length?poolSoir(a):a}catch(e){return a}}
+ const a=pp0.apply(this,arguments);try{
  if(!Array.isArray(a)||a.length<12||!ph||ph.type!=='meal'||!root.SRGout)return a;const G=root.SRGout,M=G.memoire&&G.memoire(),vus=M?Object.values(M.n||{}).reduce((x,y)=>x+y,0)/3:99;if(vus>=15)return a;
  const pop=r=>Number(r&&r[11]&&r[11].populaire||0),cle=r=>{const t=G.traits(r)||[];return [t.find(k=>/^p:/.test(k))||'p:?',t.find(k=>/^c:/.test(k))||'c:?']};
  const tri=a.slice().sort((x,y)=>pop(y)-pop(x)),tete=[],P2=new Set(),C2=new Set();
@@ -106,9 +149,10 @@ function inviteProfil(){const p=P();if(!p.mode7||p.invite7Vu||!profilLeger()||!O
  return `<div class="panel p7-invite">${typeof root.dailySay==='function'?root.dailySay('lit','<b>Ta semaine est prête !</b><br>Tu veux des idées encore plus justes la prochaine fois ? Dis-m’en un peu plus dans ton profil : ton niveau en cuisine, ton matériel, le temps que tu as, ce que tu adores. <b>Le moteur s’en sert à chaque proposition</b> : plats faisables avec ton matériel, temps respecté, tes plats préférés plus souvent.'):''}<div class="actions"><button class="btn" data-p7profil>Compléter mon profil (1 min)</button><button class="btn secondary" data-p7plustard>Plus tard</button></div></div>`}
 if(typeof root.planning==='function'){const pl0=root.planning;root.planning=function(){const h=pl0.apply(this,arguments);try{return inviteProfil()+h}catch(e){return h}}}
 root.document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('button');if(!b)return;
+ if(b.dataset.swipeback!==undefined&&S.view==='swipe'&&soirActif()&&!(S.deckIndex>0)){ev.preventDefault();ev.stopImmediatePropagation();S._soir7=null;S.slotTarget=null;S.now.envie7=null;S.view='accueil7';S.a7={step:'soir',mode:'soir',via:'courses'};root.render();return}
  if(b.dataset.p7profil!==undefined||b.dataset.p7plustard!==undefined){ev.preventDefault();ev.stopImmediatePropagation();P().invite7Vu=true;root.save&&root.save();if(b.dataset.p7profil!==undefined){S.view='profile';S.secOpen='repas'}root.render();root.scrollTo&&root.scrollTo(0,0)}},true);
 /* ---------- 7.1 : le repas en cours (pour les contraintes des personnes à table) ---------- */
-root.slot7=function(){if(!P().mode7)return null;if(S._slot7)return S._slot7;if((S.view==='now'||S.view==='nowCheck')&&Array.isArray(S.now&&S.now.qui7))return 'ce';
+root.slot7=function(){if(!P().mode7)return null;if(S._slot7)return S._slot7;if(soirActif()&&(S.view==='swipe'||S.view==='replaceSwipe')&&Array.isArray(S.now&&S.now.qui7))return 'ce';if((S.view==='now'||S.view==='nowCheck')&&Array.isArray(S.now&&S.now.qui7))return 'ce';
  if(S.view==='swipe'||S.view==='replaceSwipe'){const ph=S.phases&&S.phases[S.phaseIndex];if(ph&&ph.slot==='mid')return 'midi';if(ph&&ph.slot==='eve')return 'soir'}return null};
 function surSlot(s,fn){const o=S._slot7;S._slot7=s;try{return fn()}finally{S._slot7=o}}
 root.surSlot7=surSlot;
@@ -121,13 +165,7 @@ root.nspHtml7=nspHtml;
 if(typeof root.safetyBox==='function'){const sb0=root.safetyBox;root.safetyBox=function(r){return nspHtml()+sb0.apply(this,arguments)}}
 {const sw1=root.swipe;if(typeof sw1==='function')root.swipe=function(){const h=sw1.apply(this,arguments);try{return P().mode7?nspHtml()+h:h}catch(e){return h}}}
 /* ce soir : l'envie oriente les 3 idées */
-if(typeof root.nEvaluate==='function'){const ne0=root.nEvaluate;root.nEvaluate=function(r){const e=ne0.apply(this,arguments);const m=S.now&&S.now.envie7;if(!m||!e||e.score<=-999)return e;
- const t=(typeof norm==='function'?norm:x=>String(x).toLowerCase())(r[1]+' '+(r[3]||'')),kc=Number(r[7])||0,min=Number(r[2])||0;let b=0;
- if(m==='leger')b+=kc&&kc<520?30:kc>700?-35:0,b+=/salade|vapeur|leger|bowl|soupe|grill/.test(t)?15:0,b-=/gratin|frit|creme|fromage|lasagne|tartiflette|burger/.test(t)?25:0;
- if(m==='gourmand')b+=/gratin|burger|fromage|creme|lasagne|tartiflette|frit|pizza|raclette|carbonara/.test(t)?35:0,b+=kc>650?10:0;
- if(m==='rapide')b+=min<=20?30:min>30?-40:0;
- if(m==='reconfort')b+=/mijot|soupe|potage|velout|gratin|puree|parmentier|blanquette|curry|risotto|ragout|chili|hachis|lasagne|bourguignon|carbonnade|pot-au-feu|tajine|cassoulet|stoemp|waterzooi/.test(t)?45:/pates|riz/.test(t)?8:0;
- return {...e,score:e.score+b}}}
+if(typeof root.nEvaluate==='function'){const ne0=root.nEvaluate;root.nEvaluate=function(r){const e=ne0.apply(this,arguments);const m=S.now&&S.now.envie7;if(!m||!e||e.score<=-999)return e;return {...e,score:e.score+envieBonus(r,m)}}}
 if(typeof root.now==='function'){const now0=root.now;root.now=function(){let h=now0.apply(this,arguments);const m=S.now&&S.now.envie7;if(!P().mode7)return h;try{
  if(m&&S.now.step==='results'){const lab={leger:'légère',gourmand:'gourmande',rapide:'rapide',reconfort:'réconfort'}[m]||m;h=h.replace(/Avec ce que tu as : voici mes/,`Pour une envie ${lab}, voici mes`).replace(/ · il te manque [^<]*/g,'')}
  if(Array.isArray(S.now.qui7))h=nspHtml()+h}catch(e){}return h}}
@@ -137,7 +175,7 @@ let neuf=false;try{neuf=localStorage.getItem(K+'onboarded')!=='true'}catch(e){}
 if(neuf&&S.view==='daily'){S.view='accueil7';S.a7={step:'mode',mode:null,edit:null}}
 const render0=root.render;
 root.render=function(){if(S.view==='accueil7'){if(!S.a7)S.a7={step:'mode',mode:null,edit:null};app.innerHTML=(root.topBar?root.topBar():'')+`<main class="p7-main">${accueil7()}</main>`;return}
- const r=render0.apply(this,arguments);if(S.a7avert!=null&&!root.document.querySelector('[aria-labelledby="g7t"]')){const d=root.document.createElement('div');d.innerHTML=avertHtml();app.appendChild(d.firstChild)}return r};
+ const r=render0.apply(this,arguments);if(S.view==='swipe'&&soirActif())app.querySelectorAll('.swipe-extra [data-addcourse]').forEach(x=>x.remove());if(S.a7avert!=null&&!root.document.querySelector('[aria-labelledby="g7t"]')){const d=root.document.createElement('div');d.innerHTML=avertHtml();app.appendChild(d.firstChild)}return r};
 /* ---------- clics ---------- */
 root.document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('button');if(!b)return;const D=b.dataset;
  const fin=()=>{ev.preventDefault();ev.stopImmediatePropagation();root.render()};
@@ -151,7 +189,7 @@ root.document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target
  if(D.p7edit!==undefined){A.edit=Number(D.p7edit);A.brouillon=null;return fin()}
  if(D.p7del!==undefined){const i=Number(D.p7del);if(i>0){P().membres.splice(i-1,1);root.save&&root.save()}return fin()}
  if(D.p7add!==undefined){A.edit=gens().length;A.brouillon={nom:'',age:'adulte',alSt:null,allergies:[],saSt:null,sante:[],prot:true};return fin()}
- if(!m&&!('p7fin' in D)&&!D.p7qui&&D.p7ce===undefined&&!D.p7envie&&D.p7lancer===undefined)return;
+ if(!m&&!('p7fin' in D)&&!D.p7qui&&D.p7ce===undefined&&!D.p7envie&&D.p7lancer===undefined&&!D.p7via)return;
  if(D.p7age){m.age=D.p7age;return fin()}
  if(D.p7alst){m.alSt=D.p7alst;if(m.alSt!=='oui')m.allergies=[];return fin()}
  if(D.p7al){const i=m.allergies.indexOf(D.p7al);i<0?m.allergies.push(D.p7al):m.allergies.splice(i,1);return fin()}
@@ -164,6 +202,7 @@ root.document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target
  if(D.p7fin!==undefined){if(!gens().every(complet))return fin();appliquer();if(A.mode==='soir'){A.step='soir';if(!Array.isArray(S.now.qui7))S.now.qui7=gens().map((_,i)=>i);return fin()}if(gens().length>1){A.step='qui';return fin()}ev.preventDefault();ev.stopImmediatePropagation();lancer(A.mode||'semaine');return}
  if(D.p7qui){const[i,k]=D.p7qui.split('|').map(x=>isNaN(x)?x:Number(x));const L=P().membres;if(i>0&&L[i-1]){const q=L[i-1].qui7||(L[i-1].qui7={midi:true,soir:true});q[k]=!(q[k]!==false);root.save&&root.save()}return fin()}
  if(D.p7ce!==undefined){const i=Number(D.p7ce),q=S.now.qui7||(S.now.qui7=[0]);const j=q.indexOf(i);if(j<0)q.push(i);else if(q.length>1)q.splice(j,1);return fin()}
+ if(D.p7via){ev.preventDefault();ev.stopImmediatePropagation();A.via=A.via===D.p7via?null:D.p7via;return fin()}
  if(D.p7envie){ev.preventDefault();ev.stopImmediatePropagation();lancerSoir(D.p7envie);return}
  if(D.p7lancer!==undefined){ev.preventDefault();ev.stopImmediatePropagation();lancer(A.mode||'semaine');return}
 },true);
