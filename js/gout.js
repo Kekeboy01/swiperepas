@@ -106,6 +106,7 @@ function score(r,bonusPop){const f=traits(r);if(!f.length)return 0;const tot=Obj
  try{if(S.lovedHit&&S.lovedHit.has(r))s+=0.8}catch(e){}
  s+=bonusZones(r)+bonusProfilType(r);
  /* 6.17.0 : flexitarien = peu de viande rouge : bœuf, veau, agneau reculent nettement (sans être interdits) */try{if(S.profile&&S.profile.diet==='flexitarien'&&f.some(k=>k==='p:boeuf'||k==='p:veau'||k==='p:agneau'))s-=1.6}catch(e){}
+ /* 6.19.3 : femme enceinte = vigilance listeria automatique : les plats à risque reculent nettement (sans être interdits) */try{if(typeof root.listeriaItems==='function'&&root.listeriaItems(r).length)s-=1.8}catch(e){}
  return s}
 /* ressemblance entre deux plats (0 à 1+) */
 const POIDS={p:0.4,f:0.25,t:0.2,c:0.15,s:0.1};

@@ -46,14 +46,14 @@ const F=(n)=>`['','${n}',0,'','${n};1;g;E','']`;
  await click({'data-grossesseon':''});ok(R("grossesseActive()")&&R("(state.profile.health.foodRules.find(r=>r.foodOrFamilyId==='saumon fumé')||{}).status")==='AVOID','fiche Grossesse activée en un geste : saumon fumé « à éviter »');
  ok(R("SRHealth.decide(['','x',0,'','saumon fumé;100;g;E',''],state.profile.health).action")==='downrank','saumon fumé proposé beaucoup moins (pas interdit)');
  const tartare=R("state.recipes.findIndex(r=>r&&/tartare|carpaccio|sushi/.test(norm(r[1]).replace(/sauces? tartare/g,'')))");
- ok(!R("allergyHit(['🥩','Tartare de bœuf',15,'diner','bœuf haché;400;g;E',''])"),'sans protection toxoplasmose : pas de retrait automatique');
+ ok(R("allergyHit(['🥩','Tartare de bœuf',15,'diner','bœuf haché;400;g;E',''])"),'7.0 : grossesse = protection activée par défaut, tartare retiré');R("state.profile.grossProt=false");ok(!R("allergyHit(['🥩','Tartare de bœuf',15,'diner','bœuf haché;400;g;E',''])"),'protection désactivée et pas de choix toxoplasmose : pas de retrait');
  await click({'data-toxo':'proteger'});ok(R("state.profile.toxo")==='proteger'&&/salades en sachet/.test(T(H())),'« protège-moi » : conseils affichés (même les salades en sachet)');
  ok(R("allergyHit(['🥩','Tartare de bœuf',15,'diner','bœuf haché;400;g;E|câpres;1;c. à soupe;F',''])")&&R("allergyHit(['🐟','Carpaccio de saumon',15,'diner','saumon;300;g;E',''])"),'protection active : tartare de bœuf et carpaccio de saumon retirés');
  ok(!R("allergyHit(state.recipes.find(r=>r&&/Carpaccio d.oranges/.test(r[1]))||['','',0,'','oranges;4;pce;E',''])")&&!R("allergyHit(state.recipes.find(r=>r&&/sauce tartare/.test(r[1]))||['','',0,'','',''])"),'« carpaccio d’oranges » et « sauce tartare » restent proposés');
  const sal=R("state.recipes.findIndex(r=>r&&/salade|laitue|roquette/.test(norm(r[4]))&&/boeuf|agneau|porc/.test(norm(r[4]))&&allowed(r))");
  if(sal>=0){const c=T(R(`safetyBox(state.recipes[${sal}])`));console.log('    ',c.slice(0,200));ok(/Lave à grande eau/.test(c)&&/prête à l’emploi/.test(c)&&/(bien cuit|cuisson à cœur)/.test(c),'recette avec salade et viande : laver (même en sachet) + viande bien cuite')}
  ok(R("etapesToxo('Saisir le steak 2 min, servir saignant ou à point')").includes('bien cuit à cœur')&&!/saignant/.test(R("steps(['','',0,'','','Saisir le steak. Servir saignant'])[1].text")),'le moteur réécrit « saignant / à point » en « bien cuit à cœur »');
- await click({'data-toxo':'immunisee'});ok(!R("allergyHit(['🥩','Tartare de bœuf',15,'diner','bœuf haché;400;g;E',''])"),'immunisée : plus de retrait');
+ R("state.profile.grossProt=false");await click({'data-toxo':'immunisee'});ok(!R("allergyHit(['🥩','Tartare de bœuf',15,'diner','bœuf haché;400;g;E',''])"),'immunisée : plus de retrait');
  R("state.profile.sensible=[];save()");ok(!/Toxoplasmose/.test(R("grossesseBox()")),'pas de bloc grossesse sans « femme enceinte »');
  /* 8. personne fragile : fenêtre « qu'est-ce que c'est ? » reliée à la fiche Santé */
  R("state.profile.sensible=['fragile'];state.profile.health=undefined;save();state.view='profile';render()");

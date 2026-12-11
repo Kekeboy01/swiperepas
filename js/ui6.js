@@ -179,7 +179,7 @@ window.planning=function(){profil6();const d=state.dayIdx??Math.max(0,Math.min(6
  <div class="day6">${lignes||'<p class="muted">Rien de prévu ce jour-là.</p>'}</div>${typeof journeeLigne==='function'?journeeLigne(d):''}${state.addOpen===d?`<div class="add6">${slotChips(d)}</div>`:''}
  ${g.total>=5?`<p class="gain6">⏱️ Ce planning te fait gagner ≈ ${minTxt(g.total)}${g.sauve?` · ♻️ ≈ ${g.sauve} g de restes utilisés`:''}</p>`:''}
  ${state.week.antigaspi?surplusBox():''}`}
- <div class="actions plan6-actions"><button class="btn secondary" data-autoplan>✨ Générer</button><button class="btn secondary" data-go="prep">🍱 Préparer à l’avance</button>${vide?'':'<button class="btn" data-validateplanning>✅ Valider et faire les courses</button>'}</div>
+ <div class="actions plan6-actions"><button class="btn secondary" data-autoplan>✨ Générer</button><button class="btn secondary" data-go="prep">🍱 Préparer à l’avance</button>${vide?'':'<button class="btn" data-validateplanning>✅ Valider et faire les courses</button>'}</div>${typeof videBox==='function'?videBox(d,vide):''}
  <details class="sec6"><summary>Vue complète de la semaine</summary><div>${planning0()}</div></details></div>`};
 
 /* ---------- Fiche recette : photo, nom, temps, difficulté, mode, puis lignes d'ingrédients ---------- */
