@@ -1,0 +1,38 @@
+// 7.0 étape 1 : nouveau parcours — choix du mode, régime, « Ta famille » (allergies et santé obligatoires), protection grossesse par défaut
+const {R,T,ok,ERR,ctx}=require('./h.js');
+const vm=require('vm'),fs=require('fs'),path=require('path'),base=process.argv[2]||'./';
+const LIS=[];ctx.document.addEventListener=(t,f)=>LIS.push({t,f});ctx.document.head=ctx.document.head||{appendChild(){}};
+const app=ctx.document.getElementById('app');
+for(const f of ['js/famille.js','js/parcours7.js'])try{vm.runInContext(fs.readFileSync(path.join(base,f),'utf8'),ctx,{filename:f})}catch(e){ERR.push(f+': '+e.message)}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const clic=ds=>{const b={dataset:ds};for(const l of LIS.filter(x=>x.t==='click'))l.f({target:{closest:()=>b},preventDefault(){},stopImmediatePropagation(){}})};
+const tape=v=>{for(const l of LIS.filter(x=>x.t==='input'))l.f({target:{dataset:{p7nom:''},value:v}})};
+const H=()=>app.innerHTML;
+(async()=>{await wait(2500);
+ R("localStorage.removeItem(K+'onboarded');state.profile.membres=[];state.profile.allergies=[];state.profile.sensible=[];state.profile.health=undefined;delete state.profile.grossProt;delete state.profile.alSt7;delete state.profile.saSt7;delete state.profile.sante7;state.view='accueil7';state.a7={step:'mode',mode:null,edit:null};render()");
+ ok(/Que manger ce soir/.test(T(H()))&&/Planifier ma semaine/.test(T(H()))&&/Meal prep/.test(T(H())),'accueil : les 3 modes');
+ clic({p7mode:'semaine'});ok(/on mange plutôt comment/.test(T(H())),'choix du mode → régime');
+ clic({p7diet:'flexitarien'});clic({p7go:'famille'});ok(/Qui mange à la maison/.test(T(H()))&&/Des allergies \?/.test(T(H())),'régime → Ta famille, la fiche « Moi » s’ouvre directement');
+ ok(/Réponds aux deux questions/.test(T(H())),'impossible de valider sans répondre aux deux questions');
+ clic({p7alst:'aucune'});clic({p7sast:'non'});clic({p7ok:''});ok(/Aucune allergie connue/.test(T(H())),'« Moi » : aucune allergie connue');
+ clic({p7add:''});tape('Sarah');clic({p7alst:'aucune'});clic({p7sast:'oui'});clic({p7sante:'enceinte'});clic({p7sante:'endometriose'});
+ ok(/Protection grossesse activée/.test(T(H())),'grossesse : protection activée par défaut');
+ clic({p7protoff:''});ok(/Désactiver la protection grossesse \?/.test(T(H()))&&/listériose/.test(T(H()))&&/toxoplasmose/.test(T(H())),'désactiver : fenêtre d’avertissement avec les risques');
+ clic({g7keep:''});ok(/Protection grossesse activée/.test(T(H())),'« Garder la protection » : rien ne change');
+ clic({p7ok:''});
+ clic({p7add:''});tape('Tom');clic({p7age:'enfant'});clic({p7alst:'oui'});ok(/Réponds aux deux questions/.test(T(H())),'« Oui » sans allergie choisie : on ne peut pas valider');
+ clic({p7al:'arachides'});clic({p7sast:'non'});clic({p7ok:''});
+ clic({p7add:''});tape('Mamie');clic({p7alst:'nsp'});clic({p7sast:'non'});clic({p7ok:''});ok(/je ne sais pas encore/.test(T(H())),'« Je ne sais pas » est affiché comme tel');
+ clic({p7fin:''});
+ const P=JSON.parse(R("JSON.stringify({v:state.view,people:state.profile.people,kids:state.profile.kids,sens:state.profile.sensible,prot:state.profile.grossProt,cond:(state.profile.health&&state.profile.health.conditions||[]).map(c=>c.conditionId),onb:localStorage.getItem(K+'onboarded'),mode:state.profile.mode7})"));
+ ok(P.people===4&&P.kids.enfant===1,'4 personnes dont 1 enfant (portions)');
+ ok(P.sens.includes('enceinte')&&P.sens.includes('enfants'),'sécurité : « enceinte » et « enfants » actifs');
+ ok(P.cond.includes('endometriose'),'endométriose ajoutée à la fiche Santé');
+ ok(P.onb==='true'&&P.mode==='semaine'&&(P.v==='weekSetup'||P.v==='prep6'||P.v==='swipe'),'le mode « semaine » se lance ('+P.v+')');
+ ok(R("allergyHit(['','Satay',30,'','beurre de cacahuète;100;g;E',''])"),'allergie de Tom (arachide) : plat exclu');
+ ok(R("allergyHit(['','Tartiflette',40,'','reblochon;450;g;E|pommes de terre;800;g;E',''])"),'protection grossesse : tartiflette au reblochon exclue');
+ ok(R("allergyHit(['','Tartare de bœuf',15,'','bœuf haché;400;g;E',''])"),'protection grossesse : tartare (toxoplasmose) exclu');
+ ok(!R("allergyHit(['','Gratin',40,'','pommes de terre;800;g;E|emmental râpé;100;g;E',''])"),'fromage râpé : pas exclu (conseil « râpe toi-même »)');
+ clic({g7off:'1'});ok(R("state.profile.grossProt")===false&&!R("allergyHit(['','Tartiflette',40,'','reblochon;450;g;E',''])"),'protection désactivée (après avertissement) : le plat revient, avec ses conseils');
+ R("state.profile.grossProt=true");
+ ok(!ERR.length,'aucune erreur JS'+(ERR.length?' : '+ERR[0]:''));process.exit(process.exitCode||0)})();

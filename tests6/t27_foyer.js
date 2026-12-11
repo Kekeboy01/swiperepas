@@ -18,7 +18,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  R("state.profile.sensible=['fragile'];render()");ok(/Reflux, brûlures d’estomac \(RGO\)/.test(T(H())),'« souci de santé » : reflux écrit en clair');
  /* 6.19.3 : vigilance listeria automatique dès « femme enceinte » */
  R("state.profile.sensible=['enceinte'];state.profile.health=undefined;state.profile.toxo=undefined;save();state.view='profile';render()");
- ok(/Vigilance listeria : déjà active/.test(T(H())),'femme enceinte : vigilance listeria annoncée, sans réglage');
+ ok(/Protection grossesse activée/.test(T(H())),'femme enceinte : protection grossesse activée par défaut, annoncée');
  const rec="['🧀','Tartiflette',40,'diner','pommes de terre;800;g;E|reblochon;450;g;E|lardons;200;g;E','']";
  ok(R(`listeriaItems(${rec}).length`)===1&&/Vigilance listeria/.test(T(R(`safetyBox(${rec})`))),'tartiflette au reblochon : la recette explique le risque listeria');
  ok(R("listeriaItems(['','Pâtes au saumon fumé',15,'','pâtes;300;g;E|saumon fumé;150;g;E|crème fraîche;20;cl;E','']).length")===1,'saumon fumé repéré');

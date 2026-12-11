@@ -96,6 +96,24 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 7.0.0 — étape 1 (11/12/2026) — nouveau parcours : choix du mode, « Ta famille », protection grossesse
+
+Parcours validé par Jérémy (doc projet 32), après relecture par deux IA.
+- **Premier lancement**, et « Refaire la présentation » :
+  - Daily se présente, puis on choisit **Que manger ce soir / Planifier ma semaine / Meal prep** ;
+  - ensuite, le régime de la maison ;
+  - puis **« Ta famille »** : une carte par personne (prénom facultatif, âge), avec deux réponses obligatoires : allergies (**Aucune connue / Oui / Je ne sais pas**) et santé (**Rien à signaler / Oui**). On ne peut pas continuer tant qu'une personne n'a pas répondu.
+  - Le mode choisi se lance tout de suite : semaine (avec « 5 ou 7 jours »), meal prep, ou « Je cuisine maintenant » pour ce soir.
+- Les anciens écrans « ce que tu n'aimes pas », « habitudes » et récapitulatif ne sont plus demandés au départ. Les goûts s'apprennent au swipe, le reste se règle dans le Profil.
+- **Ce que la famille règle tout seul** : le nombre de personnes et les portions (enfants, bébés), les allergies du groupe (déjà gérées par famille.js), « enfants » et « enceinte » dans les personnes à protéger, et les soucis de santé ajoutés à la fiche Santé (recommandations « à vérifier », la personne décide).
+- **Grossesse : protection ACTIVÉE PAR DÉFAUT.**
+  - Exclus : fromages au lait cru, à pâte molle ou pressée non cuite ; charcuterie cuite à la coupe ; poisson fumé, mariné ou cru ; coquillages crus ; viande ou poisson crus (tartare, carpaccio, sushi).
+  - Gardés avec un conseil : le fromage râpé en sachet (« râpe toi-même »), les crevettes vendues cuites (« achète-les crues »).
+  - La protection peut être **désactivée**, depuis la famille ou le Profil, après une **fenêtre d'avertissement** à confirmer (listériose, toxoplasmose, conseil d'en parler à la sage-femme ou au médecin). Elle se réactive d'un geste.
+- Les utilisateurs déjà inscrits gardent leur accueil habituel.
+- Test `t28_parcours7.js` (20 vérifications). Cache `swipe-repas-7300-beta`.
+- Comprend aussi la 6.19.3, jamais publiée seule : vider un jour ou la semaine, budget arrondi au-dessus, vigilance listeria.
+
 ## 6.19.3 (11/12/2026) — femme enceinte : vigilance listeria automatique
 
 Demandé par Jérémy : « la listeria doit être considérée comme un risque dès qu'une femme enceinte est ajoutée ».
