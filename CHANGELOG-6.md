@@ -96,6 +96,16 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.19.3 (11/12/2026) — femme enceinte : vigilance listeria automatique
+
+Demandé par Jérémy : « la listeria doit être considérée comme un risque dès qu'une femme enceinte est ajoutée ».
+- Dès que « femme enceinte » est cochée, sans réglage, les plats à risque listeria reculent nettement dans les propositions, sans être interdits.
+- Plats concernés : fromages au lait cru, à pâte molle ou pressée non cuite (camembert, brie, munster, reblochon, morbier…), fromage râpé en sachet, charcuterie cuite à la coupe (jambon blanc, pâtés, rillettes), poisson fumé, mariné ou cru, crevettes vendues cuites décortiquées, coquillages crus.
+- Chaque recette concernée explique quoi faire : quel fromage prendre à la place, râper soi-même, acheter les crevettes crues, enlever la croûte, bien réchauffer les restes et ne pas les garder plus de 3 jours.
+- Le bloc « Femme enceinte » l'annonce : « Vigilance listeria : déjà active ».
+- Source : Santé publique France (sante.fr).
+- 7 vérifications ajoutées à t27. Cache `swipe-repas-7293-beta`.
+
 ## 6.19.2 (11/12/2026) — foyer plus simple, reflux proposé
 
 Demandé par Jérémy.
