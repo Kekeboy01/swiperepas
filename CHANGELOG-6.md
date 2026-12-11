@@ -96,6 +96,19 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 6.19.2 (11/12/2026) — foyer plus simple, reflux proposé
+
+Demandé par Jérémy.
+- **Qui mange à la maison** (présentation et Profil) :
+  - on démarre à 1 adulte, et chaque enfant ou bébé ajouté compte une personne de plus (2, puis 3…) ;
+  - avant, il fallait d'abord augmenter le total, sinon « Il faut au moins 1 adulte » ;
+  - le total est affiché (« 3 personnes en tout »), et le compteur des adultes ne descend jamais sous 1.
+- **Santé** :
+  - la case s'appelle « Un souci de santé (reflux, diabète…) ou une personne fragile » ;
+  - le reflux est écrit en clair : « Reflux, brûlures d'estomac (RGO) » ;
+  - pour une femme enceinte, Daily demande directement « Brûlures d'estomac, remontées acides ? » et ajoute le reflux à la fiche Santé en un geste.
+- Test `t27_foyer.js` (13 vérifications). Cache `swipe-repas-7292-beta`.
+
 ## 6.19.1 (10/12/2026) — « Je cuisine maintenant » : on part de ce qu'on a
 
 Signalé par Jérémy : avec des médaillons de dinde, des petits pois, des carottes et des pommes de terre, l'app ne proposait que des plats à la semoule.
