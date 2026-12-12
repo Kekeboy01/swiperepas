@@ -1,4 +1,4 @@
-# Réglages du moteur de goût Daily (7.2.0)
+# Réglages du moteur de goût Daily (7.2.0, puis 7.3.0)
 
 Le moteur de goût (`js/gout.js`) lit ses réglages dans `data/moteur.json`. Chaque réglage a aussi une valeur par défaut dans le code : sans le fichier (hors connexion, fichier absent), Daily tourne exactement comme en 6.x.
 
@@ -11,6 +11,14 @@ L'onglet admin **📏 Bilan Daily** (fonction SQL `tools/supabase/admin_bilan_da
 - **Erreur** (Brier) : plus bas = mieux, 0,25 = pile ou face.
 - **Bonnes prévisions** : p ≥ 0,5 et gardé, ou p < 0,5 et refusé.
 - **Découvertes gardées** : part des cartes découverte gardées.
+
+## 7.3.0 : caractéristiques et découverte
+
+- `poids_caracteristiques` (0,5) : vitesse d'apprentissage des caractéristiques (`g:` croustillant, fromagé…). 0 = éteint, et les caractéristiques déjà apprises ne comptent plus.
+- `part_decouverte` (0,3) : part de cartes découverte visée (décision de Jérémy). 0 = pas de quota.
+- `bonus_decouverte` / `malus_decouverte` (2,5) : poussée donnée aux découvertes sur une place découverte, recul sur une place familière.
+
+Les valeurs par défaut du code sont celles de la 7.2.0 (quota et caractéristiques éteints) : un réglage absent du fichier = comportement d'avant.
 
 ## Changer de version
 

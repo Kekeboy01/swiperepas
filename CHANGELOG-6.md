@@ -96,6 +96,17 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 7.3.0 (12/12/2026) — Daily comprend pourquoi un plat plaît, et fait découvrir 3 cartes sur 10
+
+Étapes 2 et 3 du plan d'évolution de Daily. Rien de nouveau à l'écran pendant le swipe.
+- **Caractéristiques des plats** (`g:`) : croustillant, fondant, crémeux, croquant, fromagé, acidulé, fumé, copieux, léger, réconfortant. Lues dans le titre (croustillant, fondant, acidulé : titre seulement, la chapelure d'une boulette ne la rend pas croustillante) et les ingrédients, et reprises des étiquettes d'envie du Desire Engine du PC (`data/desire.json`, confiance ≥ 6/10), qui ne servaient jusqu'ici qu'à Daily Désir. 63 % des plats en ont au moins une. Elles apprennent moitié moins vite que les traits principaux et ne touchent ni les zones, ni la ressemblance, ni le goût collectif. Une famille qui garde du croustillant voit remonter des plats croustillants qu'elle n'a jamais vus.
+- **« Ce que Daily a compris de mes goûts »** affiche aussi ces caractéristiques (🟢 le croustillant…), avec le ✕ « ce n'est pas vrai ».
+- **Découverte ~3 cartes sur 10** (décision de Jérémy, 12/12) : chaque place du paquet est « découverte » ou « familière ». Une découverte = plat jamais vu qui apporte une protéine, un féculent, une cuisson ou une cuisine encore peu connue (vue moins de 3 fois). Sur une place découverte, la meilleure découverte selon les goûts appris passe devant ; sur une place familière, les découvertes reculent. Pas pendant une série de refus, ni pendant les 12 plats repères du début. Aucun badge, aucune mention. Mesuré : 3, 3 et 3 découvertes par série de 10 (sans quota : 4 à 6).
+- **Réglages** : `data/moteur.json` passe en `gout-7.3.0` (4 réglages de plus). Sans ces réglages (fichier 7.2.0 remis), quota et caractéristiques sont éteints, même pour les goûts déjà appris sur le téléphone : le retour en arrière est complet.
+- Repéré pour plus tard : le plafond du goût appris (`plafond_gout`) sature vite chez une famille qui a beaucoup swipé (les plats aimés finissent tous vers le même score). À régler avec le Bilan Daily quand il y aura des mesures.
+- Allergies, régime, grossesse, matériel : toujours retirés avant le moteur ; vérifié avec le quota de découverte (t30) et par le bot 60 foyers.
+- Test `t30_gouts_decouverte.js`, ajouté à l'action « Vérifier le site ». Cache `swipe-repas-7330-beta`.
+
 ## 7.2.0 (12/12/2026) — Daily prévoit, puis vérifie
 
 Étape 1 du plan d'évolution de Daily (doc « Daily : état des lieux et plan d'évolution »). Rien ne change à l'écran ni dans le choix des cartes.

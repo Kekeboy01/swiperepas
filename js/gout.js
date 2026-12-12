@@ -16,7 +16,7 @@ const S=state,LS='swiperepas_gout';
    tourne exactement comme avant. Revenir à une version précédente = remettre l'ancien data/moteur.json (voir tools/moteur/LISEZ-MOI.md). */
 let CFG={version:'gout-7.2.0',parametres:{}};
 const PRM=(k,d)=>{const v=CFG.parametres&&CFG.parametres[k];return typeof v==='number'&&isFinite(v)?v:d};
-try{fetch('./data/moteur.json?v=7320').then(x=>x.json()).then(j=>{if(j&&j.version)CFG=j}).catch(()=>{})}catch(e){}
+try{fetch('./data/moteur.json?v=7330').then(x=>x.json()).then(j=>{if(j&&j.version)CFG=j}).catch(()=>{})}catch(e){}
 const N=s=>(typeof norm==='function'?norm(s):String(s||'').toLowerCase());
 const TRAITS=[
  ['p',[['poulet',/poulet|volaille|coquelet|nugget/],['dinde',/dinde/],['boeuf',/boeuf|bœuf|steak|carbonnade|bavette|entrecote|hache de boeuf|bolognaise/],['porc',/porc|lard|jambon|saucisse|chipolata|chorizo|boudin|filet mignon/],
@@ -34,7 +34,26 @@ const TRAITS=[
   ['belge',/belge|stoemp|carbonnade|chicon|vol-au-vent|boulet|waterzooi|frites|liegeois/],['oriental',/couscous|tajine|oriental|marocain|libanais|kebab|falafel|merguez|houmous/],
   ['mexicain',/mexicain|tacos|burrito|fajita|chili con|quesadilla|guacamole/],['indien',/indien|curry|tikka|masala|dahl|tandoori|naan/]]]
 ];
-const CACHE=new WeakMap();
+/* 7.3.0 : CARACTÉRISTIQUES (g:) — pourquoi un plat plaît, au-delà de sa protéine ou de son féculent : croustillant, fondant, crémeux,
+   croquant, fromagé, acidulé, fumé, copieux, léger, réconfortant. Lues dans le titre et les ingrédients, et dans les étiquettes
+   d'envie calculées par le Desire Engine du PC (data/desire.json, confiance ≥ 6/10). Elles apprennent moitié moins vite que les
+   traits principaux et ne touchent ni les zones, ni la ressemblance, ni le goût collectif : elles servent à retrouver, dans des plats
+   jamais vus, ce qu'une famille aime. */
+const CARAC=[   /* [nom, motif, où chercher] : « titre » = titre et étiquettes seulement (la chapelure d'une boulette ne la rend pas croustillante) */
+ ['croustillant',/pane|croustill|\bfrit|beignet|tempura|nugget|croute|gratin|crumble|cordon bleu|panko|schnitzel|milanaise|fish and chips|tempura/,'titre'],
+ ['fondant',/raclette|tartiflette|fondu|confit|mijot|braise|fondant|cocotte|bourguignon|carbonnade|stoofvlees|daube|blanquette/,'titre'],
+ ['cremeux',/creme|bechamel|risotto|puree|veloute|carbonara|mascarpone|lait de coco|ricotta|fromage frais/,'tout'],
+ ['croquant',/crudite|concombre|radis|noix|amande|cacahuete|cajou|graines de sesame|chou rouge|pousses|celeri branche/,'tout'],
+ ['fromage',/fromage|emmental|gruyere|comte|parmesan|mozzarella|cheddar|raclette|reblochon|chevre|feta|roquefort|camembert|ricotta|mascarpone/,'tout'],
+ ['acidule',/citron|vinaigre|cornichon|capre|tamarin|pickles|aigre/,'titre'],['fume',/fume|lardon|bacon|chorizo|barbecue|bbq/,'tout']];
+const DESIRE_G={rich:'copieux',hearty:'copieux',light:'leger',comforting:'reconfort',indulgent:'reconfort',melting:'fondant',creamy:'cremeux',crispy:'croustillant',crunchy:'croquant',cheesy:'fromage',tangy:'acidule',smoky:'fume'};
+let DES={};
+let CACHE=new WeakMap();
+try{fetch('./data/desire.json?v=6910').then(x=>x.json()).then(j=>{if(j&&j.p){DES=j.p;CACHE=new WeakMap()}}).catch(()=>{})}catch(e){}
+const Ascii=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe');
+function caracteristiques(r,ing){const ti=Ascii(r[1]+' '+r[3]),t=ti+' '+Ascii(ing),g=new Set();for(const[n,re,ou]of CARAC)if(re.test(ou==='titre'?ti:t))g.add(n);
+ for(const x of String(DES[r[1]]||'').split(' ')){const[k,c]=x.split(':');if(DESIRE_G[k]&&Number(c)>=6)g.add(DESIRE_G[k])}
+ return [...g].slice(0,4).map(n=>'g:'+n)}
 function traits(r){if(!r)return[];let f=CACHE.get(r);if(f)return f;
  const ing=String(r[4]||'').split('|').map(x=>x.split(';')[0]).join(' '),t=N(r[1]+' '+r[3]+' '+ing),titre=N(r[1]);f=[];
  for(const [k,L] of TRAITS){const hit=L.filter(([n,re])=>re.test(k==='p'||k==='f'?titre+' '+N(ing):t));(hit.length?hit.slice(0,2):[['aucun']]).forEach(([n])=>f.push(k+':'+n))}
@@ -42,14 +61,15 @@ function traits(r){if(!r)return[];let f=CACHE.get(r);if(f)return f;
  const kc=Number(r[7])||0;if(kc)f.push('k:'+(kc<450?'leger':kc<700?'normal':'copieux'));
  try{if(root.SREnvies)root.SREnvies.familles(r).slice(0,2).forEach(e=>f.push('e:'+e))}catch(e){}
  const m=r[11]||{};if(m.compose)f.push('x:'+(m.famille==='pane'?'assiette_panee':'plat_sauce'));if(m.source==='livre')f.push('x:livre');
+ try{for(const k of caracteristiques(r,ing))f.push(k)}catch(e){}
  CACHE.set(r,f);return f}
 /* mémoire */
 let M={w:{},n:{},semaine:''};try{M=Object.assign(M,JSON.parse(root.localStorage.getItem(LS)||'{}'))}catch(e){}
 let MS={w:{},serie:[],phase:-1};   /* mémoire du moment */
 const sauver=()=>{try{root.localStorage.setItem(LS,JSON.stringify(M))}catch(e){}};
 const borne=(x,a,b)=>Math.max(a,Math.min(b,x));
-function apprendre(r,signe){const f=traits(r).filter(k=>!/^[dk]:|:aucun$/.test(k));   /* on n'apprend que les traits qui distinguent un plat */if(!f.length)return;const lr=1/Math.sqrt(f.length),tot=Object.values(M.n).reduce((a,b)=>a+b,0),vite=tot<60?1.6:1;
- for(const k of f){const w0=M.w[k]||0;M.w[k]=borne(w0+signe*lr*vite,-6,8);M.n[k]=(M.n[k]||0)+1;if(apprendre.jeu){M.jd=M.jd||{};M.jd[k]=(M.jd[k]||0)+M.w[k]-w0;M.jn=M.jn||{};M.jn[k]=(M.jn[k]||0)+1}   /* 6.12.12 : part du jeu, pour pouvoir l'effacer */MS.w[k]=borne((MS.w[k]||0)+signe*lr*2,-6,8)}
+function apprendre(r,signe){const f=traits(r).filter(k=>!/^[dk]:|:aucun$/.test(k));   /* on n'apprend que les traits qui distinguent un plat */if(!f.length)return;const nb=f.filter(k=>!k.startsWith('g:')).length||1,lr=1/Math.sqrt(nb),tot=Object.values(M.n).reduce((a,b)=>a+b,0),vite=tot<60?1.6:1;
+ for(const k of f){const fg=k.startsWith('g:')?PRM('poids_caracteristiques',0):1,w0=M.w[k]||0;M.w[k]=borne(w0+signe*lr*vite*fg,-6,8);M.n[k]=(M.n[k]||0)+1;if(apprendre.jeu){M.jd=M.jd||{};M.jd[k]=(M.jd[k]||0)+M.w[k]-w0;M.jn=M.jn||{};M.jn[k]=(M.jn[k]||0)+1}   /* 6.12.12 : part du jeu, pour pouvoir l'effacer */MS.w[k]=borne((MS.w[k]||0)+signe*lr*2*fg,-6,8)}
  if(!apprendre.silencieux){MS.serie.push(signe>0?1:-1);if(MS.serie.length>6)MS.serie.shift()}sauver()}
 function nouvelleSemaine(){const id=new Date().toISOString().slice(0,10);if(M.semaine===id)return;M.semaine=id;const o=PRM('oubli_semaine',0.9);for(const k in M.w)M.w[k]=Math.round(M.w[k]*o*100)/100;sauver()}
 function phaseCourante(){if(MS.phase!==S.phaseIndex){MS={w:{},serie:[],phase:S.phaseIndex}}}
@@ -105,9 +125,9 @@ function bonusProfilType(r){const P=profilType();if(!P||!P.traits)return 0;const
  return borne(z,-1.5,1.5)}
 /* score de plaisir */
 function score(r,bonusPop){const f=traits(r);if(!f.length)return 0;const tot=Object.values(M.n).reduce((a,b)=>a+b,0);
- let s=0,ex=0;for(const k of f){s+=(M.w[k]||0)+PRM('poids_moment',1.5)*(MS.w[k]||0);ex+=1/Math.sqrt(1+(M.n[k]||0))}
+ let s=0,ex=0,ne=0;const gOn=PRM('poids_caracteristiques',0)>0;for(const k of f){if(!gOn&&k.startsWith('g:'))continue;s+=(M.w[k]||0)+PRM('poids_moment',1.5)*(MS.w[k]||0);if(!k.startsWith('g:')){ex+=1/Math.sqrt(1+(M.n[k]||0));ne++}}
  const pl=PRM('plafond_gout',3);s=pl*Math.tanh(s/pl);   /* plafonné : un goût appris ne doit pas tout écraser */const pop=Number(r[11]&&r[11].populaire||0);s+=PRM('poids_populaire',0.6)*pop/100+(bonusPop&&pop>=70?1:0);
- s+=(tot<40?0.35:tot<150?0.2:0.08)*ex/f.length;
+ s+=(tot<40?0.35:tot<150?0.2:0.08)*ex/Math.max(1,ne);
  try{if(S.lovedHit&&S.lovedHit.has(r))s+=0.8}catch(e){}
  s+=bonusZones(r)+bonusProfilType(r);
  /* 6.17.0 : flexitarien = peu de viande rouge : bœuf, veau, agneau reculent nettement (sans être interdits) */try{if(S.profile&&S.profile.diet==='flexitarien'&&f.some(k=>k==='p:boeuf'||k==='p:veau'||k==='p:agneau'))s-=1.6}catch(e){}
@@ -117,7 +137,9 @@ function score(r,bonusPop){const f=traits(r);if(!f.length)return 0;const tot=Obj
    son score brut (s) et si la carte était une découverte (d = plat jamais vu dont la protéine ou la cuisine est encore peu connue).
    Le journal anonyme l'envoie avec le geste ; le bilan admin compare prévisions et gestes réels, par version du moteur.
    Rien ne change à l'écran ni dans le choix des cartes. */
-function decouverte(r){if(!r||!r[1]||(M.ep&&M.ep[r[1]]))return 0;return traits(r).some(k=>/^[pc]:/.test(k)&&!/:aucun$/.test(k)&&(M.n[k]||0)<2)?1:0}
+/* 7.3.0 : découverte = plat jamais vu qui apporte au moins un trait encore peu connu de la famille (vu moins de 3 fois) :
+   protéine, féculent, cuisson ou cuisine du monde. Les caractéristiques (croustillant…) servent à choisir la bonne découverte. */
+function decouverte(r){if(!r||!r[1]||(M.ep&&M.ep[r[1]]))return 0;return traits(r).some(k=>/^[pftc]:/.test(k)&&!/:aucun$/.test(k)&&(M.n[k]||0)<3)?1:0}
 function prevoir(r){const s=score(r),a=PRM('calibration_a',1),b=PRM('calibration_b',-1.75);return{s:Math.round(s*100)/100,p:Math.round(1000/(1+Math.exp(-(a*s+b))))/1000,d:decouverte(r)}}
 const PREV={};   /* dernière prévision par plat, prise AVANT l'apprentissage du geste */
 /* ressemblance entre deux plats (0 à 1+) */
@@ -138,12 +160,19 @@ function choisir(L,cands,recents,bonusPop){phaseCourante();if(!cands.length)retu
  const recent=new Set((M.gardes||[]).slice(-30));
  let REP=null,VUES=null;if(enDecouverte()){REP=reperes();if(REP&&REP.size){VUES=famillesVues();for(const x of (recents||[])){const q=REP.get(x);if(q)VUES.add(q.famille)}}else REP=null}
  const BREP=((SEED&&SEED.regles)||{}).bonus_repere||4;
+ /* 7.3.0 : DÉCOUVERTE ~3 CARTES SUR 10 (décision de Jérémy, 12/12/2026), invisible : aucun badge. On compte les découvertes dans les
+    cartes déjà montrées de cette série et dans celles déjà rangées devant ; s'il en manque, la meilleure découverte (selon les goûts
+    appris, caractéristiques comprises) passe devant ; s'il y en a assez, les plats familiers reprennent la main. Pas pendant une série de refus. */
+ const QD=PRM('part_decouverte',0),fen=(recents||[]).slice(-9),dRec=fen.filter(x=>decouverte(x)).length;
+ const vus0=Math.min(MS.nv||0,10),nDec=dRec+Math.round((MS.nd||0)*vus0/Math.max(1,MS.nv||0)),nTot=fen.length+vus0;
+ const veutDec=QD>0&&!rafale&&nDec<QD*(nTot+1),tropDec=QD>0&&!rafale&&!veutDec;   /* chaque place est soit « découverte », soit « familière » */
  for(const j of cands){const r=L[j];let s=score(r,bonusPop)+PRM('poids_rang',1.2)*(1-(j-c0)/cN),pen=0;   /* le rangement de base (goûts déclarés, profil) reste un a priori */for(const x of R)pen+=PRM('penalite_cartes_recentes',0.6)*ressemble(r,x);let pg=0;for(const x of garde)pg+=lassitude(r,x);
   const aime=Math.max(0,...traits(r).map(k=>(M.w[k]||0)+(MS.w[k]||0)));   /* un trait très aimé est moins pénalisé : on varie autour de ce qu'on aime */
   s-=pen/(1+0.15*aime)+pg*lambda;
   if(recent.has(r[1]))s-=PRM('penalite_deja_garde',1.0);   /* déjà gardé ces 2-3 dernières semaines : on laisse la place à autre chose */
   if(rafale)s+=0.6*Number(r[11]&&r[11].populaire||0)/100;
   if(REP){const q=REP.get(r);if(q&&!VUES.has(q.famille))s+=BREP}
+  else if(veutDec||tropDec){const d=decouverte(r);if(d&&veutDec)s+=PRM('bonus_decouverte',2.5);else if(d&&tropDec)s-=PRM('malus_decouverte',2.5)}
   if(s>bs){bs=s;best=j}}
  return best}
 /* apprentissage : nouveaux plats gardés (+1) et refus (−0,7) */
@@ -182,7 +211,7 @@ let CARTE={k:null,t:0,fiche:false};const VIT={};
 function vitesse(dt,fiche){if(fiche||!(dt>0)||dt>60000)return 1;return dt<1500?1.3:dt>8000?0.7:1}
 function suivreCarte(){if(S.view!=='swipe'||!Array.isArray(S.deck))return;const r=S.deck[S.deckIndex];if(!r)return;if(r[1]!==CARTE.k)CARTE={k:r[1],t:Date.now(),fiche:false};if(S.modal!=null)CARTE.fiche=true}
 try{const app0=root.document.getElementById('app');if(app0)app0.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!b.dataset||b.dataset.swipe===undefined)return;
- const r=S.deck&&S.deck[S.deckIndex];try{if(r&&r[1])PREV[r[1]]=prevoir(r)}catch(er){}if(r&&r[1]===CARTE.k){VIT[r[1]]=vitesse(Date.now()-CARTE.t,CARTE.fiche);M.vit=M.vit||{n:0,eclair:0,hesite:0};M.vit.n++;if(VIT[r[1]]>1)M.vit.eclair++;if(VIT[r[1]]<1)M.vit.hesite++}},true)}catch(e){}
+ const r=S.deck&&S.deck[S.deckIndex];try{if(r&&r[1]){PREV[r[1]]=prevoir(r);phaseCourante();MS.nv=(MS.nv||0)+1;if(PREV[r[1]].d)MS.nd=(MS.nd||0)+1}}catch(er){}if(r&&r[1]===CARTE.k){VIT[r[1]]=vitesse(Date.now()-CARTE.t,CARTE.fiche);M.vit=M.vit||{n:0,eclair:0,hesite:0};M.vit.n++;if(VIT[r[1]]>1)M.vit.eclair++;if(VIT[r[1]]<1)M.vit.hesite++}},true)}catch(e){}
 /* 6.14.3 : on apprend aussi des petits-déj, collations, entrées, desserts et soupes (poids moitié moindre que les repas) */
 const APPRIS=['meal','petit_dejeuner','collation','entree','dessert','potage'];
 const facteur=r=>{const f=VIT[r&&r[1]]||1;if(r)delete VIT[r[1]];return f};
@@ -205,5 +234,5 @@ function pousser(k,d){M.w[k]=borne((M.w[k]||0)+d,-6,8);MS.w[k]=borne((MS.w[k]||0
 function oublierJeu(){const E=M.ep||{};for(const k of Object.keys(E)){const e=E[k];if(e.etape!=='jeu')continue;const r=S.recipes.find(y=>y&&y[1]===k);
   if(r){const f=distinctifs(r);if(f.length)compterOuiNon(f,e.v>0,-1)}delete E[k]}
  for(const k in (M.jd||{}))M.w[k]=Math.round(((M.w[k]||0)-M.jd[k])*1e6)/1e6;for(const k in (M.jn||{})){M.n[k]=Math.max(0,(M.n[k]||0)-M.jn[k]);if(!M.n[k])delete M.n[k]}delete M.jd;delete M.jn;sauver()}
-root.SRGout={version:()=>CFG.version,reglages:()=>CFG,prevoir,decouverte,prevision:r=>{const k=r&&r[1];const x=k&&PREV[k];if(x)delete PREV[k];return x||null},episode,oublierJeu,reperes,enDecouverte,_instantane:()=>JSON.stringify({M,MS}),_restaurer:j=>{try{const o=JSON.parse(j);for(const k of Object.keys(M))delete M[k];Object.assign(M,o.M);for(const k of Object.keys(MS))delete MS[k];Object.assign(MS,o.MS);sauver()}catch(e){}},zones:()=>({co:M.co||{},pc:M.pc||{}}),zoneDe,correlation,taux,total,oublier:k=>{if(M.co)delete M.co[k];if(M.pc)for(const p in M.pc)if(p.split('&').includes(k))delete M.pc[p];if(M.pc)delete M.pc[k];delete M.w[k];sauver()},pousser,traits,score,choisir,preselection,ressemble,memoire:()=>M,moment:()=>MS,_apprendre:apprendre,_reset:()=>{M={w:{},n:{},semaine:''};MS={w:{},serie:[],phase:-1};sauver()}};
+root.SRGout={caracteristiques:r=>traits(r).filter(k=>k.startsWith('g:')),version:()=>CFG.version,reglages:()=>CFG,prevoir,decouverte,prevision:r=>{const k=r&&r[1];const x=k&&PREV[k];if(x)delete PREV[k];return x||null},episode,oublierJeu,reperes,enDecouverte,_instantane:()=>JSON.stringify({M,MS}),_restaurer:j=>{try{const o=JSON.parse(j);for(const k of Object.keys(M))delete M[k];Object.assign(M,o.M);for(const k of Object.keys(MS))delete MS[k];Object.assign(MS,o.MS);sauver()}catch(e){}},zones:()=>({co:M.co||{},pc:M.pc||{}}),zoneDe,correlation,taux,total,oublier:k=>{if(M.co)delete M.co[k];if(M.pc)for(const p in M.pc)if(p.split('&').includes(k))delete M.pc[p];if(M.pc)delete M.pc[k];delete M.w[k];sauver()},pousser,traits,score,choisir,preselection,ressemble,memoire:()=>M,moment:()=>MS,_apprendre:apprendre,_reset:()=>{M={w:{},n:{},semaine:''};MS={w:{},serie:[],phase:-1};sauver()}};
 })(window);

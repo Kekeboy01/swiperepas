@@ -10,8 +10,12 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  ok(R('SRGout.version()')===J.version&&/^gout-/.test(J.version),'version du moteur lue dans data/moteur.json ('+R('SRGout.version()')+')');
  // chaque réglage du fichier = valeur par défaut du code : le moteur range les cartes exactement comme avant
  const src=fs.readFileSync(path.join(base,'js/gout.js'),'utf8'),def={};for(const m of src.matchAll(/PRM\('([a-z_]+)',([0-9.\-]+)\)/g))def[m[1]]=Number(m[2]);
- const diff=Object.keys(J.parametres).filter(k=>def[k]!==J.parametres[k]);
- ok(Object.keys(def).length>=9&&!diff.length,'les '+Object.keys(def).length+' réglages du fichier = valeurs du moteur d’avant'+(diff.length?' (différent : '+diff.join(', ')+')':''));
+ // 7.3.0 : les valeurs par défaut du code = moteur 7.2.0 (archives) ; un réglage absent du fichier = comportement d'avant, donc remettre l'ancien fichier suffit
+ const V0=JSON.parse(fs.readFileSync(path.join(base,'archives/moteur/moteur-gout-7.2.0.json'),'utf8')).parametres;
+ const diff=Object.keys(V0).filter(k=>def[k]!==V0[k]);
+ ok(Object.keys(V0).length===9&&!diff.length,'les 9 réglages de la 7.2.0 = valeurs par défaut du code'+(diff.length?' (différent : '+diff.join(', ')+')':''));
+ const neufs=Object.keys(def).filter(k=>!(k in V0));
+ ok(neufs.length>0&&def.poids_caracteristiques===0&&def.part_decouverte===0&&neufs.every(k=>typeof J.parametres[k]==='number'),'nouveaux réglages ('+neufs.join(', ')+') : éteints par défaut, réglés dans le fichier');
  ok(Object.keys(def).every(k=>J.explications&&J.explications[k]),'chaque réglage est expliqué en français dans le fichier');
  ok(fs.existsSync(path.join(base,'archives/moteur/moteur-'+J.version+'.json')),'copie de la version gardée dans archives/moteur/ (retour en arrière)');
  // prévision
