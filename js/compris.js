@@ -9,6 +9,7 @@ const NOMS={p:{poulet:'le poulet',dinde:'la dinde',boeuf:'le bœuf',porc:'le por
  f:{riz:'le riz',pates:'les pâtes',nouilles:'les nouilles',frites:'les frites',pdt:'les pommes de terre',semoule:'la semoule',pain:'pizzas, wraps et tartes'},
  t:{pane:'le pané',four:'les plats au four',mijote:'les plats mijotés',wok:'le wok',grill:'le grillé',cru:'les salades et bowls',soupe:'les soupes'},
  s:{creme:'les sauces crème ou fromage',tomate:'la sauce tomate',epice:'l’épicé',asie:'les saveurs d’Asie',sucre_sale:'le sucré-salé'},
+ g:{croustillant:'le croustillant',fondant:'le fondant',cremeux:'le crémeux',croquant:'le croquant',fromage:'le fromagé',acidule:'l’acidulé',fume:'le fumé',copieux:'les plats copieux',leger:'les plats légers',reconfort:'les plats réconfortants'},
  c:{italien:'la cuisine italienne',asiatique:'la cuisine asiatique',belge:'la cuisine belge',oriental:'la cuisine orientale',mexicain:'la cuisine mexicaine',indien:'la cuisine indienne'}};
 const nom=k=>{const[g,v]=k.split(':');if(NOMS[g]&&NOMS[g][v])return NOMS[g][v];return null};   /* les familles d'envies (e:) servent au calcul mais doublonnent à l'écran */
 const court=k=>(nom(k)||'').replace(/^(le |la |les |l’)/,'');
