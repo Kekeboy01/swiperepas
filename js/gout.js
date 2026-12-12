@@ -16,7 +16,7 @@ const S=state,LS='swiperepas_gout';
    tourne exactement comme avant. Revenir à une version précédente = remettre l'ancien data/moteur.json (voir tools/moteur/LISEZ-MOI.md). */
 let CFG={version:'gout-7.2.0',parametres:{}};
 const PRM=(k,d)=>{const v=CFG.parametres&&CFG.parametres[k];return typeof v==='number'&&isFinite(v)?v:d};
-try{fetch('./data/moteur.json?v=7330').then(x=>x.json()).then(j=>{if(j&&j.version)CFG=j}).catch(()=>{})}catch(e){}
+try{fetch('./data/moteur.json?v=7340').then(x=>x.json()).then(j=>{if(j&&j.version)CFG=j}).catch(()=>{})}catch(e){}
 const N=s=>(typeof norm==='function'?norm(s):String(s||'').toLowerCase());
 const TRAITS=[
  ['p',[['poulet',/poulet|volaille|coquelet|nugget/],['dinde',/dinde/],['boeuf',/boeuf|bœuf|steak|carbonnade|bavette|entrecote|hache de boeuf|bolognaise/],['porc',/porc|lard|jambon|saucisse|chipolata|chorizo|boudin|filet mignon/],
@@ -123,13 +123,22 @@ function bonusProfilType(r){const P=profilType();if(!P||!P.traits)return 0;const
  for(let i=0;i<f.length;i++)for(let j=i+1;j<f.length;j++){const k=f[i]+'&'+f[j];if(T[k])z+=1.5*val(k,total((M.pc||{})[k]))}
  const R=P.recettes&&P.recettes[r[1]];if(R){const o=R[0]+R[3],n=R[1],tot=o+n;if(tot>=3)z+=(((o+1)/(tot+2))-0.5)*1.6*Math.min(1,tot/20)}
  return borne(z,-1.5,1.5)}
+/* 7.4.0 : INTELLIGENCE COLLECTIVE — « les familles qui gardent X gardent aussi Y » (calcul de nuit du serveur, js/collectif.js).
+   Un plat associé aux plats que CETTE famille a gardés ces dernières semaines gagne un peu (force = lift, confiance = nombre de familles).
+   Plafonné (±1 avant le poids) : le collectif oriente, les goûts de la famille décident. Éteint si poids_collectif = 0 ou sans données. */
+let ASSO={k:'',m:null};
+function bonusCollectif(r){const w=PRM('poids_collectif',0);if(!w||!r||!r[1])return 0;const G=M.gardes||[];if(!G.length)return 0;
+ let A=null;try{A=root.SRCollectif&&root.SRCollectif.associations&&root.SRCollectif.associations()}catch(e){A=null}
+ const P=A&&A.paires;if(!P)return 0;const cle=G.length+'|'+G[G.length-1]+'|'+(A._recu||A.maj||'');
+ if(ASSO.k!==cle){const m=new Map();for(const g of new Set(G.slice(-30))){for(const x of (P[g]||[])){const[t,l,c]=x;if(G.includes(t))continue;m.set(t,(m.get(t)||0)+Math.log(Number(l)||1)*Math.min(1,(Number(c)||0)/10))}}ASSO={k:cle,m}}
+ const z=ASSO.m.get(r[1])||0;return w*borne(z,-1,1)}
 /* score de plaisir */
 function score(r,bonusPop){const f=traits(r);if(!f.length)return 0;const tot=Object.values(M.n).reduce((a,b)=>a+b,0);
  let s=0,ex=0,ne=0;const gOn=PRM('poids_caracteristiques',0)>0;for(const k of f){if(!gOn&&k.startsWith('g:'))continue;s+=(M.w[k]||0)+PRM('poids_moment',1.5)*(MS.w[k]||0);if(!k.startsWith('g:')){ex+=1/Math.sqrt(1+(M.n[k]||0));ne++}}
  const pl=PRM('plafond_gout',3);s=pl*Math.tanh(s/pl);   /* plafonné : un goût appris ne doit pas tout écraser */const pop=Number(r[11]&&r[11].populaire||0);s+=PRM('poids_populaire',0.6)*pop/100+(bonusPop&&pop>=70?1:0);
  s+=(tot<40?0.35:tot<150?0.2:0.08)*ex/Math.max(1,ne);
  try{if(S.lovedHit&&S.lovedHit.has(r))s+=0.8}catch(e){}
- s+=bonusZones(r)+bonusProfilType(r);
+ s+=bonusZones(r)+bonusProfilType(r)+bonusCollectif(r);
  /* 6.17.0 : flexitarien = peu de viande rouge : bœuf, veau, agneau reculent nettement (sans être interdits) */try{if(S.profile&&S.profile.diet==='flexitarien'&&f.some(k=>k==='p:boeuf'||k==='p:veau'||k==='p:agneau'))s-=1.6}catch(e){}
  /* 6.19.3 : femme enceinte = vigilance listeria automatique : les plats à risque reculent nettement (sans être interdits) */try{if(typeof root.listeriaItems==='function'&&root.listeriaItems(r).length)s-=1.8}catch(e){}
  return s}
@@ -234,5 +243,5 @@ function pousser(k,d){M.w[k]=borne((M.w[k]||0)+d,-6,8);MS.w[k]=borne((MS.w[k]||0
 function oublierJeu(){const E=M.ep||{};for(const k of Object.keys(E)){const e=E[k];if(e.etape!=='jeu')continue;const r=S.recipes.find(y=>y&&y[1]===k);
   if(r){const f=distinctifs(r);if(f.length)compterOuiNon(f,e.v>0,-1)}delete E[k]}
  for(const k in (M.jd||{}))M.w[k]=Math.round(((M.w[k]||0)-M.jd[k])*1e6)/1e6;for(const k in (M.jn||{})){M.n[k]=Math.max(0,(M.n[k]||0)-M.jn[k]);if(!M.n[k])delete M.n[k]}delete M.jd;delete M.jn;sauver()}
-root.SRGout={caracteristiques:r=>traits(r).filter(k=>k.startsWith('g:')),version:()=>CFG.version,reglages:()=>CFG,prevoir,decouverte,prevision:r=>{const k=r&&r[1];const x=k&&PREV[k];if(x)delete PREV[k];return x||null},episode,oublierJeu,reperes,enDecouverte,_instantane:()=>JSON.stringify({M,MS}),_restaurer:j=>{try{const o=JSON.parse(j);for(const k of Object.keys(M))delete M[k];Object.assign(M,o.M);for(const k of Object.keys(MS))delete MS[k];Object.assign(MS,o.MS);sauver()}catch(e){}},zones:()=>({co:M.co||{},pc:M.pc||{}}),zoneDe,correlation,taux,total,oublier:k=>{if(M.co)delete M.co[k];if(M.pc)for(const p in M.pc)if(p.split('&').includes(k))delete M.pc[p];if(M.pc)delete M.pc[k];delete M.w[k];sauver()},pousser,traits,score,choisir,preselection,ressemble,memoire:()=>M,moment:()=>MS,_apprendre:apprendre,_reset:()=>{M={w:{},n:{},semaine:''};MS={w:{},serie:[],phase:-1};sauver()}};
+root.SRGout={bonusCollectif,caracteristiques:r=>traits(r).filter(k=>k.startsWith('g:')),version:()=>CFG.version,reglages:()=>CFG,prevoir,decouverte,prevision:r=>{const k=r&&r[1];const x=k&&PREV[k];if(x)delete PREV[k];return x||null},episode,oublierJeu,reperes,enDecouverte,_instantane:()=>JSON.stringify({M,MS}),_restaurer:j=>{try{const o=JSON.parse(j);for(const k of Object.keys(M))delete M[k];Object.assign(M,o.M);for(const k of Object.keys(MS))delete MS[k];Object.assign(MS,o.MS);sauver()}catch(e){}},zones:()=>({co:M.co||{},pc:M.pc||{}}),zoneDe,correlation,taux,total,oublier:k=>{if(M.co)delete M.co[k];if(M.pc)for(const p in M.pc)if(p.split('&').includes(k))delete M.pc[p];if(M.pc)delete M.pc[k];delete M.w[k];sauver()},pousser,traits,score,choisir,preselection,ressemble,memoire:()=>M,moment:()=>MS,_apprendre:apprendre,_reset:()=>{M={w:{},n:{},semaine:''};MS={w:{},serie:[],phase:-1};sauver()}};
 })(window);

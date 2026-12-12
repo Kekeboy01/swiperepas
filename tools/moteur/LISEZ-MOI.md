@@ -20,6 +20,11 @@ L'onglet admin **📏 Bilan Daily** (fonction SQL `tools/supabase/admin_bilan_da
 
 Les valeurs par défaut du code sont celles de la 7.2.0 (quota et caractéristiques éteints) : un réglage absent du fichier = comportement d'avant.
 
+## 7.4.0 : intelligence collective
+
+- `poids_collectif` (0,6) : poids des associations « les familles qui gardent X gardent aussi Y ». Calculées chaque nuit par Supabase (`tools/supabase/collectif_associations.sql`, au moins 5 familles par association), lues une fois par jour par l'app et gardées sur le téléphone. 0 = éteint.
+- Recalcul à la main (admin, éditeur SQL de Supabase) : `select public.calculer_associations();`
+
 ## Changer de version
 
 1. Copier `data/moteur.json`, changer `version` (ex. `gout-7.3.0`) et les réglages voulus.
