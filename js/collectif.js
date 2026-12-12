@@ -38,5 +38,13 @@ function charger(){let P=null;try{P=JSON.parse(root.localStorage.getItem(KP)||'n
  if(P&&P._recu&&Date.now()-P._recu<864e5)return;
  if(!root.SRServeur)return;root.SRServeur.rpc('profil_type').then(d=>{if(d&&d.traits){d._recu=Date.now();try{root.localStorage.setItem(KP,JSON.stringify(d))}catch(e){}}}).catch(()=>{})}
 setTimeout(charger,4000);
-root.SRCollectif={noter,envoyer,profil:()=>{try{return JSON.parse(root.localStorage.getItem(KP)||'null')}catch(e){return null}}};
+/* 7.4.0 : « les familles qui gardent X gardent aussi Y », calculé chaque nuit par le serveur (au moins 5 familles par association).
+   Récupéré une fois par jour et gardé sur le téléphone : serveur ou PC éteint, Daily garde le dernier résultat. */
+const KA='deliswipe_associations';
+function chargerAssociations(){let A=null;try{A=JSON.parse(root.localStorage.getItem(KA)||'null')}catch(e){}
+ if(A&&A._recu&&Date.now()-A._recu<864e5)return;if(!root.SRServeur)return;
+ root.SRServeur.rpc('associations_collectives').then(d=>{if(d&&d.paires&&typeof d.paires==='object'){d._recu=Date.now();try{root.localStorage.setItem(KA,JSON.stringify(d))}catch(e){}}}).catch(()=>{})}
+setTimeout(chargerAssociations,6000);
+root.SRCollectif={noter,envoyer,profil:()=>{try{return JSON.parse(root.localStorage.getItem(KP)||'null')}catch(e){return null}},
+ associations:()=>{try{return JSON.parse(root.localStorage.getItem(KA)||'null')}catch(e){return null}}};
 })(typeof window!=='undefined'?window:globalThis);

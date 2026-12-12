@@ -96,6 +96,16 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 7.4.0 (12/12/2026) — Daily apprend de toutes les familles, la nuit
+
+Étape 4 du plan d'évolution de Daily. Rien de nouveau à l'écran.
+- **« Les familles qui gardent X gardent aussi Y »** : chaque nuit à 3 h 37 (UTC), Supabase calcule, à partir du journal anonyme des 90 derniers jours, les plats gardés ensemble (oui, cuisiné, favori). Une association n'est publiée que si au moins 5 familles différentes ont gardé les deux plats. Aucun identifiant ne sort, et le journal ne contient ni allergie, ni santé, ni régime. SQL : `tools/supabase/collectif_associations.sql` (table `moteur_collectif`, fonctions `calculer_associations` et `associations_collectives`, tâche de nuit `collectif_associations`). Le PC n'est pas nécessaire.
+- **Le site lit le dernier résultat une fois par jour** (`js/collectif.js`) et le garde sur le téléphone : serveur ou PC éteint, Daily continue avec le dernier calcul.
+- **Le moteur s'en sert sans écraser chaque famille** (`js/gout.js`, `bonusCollectif`) : un plat souvent gardé avec ceux que la famille a gardés ces dernières semaines gagne un peu. Plafonné, réglage `poids_collectif` (0,6) dans `data/moteur.json` (`gout-7.4.0`). 0 ou ancien fichier = éteint.
+- Avec les 5 appareils actuels, aucune association n'atteint encore 5 familles : le calcul tourne, l'effet viendra avec les nouveaux utilisateurs.
+- Allergies, régime, grossesse, matériel : toujours retirés avant le moteur ; vérifié avec une association très forte vers un plat interdit (t31).
+- Test `t31_collectif.js`, ajouté à l'action « Vérifier le site ». Cache `swipe-repas-7340-beta`.
+
 ## 7.3.0 (12/12/2026) — Daily comprend pourquoi un plat plaît, et fait découvrir 3 cartes sur 10
 
 Étapes 2 et 3 du plan d'évolution de Daily. Rien de nouveau à l'écran pendant le swipe.
