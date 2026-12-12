@@ -96,6 +96,21 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 7.5.0 (12/12/2026) — Daily fait visiter les menus après le premier parcours
+
+Demande de Jérémy : après le premier plat (ou la première semaine), le nouvel utilisateur n'est plus lâché sur la page.
+- **La visite des menus** (`js/visite7.js`) : une fois le premier parcours fini et la page du menu du bas affichée, Daily montre chaque menu, l'un après l'autre. Un rond lumineux entoure le bouton du menu, qui est grossi (il bat doucement), et une bulle de Daily explique, juste au-dessus. La page correspondante s'affiche derrière.
+  1. **Accueil** : tu retrouves tout ici.
+  2. **Découvrir** : toutes les recettes.
+  3. **Semaine** : modifie ta semaine.
+  4. **Courses** : tes courses à faire, et celles de la famille.
+  5. Retour à l'**Accueil**, le menu **Profil** allumé : « remplis Profil → Mes repas pour que je comprenne mieux ta famille », et « crée ton compte, tout est enregistré » (cette phrase change si on est déjà connecté). Boutons : Remplir Mes repas (ouvre Mes goûts), Créer mon compte (ouvre Connexion), Plus tard.
+- Elle attend 2 secondes pour laisser lire le petit message de fin (« C'est noté pour ce soir ! »), et attend aussi qu'une autre fenêtre (avertissement santé) soit fermée.
+- **Une seule fois** : mémorisée sur le téléphone (`sr517_visite7`) et dans le profil (`visite7Vu`, qui suit le compte). « Passer la visite » à chaque étape, Échap au clavier. On peut la refaire : Profil → Aide → « La visite des menus avec Daily ».
+- La dernière étape invitant déjà au profil, le panneau « Compléter mon profil » du planning n'apparaît plus en double.
+- Les personnes qui avaient déjà fait le nouveau parcours (depuis le 11/12) verront la visite une fois, à leur prochain passage.
+- Test `t32_visite.js`, ajouté à l'action « Vérifier le site ». Cache `swipe-repas-7350-beta`.
+
 ## 7.4.0 (12/12/2026) — Daily apprend de toutes les familles, la nuit
 
 Étape 4 du plan d'évolution de Daily. Rien de nouveau à l'écran.
