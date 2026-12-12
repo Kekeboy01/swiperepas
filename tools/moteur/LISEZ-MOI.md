@@ -1,0 +1,28 @@
+# Réglages du moteur de goût Daily (7.2.0)
+
+Le moteur de goût (`js/gout.js`) lit ses réglages dans `data/moteur.json`. Chaque réglage a aussi une valeur par défaut dans le code : sans le fichier (hors connexion, fichier absent), Daily tourne exactement comme en 6.x.
+
+## Prévoir puis vérifier
+
+Avant chaque oui/non du swipe, Daily note sa prévision : `p` (chance que le plat soit gardé), `s` (score brut) et `d` (1 = carte découverte : plat jamais vu dont la protéine ou la cuisine est encore peu connue). Le journal anonyme (seulement si la personne a accepté les statistiques) l'envoie avec le geste, et la colonne `moteur` porte la `version` de `data/moteur.json`.
+
+L'onglet admin **📏 Bilan Daily** (fonction SQL `tools/supabase/admin_bilan_daily.sql`) compare prévisions et gestes réels, par version et par semaine :
+- **Classement** (AUC) : 0,5 = hasard, 0,7 = bien, 1 = parfait. C'est le chiffre principal.
+- **Erreur** (Brier) : plus bas = mieux, 0,25 = pile ou face.
+- **Bonnes prévisions** : p ≥ 0,5 et gardé, ou p < 0,5 et refusé.
+- **Découvertes gardées** : part des cartes découverte gardées.
+
+## Changer de version
+
+1. Copier `data/moteur.json`, changer `version` (ex. `gout-7.3.0`) et les réglages voulus.
+2. Garder une copie dans `archives/moteur/moteur-<version>.json`.
+3. Monter le `?v=` de `data/moteur.json` dans `js/gout.js` et le cache du service worker.
+4. Après une centaine de décisions, comparer les deux versions dans le Bilan Daily.
+
+## Revenir en arrière
+
+Remettre dans `data/moteur.json` le contenu de `archives/moteur/moteur-<ancienne version>.json`. Rien d'autre à toucher : les goûts appris sur les téléphones sont gardés.
+
+## Sécurité
+
+Les réglages ne touchent que le **rangement** des cartes. Allergies, grossesse, santé, régime et matériel sont retirés avant (`allowed` / `allowedBase` dans `js/app.js`) : aucun réglage ne peut remettre un plat retiré. Le bot `tests6/t23_bot_personas.js` le vérifie sur 60 foyers à chaque envoi.
