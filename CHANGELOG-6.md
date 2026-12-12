@@ -96,6 +96,15 @@ Date : 24/11/2026. Version précédente : 5.60.0, qui reste en ligne à la racin
 - Les fréquences recommandées (« 2 fois par semaine maximum ») sont appliquées avec la recommandation.
 - Tests : t8 89, t9 38 + t10 10, t12 33, t11 Chrome 8. Anciens tests 80/80.
 
+## 7.2.0 (12/12/2026) — Daily prévoit, puis vérifie
+
+Étape 1 du plan d'évolution de Daily (doc « Daily : état des lieux et plan d'évolution »). Rien ne change à l'écran ni dans le choix des cartes.
+- **Prévision avant chaque oui/non** : le moteur de goût note la chance que le plat soit gardé (`p`), son score (`s`) et si la carte était une découverte (`d` : plat jamais vu dont la protéine ou la cuisine est encore peu connue). La prévision est prise avant que Daily apprenne du geste. Le journal anonyme l'envoie avec le geste, seulement si la personne a accepté les statistiques.
+- **Version réelle du moteur** dans le journal : la colonne `moteur` portait toujours « gout-6.8.4 », elle porte maintenant la version de `data/moteur.json` (`gout-7.2.0`).
+- **Réglages versionnés** : `data/moteur.json` (9 réglages expliqués en français, mêmes valeurs qu'avant), copie dans `archives/moteur/`. Revenir en arrière = remettre l'ancien fichier. Sans le fichier, le moteur garde ses valeurs par défaut. Mode d'emploi : `tools/moteur/LISEZ-MOI.md`.
+- **Admin → 📏 Bilan Daily** : prévisions comparées aux gestes réels, par version et par semaine (classement AUC, erreur, bonnes prévisions, découvertes gardées). Fonction SQL `tools/supabase/admin_bilan_daily.sql`.
+- Test `t29_previsions.js` (16 vérifications), ajouté à l'action « Vérifier le site ». Cache `swipe-repas-7320-beta`.
+
 ## 7.1.1 (11/12/2026) — « ce soir » : courses ou placard, et on swipe
 
 - « Que manger ce soir », après « qui mange ce soir » : **🛒 Je vais faire les courses** ou **🥕 Avec ce que j’ai (frigo, placard)**.

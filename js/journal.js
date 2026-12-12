@@ -17,6 +17,8 @@ const coupe=()=>lire(KOFF)==='1'||lire(KOK)!=='1';   /* accord explicite obligat
 const uuid=()=>{try{if(root.crypto&&root.crypto.randomUUID)return root.crypto.randomUUID()}catch(e){}return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16))};
 function appareil(){let a=null;try{a=JSON.parse(lire(KA)||'null')}catch(e){}
  if(!a||!a.id||Date.now()-(a.depuis||0)>90*864e5){a={id:uuid(),depuis:Date.now()};ecrire(KA,JSON.stringify(a))}return a.id}
+/* 7.2.0 : version réelle du moteur de goût (data/moteur.json), pour comparer les versions entre elles dans le bilan */
+const moteur=()=>{try{const v=root.SRGout&&root.SRGout.version&&root.SRGout.version();if(v)return String(v).slice(0,30)}catch(e){}return MOTEUR};
 let sess=null,derniere=0;
 function session(){const n=Date.now();if(!sess||n-derniere>30*60000)sess=uuid().slice(0,8);derniere=n;return sess}
 const jour=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -26,7 +28,7 @@ const DEPUIS=new Map();
 const TFVU=new Set();function tfVu(r){try{const o=typeof root.tfOffre==='function'&&!(r[11]||{}).tout_fait?root.tfOffre(r):null;if(!o)return;const k=session()+'|'+r[1];if(TFVU.has(k))return;TFVU.add(k);noter('modif',r,{quoi:'tout_fait_vu',vers:o.id})}catch(e){}}   /* plat ouvert depuis une recherche (cette session) → la recherche */
 function noter(t,r,x,pos){if(coupe())return;let L=[];try{L=JSON.parse(lire(KQ)||'[]')}catch(e){}
  const pt=titre(r);if(pt&&(t==='programme'||t==='cuisine'||t==='fav')&&DEPUIS.has(pt)){x=Object.assign({},x||{},{q:DEPUIS.get(pt)})}
- const o={t,s:session(),j:jour(),m:MOTEUR};const p=titre(r);if(p)o.p=p;if(pos!=null)o.pos=pos;if(x)o.x=x;
+ const o={t,s:session(),j:jour(),m:moteur()};const p=titre(r);if(p)o.p=p;if(pos!=null)o.pos=pos;if(x)o.x=x;
  L.push(o);ecrire(KQ,JSON.stringify(L.slice(-1000)));if(L.length>=15)setTimeout(envoyer,500)}
 let envoi=false;
 async function envoyer(){if(envoi||coupe()||!root.SRServeur||!root.navigator.onLine)return;let L=[];try{L=JSON.parse(lire(KQ)||'[]')}catch(e){}if(!L.length)return;
@@ -50,7 +52,11 @@ app.addEventListener('input',e=>{if(e.target&&e.target.matches&&e.target.matches
 app.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!b.dataset)return;const D=b.dataset;
  try{
   if(D.swipe!==undefined){const r=S.deck&&S.deck[S.deckIndex];if(r){/* temps de décision : au-delà de 60 s, l'app a sans doute été laissée ouverte → pas de mesure */
-    const ms=cCarte===r[1]&&tCarte?Date.now()-tCarte:null;noter(D.swipe==='yes'?'oui':'non',r,ms!=null&&ms<=60000?{ms}:{long:1},S.deckIndex);cCarte='';tCarte=0}return}
+    const ms=cCarte===r[1]&&tCarte?Date.now()-tCarte:null;const x=ms!=null&&ms<=60000?{ms}:{long:1};
+    /* 7.2.0 : la prévision de Daily faite avant le geste (p = chance gardé, s = score, d = découverte) */
+    try{const pr=root.SRGout&&root.SRGout.prevision&&root.SRGout.prevision(r);if(pr){x.p=pr.p;x.s=pr.s;if(pr.d)x.d=1}}catch(er){}
+    const ph=S.phases&&S.phases[S.phaseIndex];if(ph&&ph.type&&ph.type!=='meal')x.ph=String(ph.type).slice(0,16);
+    noter(D.swipe==='yes'?'oui':'non',r,x,S.deckIndex);cCarte='';tCarte=0}return}
   if(D.swipeback!==undefined){const r=S.deck&&S.deck[S.deckIndex-1];if(r)noter('retour',r,null,S.deckIndex-1);return}
   if(D.recipe!==undefined){const r=R(D.recipe);if(r){const dr=S.view==='search'&&derniereQ;if(dr)DEPUIS.set(titre(r),derniereQ);noter('vue',r,dr?{depuis:'recherche',q:derniereQ}:{depuis:S.view});tfVu(r)}return}
   if(D.toutfait!==undefined){const[i,id]=D.toutfait.split('|');const r=R(i);if(r)noter('modif',r,{quoi:'tout_fait',vers:id||'maison'});return}
@@ -86,5 +92,5 @@ function demanderAccord(){if(lire(KOK)==='1'||lire(KOK)==='0'||doc.querySelector
 doc.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-accord]');if(!t)return;e.stopPropagation();const oui=t.dataset.accord==='oui';accepter(oui);
  const b=doc.querySelector('.accord7');if(b)b.remove();doc.body.classList.remove('accord-ouvert');if(typeof root.toast==='function')root.toast(oui?'Merci, ça aide à améliorer DeliSwipe 🙏':'C’est noté : rien n’est envoyé. Tu peux changer d’avis dans Profil → Aide.')},true);
 setTimeout(demanderAccord,4000);setInterval(demanderAccord,5000);
-root.SRJournal={noter,envoyer,coupe,moteur:MOTEUR};
+root.SRJournal={noter,envoyer,coupe,moteur:MOTEUR,version:moteur};
 })(typeof window!=='undefined'?window:globalThis);
